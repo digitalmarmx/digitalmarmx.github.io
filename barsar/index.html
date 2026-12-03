@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafetería BarSar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cafetería de barrio, cálida y rápida de usar con una mano
+   IDEA: la carta verde de BarSar convertida en tarjeta que se abre al acercar el teléfono
+   PICTURE: el logo grande sobre una banda verde con ondas NFC
+   COLOUR and TYPE: verde de la carta, café del logo, crema; Fraunces + DM Sans
+   LAYOUT: una columna: logo, nombre, abierto/cerrado, botones, menú, horario */
+:root{color-scheme:light dark;--g:#2b4a36;--c:#2b4a36;--br:#3f1d10;--bg:light-dark(#f6f1e9,#141a16);--card:light-dark(#ffffff,#1f2822);--ink:light-dark(#22170f,#f1ebe2);--mute:light-dark(#6d6258,#a9b3aa);--line:light-dark(#e6ddd0,#33413a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--g);height:170px}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px 40px}
+.hero{position:relative;display:grid;place-items:center;height:220px;margin-top:-170px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.logo{position:relative;width:168px;height:168px;border-radius:50%;background:#f7f5f0;box-shadow:0 18px 34px -16px rgba(0,0,0,.55),0 0 0 6px var(--bg);overflow:hidden}
+.logo img{width:100%;height:100%;display:block}
+h1{font:600 clamp(32px,9vw,42px)/1.05 Fraunces,Georgia,serif;text-align:center;margin:10px 0 4px;text-wrap:balance}
+.sub{text-align:center;color:var(--mute);margin:0 0 14px}
+.estado{display:flex;justify-content:center;margin-bottom:22px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font-weight:500;font-size:14px;background:var(--card);border:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:#2f9e5b}
+.pill.off .dot{background:#c2493c}
+.btns{display:grid;gap:10px}
+.btn{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500;font-size:17px;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid #6c9a7a;outline-offset:2px}
+.btn.main{background:var(--g);border-color:var(--g);color:#fff}
+.ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:light-dark(#e7efe9,#2a3a30);color:light-dark(var(--g),#cfe3d4)}
+.btn.main .ic{background:rgba(255,255,255,.18);color:#fff}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn small{display:block;font-weight:400;font-size:13px;opacity:.78}
+h2{font:600 26px/1.1 Fraunces,Georgia,serif;margin:0 0 4px}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9}
+.menu{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;overscroll-behavior:contain;z-index:10;max-width:520px;margin:0 auto;background:var(--g);color:#f3efe6;border-radius:22px 22px 0 0;padding:20px 18px 28px;animation:sube .25s ease-out}
+@keyframes sube{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.menu{animation:none}}
+.mhead{display:flex;justify-content:space-between;align-items:center}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px;cursor:pointer}
+.x:focus-visible{outline:3px solid #cfe3d4}
+[hidden]{display:none!important}
+.menu h2{color:#fff}
+.menu .note{margin:0 0 6px;font-size:14px;opacity:.75}
+.cat{margin:18px 0 14px}
+.cat h3{display:grid;grid-template-columns:1fr 3.2em 3.2em;align-items:end;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.35);font-size:14px;letter-spacing:.02em}
+.cat h3 span{text-align:right}
+.row{display:grid;grid-template-columns:1fr 3.2em 3.2em;padding:5px 0;font-size:16px}
+.row b{font-weight:700;text-align:right;white-space:nowrap}
+.row.sub1{padding:0 0 2px 14px;font-size:14px;opacity:.8}
+.one .row{grid-template-columns:1fr 4em}.one h3{grid-template-columns:1fr 4em}
+.hor{margin-top:30px}
+.hor dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:10px 0 0}
+.hor dt{color:var(--mute)}.hor dd{margin:0;text-align:right}
+.hor .hoy{color:var(--ink);font-weight:700}
+.dir{margin-top:22px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.dir a{color:inherit}
+.foot{margin-top:24px;text-align:center;font-size:13px;color:var(--mute)}
+@keyframes ola{from{opacity:.5;transform:scale(.7)}to{opacity:0;transform:scale(1.3)}}
+.ola{transform-origin:50% 50%;animation:ola 2.8s ease-out infinite}
+.ola:nth-child(2){animation-delay:.9s}.ola:nth-child(3){animation-delay:1.8s}
+@media(prefers-reduced-motion:reduce){.ola{animation:none;opacity:.2}}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<div class="wrap">
+  <div class="hero">
+    <svg viewBox="0 0 400 220" aria-hidden="true">
+      <g fill="none" stroke="#cfe3d4" stroke-width="2">
+        <circle class="ola" cx="200" cy="110" r="96"/>
+        <circle class="ola" cx="200" cy="110" r="96"/>
+        <circle class="ola" cx="200" cy="110" r="96"/>
+      </g>
+    </svg>
+    <div class="logo"><img src="logo.png" alt="Logo de Cafetería BarSar"></div>
+  </div>
+  <h1>Cafetería BarSar</h1>
+  <p class="sub">Paseos de Chavarría, Hidalgo</p>
+  <div class="estado"><span class="pill" id="estado"><span class="dot"></span><span id="estadoTxt">Horario abajo</span></span></div>
+
+  <nav class="btns" id="btns"></nav>
+
+  <div class="veil" id="veil" hidden></div>
+  <section class="menu" id="menu" aria-label="Menú" role="dialog" aria-modal="true" hidden>
+    <div class="mhead"><h2>Menú</h2><button class="x" id="cerrar" aria-label="Cerrar menú">✕</button></div>
+    <p class="note">R = regular · G = grande · precios en pesos</p>
+    <div id="carta"></div>
+  </section>
+
+  <section class="hor">
+    <h2>Horario</h2>
+    <dl id="hor"></dl>
+  </section>
+
+
+  <p class="foot">Gracias por visitarnos ☕</p>
+</div>
+<script>
+{
+const L = {
+  resena: "https://search.google.com/local/writereview?placeid=ChIJt2q3oOmn0YUR7VTM-en-uwE",
+  whatsapp: "https://wa.me/527711438270?text=" + encodeURIComponent("¡Hola BarSar! Quiero hacer un pedido"),
+  instagram: "https://www.instagram.com/barr.sar",
+  tiktok: "https://www.tiktok.com/@cafeteria_barsar"
+};
+const I = {
+  star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
+  tt:'<path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c.5 3 2.5 5 6 5"/>',
+  wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.2-1.2-2-1-1 .8a5 5 0 0 1-2.3-2.3l.8-1-1-2z"/>',
+  cup:'<path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/>'
+};
+const B = [
+  [L.resena,"star","Déjanos tu reseña en Google","Nos ayuda muchísimo · 30 segundos",true,true],
+  ["#menu","cup","Ver el menú","Calientes, frías, frappés y más",false,false],
+  [L.whatsapp,"wa","Pide por WhatsApp","771 143 8270",false,true],
+  [L.instagram,"ig","Síguenos en Instagram","@barr.sar · etiquétanos en tus fotos",false,true],
+  [L.tiktok,"tt","Míranos en TikTok","@cafeteria_barsar",false,true]
+];
+document.getElementById("btns").innerHTML = B.map(([h,ic,t,s,main,ext]) =>
+  `<a class="btn${main?" main":""}" href="${h}"${ext?' target="_blank" rel="noopener"':""}>
+     <span class="ic"><svg viewBox="0 0 24 24">${I[ic]}</svg></span>
+     <span>${t}<small>${s}</small></span></a>`).join("");
+
+const M = [
+  ["Calientes",2,[["Latte Pistache",70,85],["Cocafé",70,85],["Taro",70,85],["Mocha",65,75],["Caramel",65,75],["Matcha Latte",65,75],["Cappuccino",49,59],["Latte",49,59],["Espresso",15]]],
+  ["Frías",2,[["Cold Caramel",65,75],["Cold Matcha",65,75],["Cocofrío",65,75],["Cold Brew Sabores",60,70,"Vainilla · Pistache · Caramelo"],["Cold Brew",30,40]]],
+  ["Frappés · 16 oz",1,[["Vainilla",65],["Fresa con crema",65],["Chocolate Obscuro",65],["Chaí",65],["Taro",65],["Matcha",65],["Galleta",65]]],
+  ["Té helado",2,[["Durazno",35,45],["Frutos Rojos",35,45]]],
+  ["Extras",1,[["Shot de sabor",10],["Cold foam",15]]]
+];
+const $ = n => "$" + n;
+document.getElementById("carta").innerHTML = M.map(([cat,cols,items]) => {
+  const head = cols===2 ? `<h3>${cat}<span>R</span><span>G</span></h3>` : `<h3>${cat}<span></span></h3>`;
+  const rows = items.map(([n,r,g,sub]) => {
+    const p = cols===2 ? (g==null ? `<b></b><b>${$(r)}</b>` : `<b>${$(r)}</b><b>${$(g)}</b>`) : `<b>${$(r)}</b>`;
+    return `<div class="row"><span>${n}</span>${p}</div>` + (sub?`<div class="row sub1"><span>${sub}</span></div>`:"");
+  }).join("");
+  return `<div class="cat${cols===1?" one":""}">${head}${rows}</div>`;
+}).join("");
+
+const menu=document.getElementById("menu"), veil=document.getElementById("veil");
+const abrir=e=>{e.preventDefault();menu.hidden=veil.hidden=false;document.body.style.overflow="hidden";document.getElementById("cerrar").focus();};
+const cerrar=()=>{menu.hidden=veil.hidden=true;document.body.style.overflow="";};
+document.querySelector('a[href="#menu"]').addEventListener("click",abrir);
+document.getElementById("cerrar").addEventListener("click",cerrar);
+veil.addEventListener("click",cerrar);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden)cerrar();});
+
+/* Horario: [día, [[abre, cierra], ...]] en horas decimales; índice 0 = lunes */
+const H = [
+  ["Lunes",[[7,16]]],["Martes",[[7,16]]],["Miércoles",[[7,16],[18,22]]],["Jueves",[[7,16],[18,22]]],
+  ["Viernes",[[7,16],[18,22]]],["Sábado",[[7,16],[18,22]]],["Domingo",[[18,22.5]]]
+];
+const fmt = h => { const hh=Math.floor(h), mm=Math.round((h-hh)*60), ap=hh<12?"a.m.":"p.m.", h12=((hh+11)%12)+1; return h12+(mm?":"+String(mm).padStart(2,"0"):"")+" "+ap; };
+const now = new Date(), d = (now.getDay()+6)%7, t = now.getHours()+now.getMinutes()/60;
+document.getElementById("hor").innerHTML = H.map(([n,rs],i) =>
+  `<dt class="${i===d?"hoy":""}">${n}</dt><dd class="${i===d?"hoy":""}">${rs.map(([a,b])=>fmt(a)+" – "+fmt(b)).join("<br>")}</dd>`).join("");
+
+const hoy = H[d][1], abierto = hoy.find(([a,b]) => t>=a && t<b);
+const sig = hoy.find(([a]) => a>t);
+const pill = document.getElementById("estado"), tx = document.getElementById("estadoTxt");
+if (abierto) tx.textContent = "Abierto ahora · cierra a las " + fmt(abierto[1]);
+else { pill.classList.add("off"); tx.textContent = sig ? "Cerrado · abre a las " + fmt(sig[0]) : "Cerrado por hoy"; }
+}
+</script>
+</body>
+</html>
