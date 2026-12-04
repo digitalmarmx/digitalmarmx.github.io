@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pololos Elotes · Paseos de Chavarría</title>
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: puesto de elotes de barrio, alegre y rápido de usar con una mano
+   IDEA: el logo de Pololos (letras de colores sobre negro) convertido en tarjeta
+   COLOUR: negro del logo, amarillo elote, rojo chile, azul; TYPE: Lilita One + Nunito */
+:root{--bg:#111;--card:#1c1c1c;--line:#2e2e2e;--ink:#fff;--mute:#bdbdbd;--y:#ffd21f;--r:#e8262c;--b:#1e8ae6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{height:150px;background:repeating-linear-gradient(90deg,var(--r) 0 34px,var(--y) 34px 68px,var(--b) 68px 102px);position:relative}
+.top::after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(transparent,var(--bg))}
+.wrap{max-width:460px;margin:0 auto;padding:0 18px 44px}
+.logo{width:180px;height:180px;margin:-110px auto 0;border-radius:50%;position:relative;z-index:1;box-shadow:0 0 0 6px var(--bg),0 22px 40px -14px rgb(255 210 31 / .45)}
+.logo img{width:100%;height:100%;display:block;border-radius:50%}
+.sub{text-align:center;margin:14px 0 0;color:var(--mute);font-weight:800}
+.st{display:flex;justify-content:center;margin:12px 0 22px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:#2fbf5b}
+.pill.off .dot{background:var(--r)}
+.btns{display:grid;gap:10px}
+.btn{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:900;font-size:17px;text-align:left;width:100%;cursor:pointer;font-family:inherit;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn small{display:block;font-weight:700;font-size:13px;color:var(--mute)}
+.btn .ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#111}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.btn.main{background:var(--y);border-color:var(--y);color:#111}
+.btn.main small{color:#4a3d00}
+.btn.main .ic{background:#111;color:var(--y)}
+.y{background:var(--y)}.r{background:var(--r);color:#fff!important}.b{background:var(--b);color:#fff!important}
+h2{font:400 30px/1.1 "Lilita One",system-ui,sans-serif;margin:36px 0 10px;color:var(--y)}
+.soon{background:var(--card);border:1px dashed #4a4a4a;border-radius:18px;padding:18px;text-align:center}
+.soon b{display:block;font:400 22px "Lilita One",sans-serif;color:#fff}
+.soon p{margin:4px 0 0;color:var(--mute);font-weight:700}
+.cat h3{font:400 19px "Lilita One",sans-serif;margin:16px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.cat:nth-child(3n+1) h3{color:var(--y)}.cat:nth-child(3n+2) h3{color:#ff5a5f}.cat:nth-child(3n) h3{color:#5aaef5}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-weight:800}
+.row b{white-space:nowrap}
+.row.sub1{padding:0 0 4px 12px;font-size:14px;color:var(--mute);font-weight:700}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;font-weight:700}
+dt{color:var(--mute)}dd{margin:0;text-align:right}
+.hoy{color:var(--y)!important;font-weight:900}
+.dir{margin-top:10px;color:var(--mute);font-weight:700;font-size:14px;text-align:center}
+.foot{margin-top:30px;text-align:center;font:400 20px "Lilita One",sans-serif;color:var(--y)}
+.foot small{display:block;font:700 12px Nunito,sans-serif;color:#777;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="top" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="logo"><img src="logo.png" alt="Pololos Elotes"></div>
+  <p class="sub">Elotes y esquites · Paseos de Chavarría</p>
+  <div class="st"><span class="pill" id="estado"><span class="dot"></span><span id="estadoTxt">Horario abajo</span></span></div>
+
+  <nav class="btns">
+    <a class="btn main" id="wa" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.2-1.2-2-1-1 .8a5 5 0 0 1-2.3-2.3l.8-1-1-2z"/></svg></span>
+      <span>Pide por WhatsApp<small>771 267 1162 · para llevar o a domicilio</small></span></a>
+    <a class="btn" href="#menu">
+      <span class="ic y"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+      <span>Ver el menú<small>Elotes, esquites y más</small></span></a>
+    <a class="btn" href="https://www.tiktok.com/@pololos_elotes" target="_blank" rel="noopener">
+      <span class="ic r"><svg viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c.5 3 2.5 5 6 5"/></svg></span>
+      <span>Míranos en TikTok<small>@pololos_elotes · en vivo cuando abrimos</small></span></a>
+    <a class="btn" href="https://www.instagram.com/pololos_elotes/" target="_blank" rel="noopener">
+      <span class="ic b"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></span>
+      <span>Síguenos en Instagram<small>@pololos_elotes · etiquétanos</small></span></a>
+    <a class="btn" href="https://maps.app.goo.gl/qxTfb5SvaKFfiMCz6" target="_blank" rel="noopener">
+      <span class="ic y"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span>
+      <span>Déjanos tu reseña<small>En Google · nos ayuda muchísimo</small></span></a>
+  </nav>
+
+  <h2 id="menu">Menú</h2>
+  <div id="carta"></div>
+
+  <h2>Horario</h2>
+  <dl id="hor"></dl>
+  <p class="dir">📍 Castaños 102, Chavarría, Paseos de Chavarría, Hgo. · <a href="https://maps.app.goo.gl/qxTfb5SvaKFfiMCz6" target="_blank" rel="noopener" style="color:var(--y)">Cómo llegar</a></p>
+
+  <p class="foot">¡Gracias por tu antojo! 🌽<small>Pololos Elotes</small></p>
+</main>
+
+<script>
+{
+/* ===== Datos del negocio ===== */
+const WA = "527712671162";
+const WA_MSG = "¡Hola! Me gustaría 🌽 ";
+/* Menú: [categoría, [[producto, precio, nota opcional], ...]]. Vacío = muestra "muy pronto" */
+const MENU = [];
+/* Horario: índice 0 = lunes; [[abre, cierra]] en horas de 24 */
+const H = [["Lunes",[]],["Martes",[]],["Miércoles",[[18,23]]],["Jueves",[[18,23]]],["Viernes",[[18,23]]],["Sábado",[[18,23]]],["Domingo",[[18,23]]]];
+/* ============================= */
+document.getElementById("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(WA_MSG);
+
+const carta = document.getElementById("carta");
+carta.innerHTML = MENU.length
+  ? MENU.map(([c,items]) => `<div class="cat"><h3>${c}</h3>${items.map(([n,p,s]) => `<div class="row"><span>${n}</span><b>$${p}</b></div>` + (s ? `<div class="row sub1"><span>${s}</span></div>` : "")).join("")}</div>`).join("")
+  : `<div class="soon"><b>Muy pronto 🌽</b><p>Mientras, pregunta por WhatsApp qué hay hoy.</p></div>`;
+
+const fmt = h => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60), ap = hh < 12 ? "a.m." : "p.m.", h12 = ((hh + 11) % 12) + 1; return h12 + (mm ? ":" + String(mm).padStart(2, "0") : "") + " " + ap; };
+const now = new Date(), d = (now.getDay() + 6) % 7, t = now.getHours() + now.getMinutes() / 60;
+document.getElementById("hor").innerHTML = H.map(([n, rs], i) =>
+  `<dt class="${i === d ? "hoy" : ""}">${n}</dt><dd class="${i === d ? "hoy" : ""}">${rs.length ? rs.map(([a, b]) => fmt(a) + " – " + fmt(b)).join("<br>") : "Cerrado"}</dd>`).join("");
+const hoy = H[d][1], abierto = hoy.find(([a, b]) => t >= a && t < b), sig = hoy.find(([a]) => a > t);
+const pill = document.getElementById("estado"), tx = document.getElementById("estadoTxt");
+if (abierto) tx.textContent = "Abierto ahora · cierra a las " + fmt(abierto[1]);
+else { pill.classList.add("off"); tx.textContent = sig ? "Cerrado · hoy abrimos a las " + fmt(sig[0]) : "Cerrado por hoy"; }
+}
+</script>
+<script>
+/* Flecha para regresar a DigitalMar: solo aparece si se abrió desde la tarjeta de DigitalMar */
+if(location.hash==="#dm"){var dmB=document.createElement("a");dmB.href="../digitalmar/";dmB.setAttribute("aria-label","Regresar a DigitalMar");
+dmB.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M15 5l-7 7 7 7"/></svg>Regresar';
+dmB.style.cssText="position:fixed;top:12px;left:12px;z-index:999;display:flex;align-items:center;gap:6px;height:44px;padding:0 16px 0 12px;border-radius:99px;background:rgba(255,255,255,.95);color:#1e0b2e;font:700 15px system-ui,sans-serif;text-decoration:none;border:1px solid #ecdff8;box-shadow:0 8px 24px -10px rgba(60,20,90,.45)";
+document.body.appendChild(dmB);}
+</script>
+</body>
+</html>
