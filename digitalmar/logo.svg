@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<path d="M8 100V60a28 28 0 0 1 56 0v40H44V60a8 8 0 0 0-16 0v40z" fill="#8b3dff"/>
+<path d="M56 100V60a28 28 0 0 1 56 0v40H92V60a8 8 0 0 0-16 0v40z" fill="#e040fb" fill-opacity=".9"/>
+<path d="M100 6l3.5 9.5L113 19l-9.5 3.5L100 32l-3.5-9.5L87 19l9.5-3.5z" fill="#ffb8f3"/>
+</svg>
