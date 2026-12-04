@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo página web · Patitas Spa · DigitalMar</title>
+<meta name="theme-color" content="#0e5a5a">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--bg:#fbf8f2;--ink:#123333;--mute:#557272;--teal:#0e5a5a;--sun:#ffc94d;--coral:#ff7a59;--card:#fff;--line:#e7e1d4}
+html{scroll-behavior:smooth}
+body{padding-top:0!important;background:var(--bg);color:var(--ink);font:16px/1.55 Bricolage,system-ui,sans-serif}
+a{color:inherit}
+.in{max-width:1040px;margin:0 auto;padding:0 20px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:600;letter-spacing:-.04em;line-height:1.05;margin:0}
+
+nav{position:sticky;top:0;z-index:20;background:rgb(251 248 242 / .9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:16px;height:62px;padding-left:128px}
+.lg{display:flex;align-items:center;gap:8px;white-space:nowrap;font:600 17px Unbounded,sans-serif;letter-spacing:-.04em;text-decoration:none}
+.lg span{width:34px;height:34px;border-radius:50%;background:var(--teal);color:var(--sun);display:grid;place-items:center;font-size:17px}
+.links{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:15px}
+.links a{text-decoration:none;opacity:.8}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:99px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;border:0}
+@media(max-width:720px){.links{display:none}.cta.sm{margin-left:auto;padding:9px 14px;font-size:14px}}
+
+.hero{padding:46px 0 30px}
+.hero .in{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(36px,7vw,62px)}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{font-size:18px;color:var(--mute);max-width:40ch;margin:16px 0 22px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ghost{padding:11px 18px;border-radius:99px;border:2px solid var(--teal);color:var(--teal);font-weight:700;text-decoration:none}
+.art{aspect-ratio:1;border-radius:40% 60% 55% 45%/50% 45% 55% 50%;background:var(--sun);position:relative;display:grid;place-items:center;font-size:clamp(110px,22vw,190px)}
+.art .tag{position:absolute;font:600 13px Bricolage;background:#fff;border-radius:99px;padding:8px 14px;box-shadow:0 10px 24px -10px rgb(0 0 0 / .3)}
+.art .t1{left:-4%;top:18%}.art .t2{right:-2%;bottom:16%}
+@media(max-width:720px){.hero .in{grid-template-columns:1fr}.art{max-width:320px;margin:0 auto;width:100%}}
+.open{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#1f7a3a;margin-top:16px}
+.open::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.open.closed{color:#a3352a}
+
+section{padding:46px 0}
+.kick{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+h2{font-size:clamp(28px,5vw,40px);margin:6px 0 18px}
+.sizes{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:18px}
+.sizes button{border:0;background:none;padding:9px 16px;border-radius:99px;font-weight:600}
+.sizes button.on{background:var(--teal);color:#fff}
+.svcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.svc .em{font-size:34px}
+.svc h3{font-size:18px;margin:10px 0 4px}
+.svc p{margin:0;color:var(--mute);font-size:15px}
+.svc .pr{margin-top:12px;font:600 22px Unbounded,sans-serif;color:var(--teal)}
+.svc .pr small{font:400 13px Bricolage;color:var(--mute)}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gal div{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;font-size:54px;position:relative;overflow:hidden}
+.gal div span{position:absolute;left:10px;bottom:10px;font:600 12px Bricolage;background:rgb(255 255 255 / .9);border-radius:99px;padding:4px 10px}
+@media(max-width:720px){.gal{grid-template-columns:1fr 1fr}}
+
+.revs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.rev{flex:0 0 min(300px,82%);scroll-snap-align:start;background:var(--teal);color:#e8f4f2;border-radius:22px;padding:20px}
+.rev b{color:var(--sun);letter-spacing:2px}
+.rev p{margin:8px 0 10px;font-size:16px;color:#fff}
+
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.hrs div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.hrs div.today{font-weight:700;color:var(--teal)}
+.map{min-height:200px;border-radius:22px;background:repeating-linear-gradient(45deg,#e8efe9 0 12px,#e1e9e3 12px 24px);display:grid;place-items:center;text-align:center;padding:20px;border:1px solid var(--line)}
+.map b{display:block;font-size:40px}
+@media(max-width:720px){.visit{grid-template-columns:1fr}}
+footer{padding:26px 0;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="lg" href="#"><span>🐾</span>Patitas Spa</a>
+  <div class="links"><a href="#servicios">Servicios</a><a href="#galeria">Galería</a><a href="#opiniones">Opiniones</a><a href="#visita">Visítanos</a></div>
+  <button class="cta sm" data-t>Agendar</button>
+</div></nav>
+
+<header class="hero"><div class="in">
+  <div>
+    <h1>Tu perro, <em>limpio, feliz</em> y consentido.</h1>
+    <p>Baño, corte y spa para perros de todos los tamaños, con productos suaves y mucho cariño.</p>
+    <div class="row"><button class="cta" data-t>🗓️ Agenda por WhatsApp</button><a class="ghost" href="#servicios">Ver precios</a></div>
+    <div class="open" id="open">Abierto ahora</div>
+  </div>
+  <div class="art" aria-hidden="true">🐶<span class="tag t1">🛁 Baño con aroma</span><span class="tag t2">⭐ 4.9 en Google</span></div>
+</div></header>
+
+<section id="servicios"><div class="in">
+  <div class="kick">Servicios y precios</div>
+  <h2>Elige el tamaño de tu perro</h2>
+  <div class="sizes" id="sizes"><button data-s="0" class="on">Chico</button><button data-s="1">Mediano</button><button data-s="2">Grande</button></div>
+  <div class="svcs">
+    <div class="svc"><div class="em">🛁</div><h3>Baño completo</h3><p>Shampoo, secado, perfume, corte de uñas y limpieza de oídos.</p><div class="pr" data-p="180,240,320">$180 <small>MXN</small></div></div>
+    <div class="svc"><div class="em">✂️</div><h3>Baño y corte</h3><p>Todo lo del baño más corte de raza o el que tú elijas.</p><div class="pr" data-p="280,360,460">$280 <small>MXN</small></div></div>
+    <div class="svc"><div class="em">💆</div><h3>Spa deluxe</h3><p>Mascarilla hidratante, masaje relajante y moño de regalo.</p><div class="pr" data-p="350,430,540">$350 <small>MXN</small></div></div>
+    <div class="svc"><div class="em">🦷</div><h3>Higiene dental</h3><p>Cepillado y limpieza para un aliento fresco.</p><div class="pr" data-p="120,140,170">$120 <small>MXN</small></div></div>
+  </div>
+</div></section>
+
+<section id="galeria" style="background:#fff"><div class="in">
+  <div class="kick">Galería</div>
+  <h2>Clientes felices</h2>
+  <div class="gal">
+    <div style="background:#ffe7a6">🐕<span>Rocky</span></div><div style="background:#cdeee9">🐩<span>Luna</span></div>
+    <div style="background:#ffd6cb">🦮<span>Max</span></div><div style="background:#e3ddff">🐕‍🦺<span>Canela</span></div>
+  </div>
+</div></section>
+
+<section id="opiniones"><div class="in">
+  <div class="kick">Opiniones</div>
+  <h2>Lo que dicen de nosotros</h2>
+  <div class="revs">
+    <div class="rev"><b>★★★★★</b><p>Mi perrita salió oliendo delicioso y súper tranquila. ¡Ya es nuestra estética de cabecera!</p><small>Andrea · Google</small></div>
+    <div class="rev"><b>★★★★★</b><p>Agendar por WhatsApp es facilísimo y siempre son puntuales.</p><small>Jorge · Google</small></div>
+    <div class="rev"><b>★★★★★</b><p>El corte quedó tal cual se lo pedí. Muy buen trato.</p><small>Fernanda · Facebook</small></div>
+  </div>
+</div></section>
+
+<section id="visita" style="background:#fff"><div class="in">
+  <div class="kick">Visítanos</div>
+  <h2>Horario y ubicación</h2>
+  <div class="visit">
+    <div class="box hrs" id="hrs"></div>
+    <div class="map"><div><b>📍</b>Aquí va el mapa de tu negocio<br><small style="color:var(--mute)">Con botón de “Cómo llegar” en Google Maps</small></div></div>
+  </div>
+</div></section>
+
+<footer>Patitas Spa · negocio de ejemplo · página hecha por DigitalMar</footer>
+
+<script src="demo.js" data-cta="Hola DigitalMar, vi el demo de página web y quiero una para mi negocio"></script>
+<script src="../wa.js"></script>
+<script>
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>toast("🐾 En tu página, este botón abre WhatsApp para agendar"));
+// precios por tamaño
+document.querySelectorAll("#sizes button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#sizes button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("[data-p]").forEach(p=>{p.firstChild.textContent="$"+p.dataset.p.split(",")[b.dataset.s]+" ";});
+});
+// horario
+const H=[["Domingo",null],["Lunes",[9,19]],["Martes",[9,19]],["Miércoles",[9,19]],["Jueves",[9,19]],["Viernes",[9,19]],["Sábado",[9,15]]];
+const now=new Date(),d=now.getDay(),hr=now.getHours(),box=document.getElementById("hrs");
+box.innerHTML='<h3 style="font-size:18px;margin-bottom:10px">Horario</h3>'+[1,2,3,4,5,6,0].map(i=>`<div class="${i===d?"today":""}"><span>${H[i][0]}${i===d?" (hoy)":""}</span><span>${H[i][1]?H[i][1][0]+":00 – "+H[i][1][1]+":00":"Cerrado"}</span></div>`).join("");
+const t=H[d][1],op=document.getElementById("open");
+if(t&&hr>=t[0]&&hr<t[1])op.textContent="Abierto ahora · cierra a las "+t[1]+":00";else{op.textContent="Cerrado ahora · agenda por WhatsApp";op.classList.add("closed");}
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo foto y video · Crea tu anuncio · DigitalMar</title>
+<meta name="theme-color" content="#fbf7ff">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--bg:#fbf7ff;--card:#ffffff;--line:#ecdff8;--ink:#1e0b2e;--mute:#6e5a83;--grad:linear-gradient(100deg,#7c3aed,#d946ef)}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Bricolage,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:1fr 330px;gap:22px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}.pvw{order:-1;position:static}}
+h1{font:600 22px/1.15 Unbounded,sans-serif;letter-spacing:-.04em;margin:0}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);margin:6px 0 16px}
+.f{display:grid;gap:12px}
+label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}
+input{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px}
+input:focus{outline:2px solid #e040fb;outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 13px;font-weight:600;font-size:14px}
+.chips button.on{border-color:#c026d3;background:#f4e9ff;color:#86198f}
+.how{margin-top:20px;display:grid;gap:8px}
+.how div{display:flex;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:14px}
+.how b{color:#fff;flex:none;width:24px;height:24px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:12px}
+
+@media(min-width:761px){.pvw{position:sticky;top:14px}}
+.fmt{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:10px}
+.fmt button{flex:1;border:0;background:none;padding:8px;border-radius:99px;font-weight:700;font-size:14px}
+.fmt button.on{background:var(--ink);color:var(--bg)}
+.frame{position:relative;margin:0 auto;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -24px rgb(60 20 90 / .55);transition:aspect-ratio .3s}
+.frame.post{aspect-ratio:1}
+.bgfx{position:absolute;left:50%;top:50%;width:240%;aspect-ratio:1;translate:-50% -50%;animation:drift 9s linear infinite}
+@keyframes drift{to{rotate:360deg}}
+.sc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:26px;opacity:0}
+.reel .s1{animation:s 9s infinite}
+.reel .s2{animation:s 9s 3s infinite}
+.reel .s3{animation:s 9s 6s infinite}
+@keyframes s{0%{opacity:0;transform:scale(.9)}5%{opacity:1;transform:scale(1)}30%{opacity:1;transform:scale(1.03)}35%,100%{opacity:0;transform:scale(1.1)}}
+.em{font-size:64px;line-height:1;display:block;margin-bottom:10px}
+.nm{font:600 26px/1.05 Unbounded,sans-serif;letter-spacing:-.04em}
+.pr{font:600 40px/1 Unbounded,sans-serif;letter-spacing:-.05em}
+.dt{font-size:16px;margin-top:10px;opacity:.9}
+.ct{display:inline-block;margin-top:14px;padding:11px 18px;border-radius:99px;font-weight:700;font-size:15px}
+.prog{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
+.prog i{flex:1;height:3px;border-radius:3px;background:rgb(255 255 255 / .3);overflow:hidden}
+.prog i::after{content:"";display:block;height:100%;width:0;background:#fff}
+.reel .prog i:nth-child(1)::after{animation:pg 9s infinite}
+.reel .prog i:nth-child(2)::after{animation:pg 9s 3s infinite}
+.reel .prog i:nth-child(3)::after{animation:pg 9s 6s infinite}
+@keyframes pg{0%{width:0}33.3%,100%{width:100%}}
+.reel .prog i:nth-child(2)::after,.reel .prog i:nth-child(3)::after{animation-fill-mode:backwards}
+.postv{position:absolute;inset:0;display:none;flex-direction:column;justify-content:space-between;padding:22px;text-align:left}
+.frame.post .postv{display:flex}
+.frame.post .sc,.frame.post .prog{display:none}
+.postv .pr{font-size:44px}
+.who{display:flex;align-items:center;gap:8px;font-weight:700}
+.who i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:rgb(255 255 255 / .2)}
+.rp{display:block;margin:10px auto 0;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 16px;font-weight:700}
+.cap{text-align:center;font-size:12px;color:var(--mute);margin-top:8px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section>
+    <h1>Crea tu <span>anuncio</span> en segundos</h1>
+    <p class="sub">Escribe tus datos y mira tu reel o post al instante. Así edito el contenido de tu negocio, con tus propias fotos y videos.</p>
+    <div class="f">
+      <label>Nombre del negocio<input id="iN" value="Café Aurora" maxlength="24"></label>
+      <label>Promoción<input id="iP" value="2×1 en lattes" maxlength="22"></label>
+      <label>Detalle<input id="iD" value="Todos los martes de 4 a 7 pm" maxlength="40"></label>
+      <label>Llamado a la acción<input id="iC" value="Pide por WhatsApp" maxlength="26"></label>
+      <label>Emoji<div class="chips" id="emj"><button class="on">☕</button><button>💅</button><button>🐶</button><button>🌽</button><button>🍕</button><button>💇‍♀️</button></div></label>
+      <label>Estilo<div class="chips" id="sty"><button class="on" data-s="0">Neón morado</button><button data-s="1">Fresco</button><button data-s="2">Elegante</button><button data-s="3">Cálido</button></div></label>
+    </div>
+    <div class="how">
+      <div><b>1</b>Me mandas fotos o videos de tu negocio, aunque sean del celular.</div>
+      <div><b>2</b>Los edito: luz, color, cortes, texto, música y tu logo.</div>
+      <div><b>3</b>Te entrego reels, historias y posts listos para publicar.</div>
+    </div>
+  </section>
+
+  <aside class="pvw">
+    <div class="fmt"><button class="on" data-f="reel">Reel / Historia</button><button data-f="post">Post</button></div>
+    <div class="frame reel" id="fr">
+      <div class="bgfx" id="bg"></div>
+      <div class="prog"><i></i><i></i><i></i></div>
+      <div class="sc s1"><div><span class="em" data-e></span><div class="nm" data-n></div></div></div>
+      <div class="sc s2"><div><div class="pr" data-p></div><div class="dt" data-d></div></div></div>
+      <div class="sc s3"><div><span class="em" style="font-size:44px">📲</span><div class="nm" data-n style="font-size:20px"></div><span class="ct" data-c></span></div></div>
+      <div class="postv"><div class="who"><i data-e></i><span data-n></span></div><div><div class="pr" data-p></div><div class="dt" data-d></div></div><span class="ct" data-c style="align-self:start"></span></div>
+    </div>
+    <button class="rp" id="rp">↺ Repetir</button>
+    <p class="cap">Vista previa · en tu reel van tus videos de fondo y música</p>
+  </aside>
+</main>
+
+<script src="demo.js" data-cta="Hola DigitalMar, vi el demo de foto y video y quiero contenido para mi negocio"></script>
+<script src="../wa.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const ST=[
+ {bg:"conic-gradient(from 0deg,#8b3dff,#e040fb,#3b1366,#8b3dff)",ink:"#fff",ct:"#fff",ctI:"#3b1366"},
+ {bg:"conic-gradient(from 0deg,#22c1a5,#b6f36a,#18a0c9,#22c1a5)",ink:"#06302a",ct:"#06302a",ctI:"#fff"},
+ {bg:"conic-gradient(from 0deg,#111,#2b2b2b,#4a3f35,#111)",ink:"#f3e6cf",ct:"#f3e6cf",ctI:"#111"},
+ {bg:"conic-gradient(from 0deg,#ff7a45,#ffc94d,#e2512b,#ff7a45)",ink:"#3a1205",ct:"#3a1205",ctI:"#fff"}];
+let s=0,e="☕";
+function upd(){
+  const v={n:$("iN").value||"Tu negocio",p:$("iP").value||"Tu promo",d:$("iD").value,c:$("iC").value||"Escríbenos"};
+  document.querySelectorAll("[data-n]").forEach(x=>x.textContent=v.n);
+  document.querySelectorAll("[data-p]").forEach(x=>x.textContent=v.p);
+  document.querySelectorAll("[data-d]").forEach(x=>x.textContent=v.d);
+  document.querySelectorAll("[data-c]").forEach(x=>{x.textContent=v.c;x.style.background=ST[s].ct;x.style.color=ST[s].ctI;});
+  document.querySelectorAll("[data-e]").forEach(x=>x.textContent=e);
+  $("bg").style.background=ST[s].bg;$("fr").style.color=ST[s].ink;
+}
+["iN","iP","iD","iC"].forEach(id=>$(id).addEventListener("input",upd));
+$("emj").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("emj").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));e=b.textContent;upd();});
+$("sty").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("sty").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));s=+b.dataset.s;upd();});
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));$("fr").className="frame "+b.dataset.f;$("rp").style.visibility=b.dataset.f==="reel"?"visible":"hidden";});
+$("rp").onclick=()=>{const f=$("fr"),c=f.className;f.className="frame";void f.offsetWidth;f.className=c;};
+upd();
+</script>
+</body>
+</html>

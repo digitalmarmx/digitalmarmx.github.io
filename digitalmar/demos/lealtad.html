@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo programa de lealtad · Esquites La Esquina · DigitalMar</title>
+<meta name="theme-color" content="#1f3d1a">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--bg:#fff8e6;--ink:#1f2a12;--mute:#6f7356;--g:#2f5a22;--y:#ffcc33;--r:#e2512b;--card:#fff;--line:#eee2bf}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Bricolage,system-ui,sans-serif}
+.wrap{max-width:440px;margin:0 auto;padding:24px 18px}
+h1{font:600 21px/1.2 Unbounded,sans-serif;letter-spacing:-.04em;margin:0;text-align:center}
+.sub{text-align:center;color:var(--mute);margin:6px 0 18px}
+.card{border-radius:26px;padding:20px;background:var(--g);color:#fff8e6;position:relative;overflow:hidden;box-shadow:0 24px 40px -22px rgb(31 61 26 / .8)}
+.card::before{content:"🌽";position:absolute;right:-18px;top:-22px;font-size:120px;opacity:.12;transform:rotate(18deg)}
+.ch{display:flex;justify-content:space-between;align-items:start;gap:10px;position:relative}
+.ch b{font:600 18px Unbounded,sans-serif;letter-spacing:-.04em;display:block}
+.ch small{opacity:.8}
+.who{font-size:13px;background:rgb(255 255 255 / .14);padding:5px 10px;border-radius:99px;white-space:nowrap}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 14px;position:relative}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed rgb(255 248 230 / .4);display:grid;place-items:center;font-size:26px}
+.st.on{border:0;background:var(--y);animation:pop .35s}
+.st.gift{border-color:var(--y);border-style:solid}
+@keyframes pop{0%{transform:scale(.3) rotate(-30deg)}70%{transform:scale(1.12)}}
+.bar{height:8px;border-radius:9px;background:rgb(255 255 255 / .18);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--y);transition:width .4s;width:0}
+.msg{margin-top:10px;font-size:15px;min-height:24px}
+.prize{display:none;margin-top:14px;background:var(--y);color:var(--ink);border-radius:16px;padding:14px;text-align:center;font-weight:700}
+.prize.on{display:block;animation:pop .4s}
+.biz{margin-top:14px;width:100%;border:0;border-radius:16px;padding:15px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.hint{font-size:13px;color:var(--mute);text-align:center;margin:8px 0 0}
+.box{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.box h2{font:600 15px Unbounded,sans-serif;letter-spacing:-.03em;margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats b{display:block;font:600 22px Unbounded,sans-serif;color:var(--g)}
+.stats small{color:var(--mute);font-size:12px}
+.hist{list-style:none;margin:0;padding:0;font-size:14px;max-height:190px;overflow:auto}
+.hist li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.hist li:last-child{border:0}
+.reset{display:block;margin:14px auto 0;border:0;background:none;color:var(--mute);text-decoration:underline;font-size:13px}
+.why{margin-top:18px;display:grid;gap:8px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px}
+dialog{border:0;border-radius:26px;padding:22px;width:min(330px,92vw);background:var(--card);color:var(--ink);text-align:center}
+dialog::backdrop{background:rgb(31 42 18 / .55)}
+dialog h3{font:600 17px Unbounded,sans-serif;letter-spacing:-.03em;margin:0}
+dialog p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.dots{display:flex;justify-content:center;gap:12px;margin:16px 0}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--g)}
+.dots i.on{background:var(--g)}
+.dots.err{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{border:0;border-radius:14px;padding:14px 0;background:#f4efdc;font-size:20px;font-weight:700}
+input[type=text]{width:100%;margin-top:14px;border:2px solid var(--line);border-radius:14px;padding:12px;font:inherit}
+.ok{margin-top:10px;width:100%;border:0;border-radius:14px;padding:13px;background:var(--g);color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Tarjeta de lealtad digital</h1>
+  <p class="sub">Tu cliente la guarda en su celular. Tú le pones el sello.</p>
+
+  <section class="card" aria-live="polite">
+    <div class="ch"><div><b>Esquites La Esquina</b><small>8 sellos = 1 esquite grande gratis</small></div><span class="who" id="who">👤 Cliente</span></div>
+    <div class="stamps" id="stamps"></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="msg" id="msg"></div>
+    <div class="prize" id="prize">🎉 ¡Tarjeta completa! Muéstrala en caja para canjear tu esquite gratis.</div>
+  </section>
+
+  <button class="biz" id="biz">🧾 Soy el negocio: poner sello</button>
+  <p class="hint">PIN de este demo: <b>1234</b> (solo el negocio lo sabe)</p>
+
+  <section class="box"><h2>Lo que ve el negocio</h2>
+    <div class="stats"><div><b id="sV">0</b><small>visitas</small></div><div><b id="sP">0</b><small>premios dados</small></div><div><b id="sN">0</b><small>para el premio</small></div></div>
+  </section>
+  <section class="box"><h2>Historial</h2><ul class="hist" id="hist"></ul></section>
+
+  <div class="why">
+    <div>🔁 <b>Hace que regresen:</b> cuando les faltan pocos sellos, vuelven a ti y no a la competencia.</div>
+    <div>📲 <b>Nada de tarjetas de papel</b> que se pierden. Se abre desde la placa NFC o un QR.</div>
+    <div>🎨 <b>Con tu marca:</b> tus colores, tu premio y el número de sellos que tú quieras.</div>
+  </div>
+  <button class="reset" id="reset">Reiniciar demo</button>
+</main>
+
+<dialog id="nameDlg"><h3>¡Bienvenido! 🌽</h3><p>¿Cómo te llamas? Así aparece en tu tarjeta.</p>
+  <input type="text" id="nm" placeholder="Tu nombre" maxlength="20"><button class="ok" id="nmOk">Crear mi tarjeta</button></dialog>
+<dialog id="pinDlg"><h3 id="pinT">PIN del negocio</h3><p id="pinP">Escribe el PIN para poner el sello</p>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="pad"></div></dialog>
+
+<script src="demo.js" data-cta="Hola DigitalMar, vi el demo de la tarjeta de lealtad y quiero una para mi negocio"></script>
+<script src="../wa.js"></script>
+<script>
+const N=8,KEY="dm-demo-lealtad";
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=S||{name:"",count:0,visits:0,prizes:0,hist:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+for(let i=0;i<N;i++){const d=document.createElement("div");d.className="st"+(i===N-1?" gift":"");$("stamps").appendChild(d);}
+function render(){
+  $("who").textContent="👤 "+(S.name||"Cliente");
+  [...$("stamps").children].forEach((d,i)=>{const on=i<S.count;d.classList.toggle("on",on);d.textContent=on?"🌽":(i===N-1?"🎁":"");});
+  $("fill").style.width=(S.count/N*100)+"%";
+  const left=N-S.count;
+  $("msg").textContent=S.count===N?"":S.count===0?"Junta "+N+" sellos y tu esquite grande es gratis.":left<=2?"¡Ya casi! Te faltan "+left+" 🔥":"Llevas "+S.count+". Te faltan "+left+".";
+  $("prize").classList.toggle("on",S.count===N);
+  $("biz").textContent=S.count===N?"🎁 Soy el negocio: canjear premio":"🧾 Soy el negocio: poner sello";
+  $("sV").textContent=S.visits;$("sP").textContent=S.prizes;$("sN").textContent=left;
+  $("hist").innerHTML=S.hist.length?S.hist.slice().reverse().map(h=>`<li><span>${esc(h[1])}</span><span style="color:var(--mute)">${esc(h[0])}</span></li>`).join(""):'<li style="color:var(--mute)">Todavía no hay movimientos.</li>';
+}
+const stamp=()=>new Date().toLocaleString("es-MX",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+// nombre
+if(!S.name)setTimeout(()=>$("nameDlg").showModal(),400);
+$("nmOk").onclick=()=>{S.name=$("nm").value.trim()||"Cliente";save();render();$("nameDlg").close();toast("✅ Tarjeta creada. Se guarda en tu celular.");};
+// PIN
+let pin="";
+const keys=["1","2","3","4","5","6","7","8","9","⌫","0","✓"];
+keys.forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>press(k);$("pad").appendChild(b);});
+function dots(){[...$("dots").children].forEach((d,i)=>d.classList.toggle("on",i<pin.length));}
+function press(k){
+  if(k==="⌫")pin=pin.slice(0,-1);else if(k==="✓"){}else if(pin.length<4)pin+=k;
+  dots();
+  if(pin.length===4){
+    if(pin==="1234"){$("pinDlg").close();pin="";dots();act();}
+    else{$("dots").classList.add("err");setTimeout(()=>{$("dots").classList.remove("err");pin="";dots();},400);toast("PIN incorrecto. Así nadie se pone sellos solo 😉");}
+  }
+}
+function act(){
+  if(S.count===N){S.count=0;S.prizes++;S.hist.push([stamp(),"🎁 Premio canjeado"]);toast("🎉 Premio entregado. La tarjeta vuelve a empezar.");}
+  else{S.count++;S.visits++;S.hist.push([stamp(),"🌽 Sello "+S.count+" de "+N]);toast(S.count===N?"🎉 ¡Completó su tarjeta!":"✅ Sello agregado");}
+  save();render();
+}
+$("biz").onclick=()=>{$("pinT").textContent=S.count===N?"Canjear premio":"PIN del negocio";$("pinP").textContent=S.count===N?"Escribe el PIN para entregar el premio":"Escribe el PIN para poner el sello";$("pinDlg").showModal();};
+$("pinDlg").addEventListener("click",e=>{if(e.target===$("pinDlg"))$("pinDlg").close();});
+$("reset").onclick=()=>{S={name:S.name,count:0,visits:0,prizes:0,hist:[]};save();render();toast("Demo reiniciado");};
+render();
+</script>
+</body>
+</html>

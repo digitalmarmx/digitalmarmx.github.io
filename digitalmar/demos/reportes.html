@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo reporte de ventas · DigitalMar</title>
+<meta name="theme-color" content="#f5f2fa">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--bg:#f5f2fa;--card:#fff;--ink:#1d1230;--mute:#6e6485;--line:#e7e1f0;--v:#7c3aed;--f:#d946ef;--up:#1f8a4c;--down:#c2362b}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Bricolage,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px}
+.top{display:flex;flex-wrap:wrap;align-items:end;gap:12px;justify-content:space-between}
+h1{font:600 22px/1.15 Unbounded,sans-serif;letter-spacing:-.04em;margin:0}
+.top p{margin:4px 0 0;color:var(--mute)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#efe6fd;color:var(--v);padding:4px 9px;border-radius:99px;margin-bottom:8px}
+.months{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.months button{border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:600}
+.months button.on{background:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}
+.k{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.k small{color:var(--mute);font-size:13px}
+.k b{display:block;font:600 22px Unbounded,sans-serif;letter-spacing:-.04em;margin:4px 0 2px}
+.k em{font-style:normal;font-size:13px;font-weight:700}
+.k em.u{color:var(--up)}.k em.d{color:var(--down)}
+.g{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:700px){.g{grid-template-columns:1fr}}
+.p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.p h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
+.p h2 small{font-weight:400;color:var(--mute)}
+svg.ch{width:100%;height:auto;display:block;overflow:visible}
+.tip{font-size:13px;color:var(--mute);min-height:20px;margin-top:6px}
+.prod{display:grid;gap:9px}
+.pr div{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px}
+.pr i{display:block;height:9px;border-radius:9px;background:linear-gradient(90deg,var(--v),var(--f));transition:width .5s}
+.hrs{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;align-items:end;height:110px}
+.hrs div{border-radius:5px 5px 2px 2px;background:#e9dffb;position:relative;transition:height .5s}
+.hrs div.max{background:linear-gradient(180deg,var(--f),var(--v))}
+.hl{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;font-size:10px;color:var(--mute);text-align:center;margin-top:4px}
+.pay{display:flex;gap:14px;align-items:center}
+.pay ul{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:6px}
+.pay li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;background:var(--c)}
+.ins{margin-top:10px;background:var(--ink);color:#f3edff;border-radius:18px;padding:16px}
+.ins h2{font:600 15px Unbounded,sans-serif;letter-spacing:-.03em;margin:0 0 8px;color:#fff}
+.ins ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.note{font-size:12px;color:var(--mute);text-align:center;margin-top:14px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div><span class="tag">Demo · datos de ejemplo</span><h1>Ventas · Café de ejemplo</h1><p>Así verías los números de tu negocio, claros y desde el celular.</p></div>
+    <div class="months" id="months"><button data-m="0">Sep</button><button data-m="1">Oct</button><button data-m="2" class="on">Nov</button></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="g">
+    <div class="p"><h2>Ventas por día <small>toca la gráfica</small></h2><svg class="ch" id="line" viewBox="0 0 600 220"></svg><div class="tip" id="tip"></div></div>
+    <div class="p"><h2>Lo más vendido</h2><div class="prod" id="prod"></div></div>
+  </div>
+  <div class="g">
+    <div class="p"><h2>¿A qué hora vienen? <small>tickets por hora</small></h2><div class="hrs" id="hrs"></div><div class="hl"></div></div>
+    <div class="p"><h2>Forma de pago</h2><div class="pay"><svg width="110" height="110" viewBox="0 0 42 42" id="pie"></svg><ul id="payl"></ul></div></div>
+  </div>
+  <div class="ins"><h2>💡 Lo que dicen tus números</h2><ul id="ins"></ul></div>
+  <p class="note">Hecho al estilo de un reporte de Power BI. Con tus ventas reales, se actualiza solo.</p>
+</main>
+
+<script src="demo.js" data-cta="Hola DigitalMar, vi el demo de reportes y quiero ver los números de mi negocio"></script>
+<script src="../wa.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const MN=["Septiembre","Octubre","Noviembre"],MD=[30,31,30],FIRST=[2,4,0];// día de la semana del 1° (2026)
+const PRODUCTS=["Latte","Americano","Frappé de cajeta","Pan de elote","Chocolate","Croissant"];
+function rnd(seed){return()=>((seed=(seed*16807)%2147483647)/2147483647);}
+function month(m){
+  const r=rnd(42+m*7),days=[];
+  for(let d=0;d<MD[m];d++){const wd=(FIRST[m]+d)%7,base=[2600,1500,1600,1650,1800,2500,3400][wd];days.push(Math.round(base*(0.85+r()*0.3)*(1+m*0.12)));}
+  const total=days.reduce((a,b)=>a+b,0),tickets=Math.round(total/(78+m*3));
+  const prod=PRODUCTS.map((p,i)=>[p,Math.round((14-i*2)*(0.8+r()*0.4)*tickets/30)]).sort((a,b)=>b[1]-a[1]);
+  const hrs=[8,14,22,18,12,16,20,14,10,12,18,16,8].map(v=>Math.round(v*(0.8+r()*0.4)));
+  if(m===2)hrs[10]+=8;
+  const pay=[[48-m*4,"Efectivo","#7c3aed"],[34+m*2,"Tarjeta","#d946ef"],[18+m*2,"Transferencia","#c4b5fd"]];
+  return{days,total,tickets,avg:total/tickets,news:[34,41,57][m],prod,hrs,pay};
+}
+const D=[0,1,2].map(month);
+const money=v=>"$"+Math.round(v).toLocaleString("es-MX");
+function delta(a,b){if(b==null)return '<em>—</em>';const p=(a-b)/b*100;return `<em class="${p>=0?"u":"d"}">${p>=0?"▲":"▼"} ${Math.abs(p).toFixed(0)}% vs mes anterior</em>`;}
+function render(m){
+  const x=D[m],pv=D[m-1];
+  $("kpis").innerHTML=[["Ventas del mes",money(x.total),pv&&pv.total,x.total],["Tickets",x.tickets.toLocaleString("es-MX"),pv&&pv.tickets,x.tickets],["Ticket promedio",money(x.avg),pv&&pv.avg,x.avg],["Clientes nuevos",x.news,pv&&pv.news,x.news]]
+    .map(([l,v,p,raw])=>`<div class="k"><small>${l}</small><b>${v}</b>${delta(raw,p)}</div>`).join("");
+  // línea
+  const W=600,H=200,max=Math.max(...x.days)*1.1,n=x.days.length,px=i=>20+i*(W-40)/(n-1),py=v=>H-v/max*(H-20);
+  const pts=x.days.map((v,i)=>[px(i),py(v)]);
+  const path="M"+pts.map(p=>p.join(",")).join("L");
+  const area=path+`L${px(n-1)},${H}L${px(0)},${H}Z`;
+  let grid="";for(let g=1;g<=3;g++){const v=max*g/4;grid+=`<line x1="20" x2="${W-20}" y1="${py(v)}" y2="${py(v)}" stroke="#eee8f6"/><text x="${W-18}" y="${py(v)-4}" font-size="11" fill="#9a90ad" text-anchor="end">${money(v)}</text>`;}
+  $("line").innerHTML=`<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a46bff" stop-opacity=".35"/><stop offset="1" stop-color="#a46bff" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#ar)"/><path d="${path}" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round"/><circle id="dot" r="6" fill="#d946ef" stroke="#fff" stroke-width="3" cx="-20" cy="-20"/>`+
+    x.days.map((v,i)=>`<rect x="${px(i)-(W-40)/(n-1)/2}" y="0" width="${(W-40)/(n-1)}" height="${H}" fill="transparent" data-i="${i}" style="cursor:pointer"/>`).join("")+
+    `<text x="20" y="${H+16}" font-size="11" fill="#9a90ad">1 ${MN[m].slice(0,3).toLowerCase()}</text><text x="${W-20}" y="${H+16}" font-size="11" fill="#9a90ad" text-anchor="end">${n} ${MN[m].slice(0,3).toLowerCase()}</text>`;
+  const WD=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  const show=i=>{const d=$("dot");d.setAttribute("cx",pts[i][0]);d.setAttribute("cy",pts[i][1]);$("tip").textContent=`${WD[(FIRST[m]+i)%7]} ${i+1} de ${MN[m].toLowerCase()}: ${money(x.days[i])}`;};
+  $("line").querySelectorAll("[data-i]").forEach(r=>{r.onclick=()=>show(+r.dataset.i);r.onmouseenter=()=>show(+r.dataset.i);});
+  const best=x.days.indexOf(Math.max(...x.days));show(best);
+  // productos
+  const pm=x.prod[0][1];$("prod").innerHTML=x.prod.map(([p,v])=>`<div class="pr"><div><span>${p}</span><b>${v}</b></div><i style="width:${v/pm*100}%"></i></div>`).join("");
+  // horas
+  const hm=Math.max(...x.hrs);$("hrs").innerHTML=x.hrs.map(v=>`<div class="${v===hm?"max":""}" style="height:${v/hm*100}%" title="${v} tickets"></div>`).join("");
+  document.querySelector(".hl").innerHTML=x.hrs.map((_,i)=>`<span>${8+i}</span>`).join("");
+  // pago
+  let a=0;$("pie").innerHTML=`<circle r="15.9" cx="21" cy="21" fill="none" stroke="#f1ecf8" stroke-width="7"/>`+x.pay.map(([v,,c])=>{const s=`<circle r="15.9" cx="21" cy="21" fill="none" stroke="${c}" stroke-width="7" stroke-dasharray="${v} ${100-v}" stroke-dashoffset="${25-a}"/>`;a+=v;return s;}).join("");
+  $("payl").innerHTML=x.pay.map(([v,l,c])=>`<li style="--c:${c}">${l} <b>${v}%</b></li>`).join("");
+  // insights
+  const bh=8+x.hrs.indexOf(hm);
+  $("ins").innerHTML=`<li>Tu mejor día fue el <b>${WD[(FIRST[m]+best)%7]} ${best+1}</b> con ${money(x.days[best])}. Los sábados venden casi el doble que entre semana.</li>
+  <li>La hora con más gente es a las <b>${bh}:00</b>: ten personal extra y producto listo.</li>
+  <li><b>${x.prod[0][0]}</b> es lo que más sale. Una promo con <b>${x.prod[x.prod.length-1][0]}</b> puede subir sus ventas.</li>
+  ${pv?`<li>Las ventas ${x.total>=pv.total?"subieron":"bajaron"} <b>${Math.abs((x.total-pv.total)/pv.total*100).toFixed(0)}%</b> contra ${MN[m-1].toLowerCase()}.</li>`:""}`;
+}
+document.querySelectorAll("#months button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#months button").forEach(x=>x.classList.toggle("on",x===b));render(+b.dataset.m);});
+render(2);
+</script>
+</body>
+</html>

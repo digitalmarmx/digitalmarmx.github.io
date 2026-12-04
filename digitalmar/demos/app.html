@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo app de citas · Salón Luna · DigitalMar</title>
+<meta name="theme-color" content="#2a0d2e">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--bg:#fff7fb;--ink:#2a0d2e;--mute:#8a6d8f;--acc:#c026d3;--soft:#f6e3f8;--line:#efdcf1}
+body{background:#efe4f1;color:var(--ink);font:15px/1.45 Bricolage,system-ui,sans-serif}
+.intro{max-width:420px;margin:0 auto;padding:22px 20px 0;text-align:center}
+.intro h1{font:600 20px Unbounded,sans-serif;letter-spacing:-.04em;margin:0}
+.intro p{margin:6px 0 0;color:var(--mute)}
+.dev{max-width:400px;margin:16px auto 0;background:var(--bg);border-radius:38px;border:9px solid #241226;min-height:690px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px rgb(42 13 46 / .6)}
+@media(max-width:440px){.dev{border-width:0;border-radius:0;margin-top:14px;box-shadow:none}}
+.hd{padding:18px 20px 12px;display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:14px;background:var(--ink);color:#ffd2f7;display:grid;place-items:center;font-size:22px}
+.hd b{font:600 17px Unbounded,sans-serif;letter-spacing:-.04em;display:block}
+.hd small{color:var(--mute)}
+.tabs{display:flex;gap:6px;margin:0 20px;background:var(--soft);padding:4px;border-radius:14px}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:11px;font-weight:600}
+.tabs button.on{background:#fff;box-shadow:0 2px 8px rgb(42 13 46 / .1)}
+.tabs em{font-style:normal;background:var(--acc);color:#fff;border-radius:99px;padding:0 7px;font-size:12px;margin-left:4px}
+.body{flex:1;padding:16px 20px 20px;overflow:auto}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}
+.lbl:first-child{margin-top:0}
+.svc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:11px 12px;margin-bottom:8px}
+.svc .e{font-size:24px;width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.svc b{display:block}
+.svc small{color:var(--mute)}
+.svc .p{margin-left:auto;font-weight:700}
+.svc.on{border-color:var(--acc);background:#fdf2fe}
+.days{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}
+.day{flex:0 0 56px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:7px 0;text-align:center}
+.day small{display:block;color:var(--mute);font-size:11px;text-transform:uppercase}
+.day b{font-size:18px}
+.day.on{background:var(--ink);border-color:var(--ink);color:#fff}.day.on small{color:#e8c9ec}
+.day:disabled{opacity:.35;cursor:default}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.slot{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 0;font-weight:600;font-size:14px}
+.slot.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.slot:disabled{text-decoration:line-through;opacity:.4;cursor:default}
+input[type=text]{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;font:inherit;background:#fff;color:var(--ink)}
+.yn{display:flex;gap:8px}
+.yn button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-weight:600}
+.yn button.on{border-color:var(--acc);background:#fdf2fe;color:var(--acc)}
+.sum{margin-top:18px;background:var(--ink);color:#fff;border-radius:18px;padding:14px 16px}
+.sum div{display:flex;justify-content:space-between;font-size:14px;padding:2px 0;color:#e8c9ec}
+.sum div b{color:#fff}
+.go{margin-top:12px;width:100%;border:0;border-radius:14px;padding:14px;background:var(--acc);color:#fff;font-weight:700;font-size:16px}
+.go:disabled{opacity:.35;cursor:default}
+.ok{text-align:center;padding:20px 6px}
+.ok .big{font-size:56px}
+.ok h2{font:600 20px Unbounded,sans-serif;letter-spacing:-.04em;margin:6px 0}
+.ok p{color:var(--mute);margin:0 0 14px}
+.wa{display:block;text-align:center;border-radius:14px;padding:13px;background:#22b45f;color:#fff;font-weight:700;text-decoration:none}
+.link{display:block;margin:10px auto 0;border:0;background:none;color:var(--acc);font-weight:700}
+.ap{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.ap b{display:block}
+.ap small{color:var(--mute)}
+.ap button{margin-left:auto;border:0;background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+</style>
+</head>
+<body>
+<div class="intro"><h1>App para agendar citas</h1><p>Pruébala: aparta una cita como si fueras clienta.</p></div>
+<div class="dev">
+  <div class="hd"><div class="av">✦</div><div><b>Salón Luna</b><small>Uñas · Pestañas · Cejas</small></div></div>
+  <div class="tabs"><button class="on" data-tab="new">Agendar</button><button data-tab="mine">Mis citas<em id="cnt" hidden>0</em></button></div>
+  <div class="body" id="body"></div>
+</div>
+
+<script src="demo.js" data-cta="Hola DigitalMar, vi el demo de la app de citas y quiero una para mi negocio"></script>
+<script src="../wa.js"></script>
+<script>
+const SV=[["💅","Uñas acrílicas",90,350],["✨","Gelish",60,220],["👁️","Pestañas pelo a pelo",120,450],["🌸","Diseño de cejas",30,150]];
+const SLOTS=["10:00","11:00","12:00","13:00","15:00","16:00","17:00","18:00"];
+const DN=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+let st={}, tab="new";
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="dm-demo-citas";
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}};
+const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+let mine=load();
+const body=document.getElementById("body");
+function days(){const r=[],d=new Date();for(let i=0;i<8;i++){const x=new Date(d);x.setDate(d.getDate()+i);r.push(x);}return r;}
+function taken(dayIdx,s){return (dayIdx*7+SLOTS.indexOf(s)*3)%5===0;} // horarios ocupados de ejemplo
+function render(){
+  document.getElementById("cnt").hidden=!mine.length;document.getElementById("cnt").textContent=mine.length;
+  if(tab==="mine"){
+    body.innerHTML=mine.length?mine.map((a,i)=>`<div class="ap"><div style="font-size:26px">${a.e}</div><div><b>${a.s}</b><small>${a.d} · ${a.h}</small></div><button data-c="${i}">Cancelar</button></div>`).join(""):'<div class="empty">📅<br>Aún no tienes citas.<br>Ve a “Agendar”.</div>';
+    body.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{mine.splice(+b.dataset.c,1);save(mine);toast("Cita cancelada. El horario se libera para otra clienta.");render();});
+    return;
+  }
+  if(st.done){
+    const a=st.done;
+    body.innerHTML=`<div class="ok"><div class="big">🎉</div><h2>¡Cita apartada!</h2><p>${a.s}<br>${a.d} a las ${a.h}<br>A nombre de ${esc(a.n)}</p>
+    <a class="wa" target="_blank" rel="noopener" href="${waLink("Hola Salón Luna 💅 Confirmo mi cita:\n• "+a.s+"\n• "+a.d+" a las "+a.h+"\n• A nombre de "+a.n+(a.nv?"\n• Es mi primera vez":""))}">Confirmar por WhatsApp</a>
+    <p style="font-size:12px;margin-top:8px">En tu app, este mensaje te llega a ti y te avisa antes de cada cita.</p>
+    <button class="link" id="again">Agendar otra cita</button></div>`;
+    document.getElementById("again").onclick=()=>{st={};render();};return;
+  }
+  const D=days();
+  body.innerHTML=`<div class="lbl">1 · Servicio</div>${SV.map((s,i)=>`<button class="svc ${st.s===i?"on":""}" data-s="${i}"><span class="e">${s[0]}</span><span><b>${s[1]}</b><small>${s[2]} min</small></span><span class="p">$${s[3]}</span></button>`).join("")}
+  <div class="lbl">2 · Día</div><div class="days">${D.map((d,i)=>`<button class="day ${st.d===i?"on":""}" data-d="${i}" ${d.getDay()===0?"disabled":""}><small>${i===0?"Hoy":DN[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join("")}</div>
+  ${st.d!=null?`<div class="lbl">3 · Hora</div><div class="slots">${SLOTS.map(s=>`<button class="slot ${st.h===s?"on":""}" data-h="${s}" ${taken(st.d,s)?"disabled":""}>${s}</button>`).join("")}</div>`:""}
+  <div class="lbl">4 · Tus datos</div><input type="text" id="nm" placeholder="Tu nombre" value="${esc(st.n||"")}">
+  <div class="lbl">¿Es tu primera vez con nosotras?</div><div class="yn"><button data-nv="1" class="${st.nv===true?"on":""}">Sí</button><button data-nv="0" class="${st.nv===false?"on":""}">No</button></div>
+  ${st.s!=null&&st.h?`<div class="sum"><div><span>Servicio</span><b>${SV[st.s][1]}</b></div><div><span>Fecha</span><b>${fmt(D[st.d])} · ${st.h}</b></div><div><span>Total</span><b>$${SV[st.s][3]}</b></div>${st.nv?'<div><span>Primera vez</span><b>+15 min de valoración</b></div>':""}</div>`:""}
+  <button class="go" id="go" ${st.s!=null&&st.h&&st.n&&st.nv!=null?"":"disabled"}>Apartar cita</button>`;
+  body.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{st.s=+b.dataset.s;render();});
+  body.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{st.d=+b.dataset.d;st.h=null;render();});
+  body.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{st.h=b.dataset.h;render();});
+  body.querySelectorAll("[data-nv]").forEach(b=>b.onclick=()=>{st.nv=b.dataset.nv==="1";render();});
+  const nm=document.getElementById("nm");nm.oninput=()=>{st.n=nm.value.trim();document.getElementById("go").disabled=!(st.s!=null&&st.h&&st.n&&st.nv!=null);};
+  document.getElementById("go").onclick=()=>{const a={e:SV[st.s][0],s:SV[st.s][1],d:fmt(D[st.d]),h:st.h,n:st.n,nv:st.nv};mine.push(a);save(mine);st={done:a};render();};
+}
+function fmt(d){return DN[d.getDay()]+" "+d.getDate()+" "+["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][d.getMonth()];}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("on",x===b));render();});
+render();
+</script>
+</body>
+</html>

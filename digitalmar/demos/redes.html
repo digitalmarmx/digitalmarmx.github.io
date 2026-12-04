@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo redes sociales · Nails Bloom · DigitalMar</title>
+<meta name="theme-color" content="#1a0d18">
+<link rel="stylesheet" href="demo.css">
+<style>
+:root{--bg:#fdf6f8;--ink:#2a1324;--mute:#8b6f82;--rose:#e0528c;--plum:#5a1e4a;--line:#f0dde6;--card:#fff}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Bricolage,system-ui,sans-serif}
+.wrap{max-width:440px;margin:0 auto;padding:24px 16px}
+h1{font:600 21px/1.2 Unbounded,sans-serif;letter-spacing:-.04em;margin:0;text-align:center}
+.sub{text-align:center;color:var(--mute);margin:6px 0 16px}
+.sw{display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px;margin:0 auto 14px;max-width:320px}
+.sw button{flex:1;border:0;background:none;padding:10px;border-radius:99px;font-weight:700}
+.sw button.on{background:var(--ink);color:#fff}
+.sw button.on.after{background:linear-gradient(100deg,#a46bff,#ff4fd8)}
+.ig{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.pf{display:flex;align-items:center;gap:16px;padding:16px}
+.av{width:78px;height:78px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:34px;background:#eee;position:relative}
+.after .av{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(45deg,#ffb347,#e0528c,#8b3dff) border-box;border:3px solid transparent;background-color:#fff}
+.av span{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#ddd;color:#999;font:600 22px Unbounded,sans-serif}
+.after .av span{background:var(--plum);color:#ffd1e6}
+.nums{display:flex;flex:1;justify-content:space-around;text-align:center}
+.nums b{display:block;font-size:17px}
+.nums small{color:var(--mute);font-size:12px}
+.bio{padding:0 16px 12px;font-size:14px}
+.bio b{display:block}
+.bio .l{color:#2a5bd7;font-weight:600}
+.hl{display:flex;gap:14px;padding:4px 16px 14px;overflow-x:auto}
+.hl div{text-align:center;font-size:11px;flex:none}
+.hl i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid var(--line);font-style:normal;font-size:22px;margin-bottom:4px;background:#fdf2f6}
+.btnrow{display:flex;gap:6px;padding:0 16px 14px}
+.btnrow span{flex:1;text-align:center;background:#f1edf0;border-radius:9px;padding:7px;font-weight:600;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.post{aspect-ratio:4/5;display:grid;place-items:center;text-align:center;padding:8px;font:600 12px/1.15 Unbounded,sans-serif;letter-spacing:-.03em;color:#fff;border:0;cursor:pointer}
+.before .post{font:400 12px Bricolage;color:#666;cursor:default}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.score div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}
+.score b{display:block;font:600 18px Unbounded,sans-serif;color:var(--rose)}
+.before + .score b{color:var(--mute)}
+.score small{font-size:12px;color:var(--mute)}
+h2{font:600 17px Unbounded,sans-serif;letter-spacing:-.03em;margin:30px 0 4px}
+.lead{color:var(--mute);margin:0 0 12px}
+.week{display:grid;gap:8px}
+.wk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.wk .d{width:44px;text-align:center;font-size:12px;color:var(--mute);flex:none}
+.wk .d b{display:block;font-size:18px;color:var(--ink)}
+.wk .t{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;color:#fff;display:inline-block}
+.wk p{margin:3px 0 0;font-size:14px}
+.wk .h{margin-left:auto;font-size:12px;color:var(--mute);flex:none}
+.gm{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:8px}
+.gm div{display:flex;align-items:center;gap:10px;font-size:14px}
+.gm i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e7f4ea;color:#1f7a3a;font-size:14px;flex:none}
+dialog{border:0;border-radius:24px;padding:0;width:min(380px,94vw);background:#fff;color:var(--ink);overflow:hidden}
+dialog::backdrop{background:rgb(42 19 36 / .55)}
+.pv{aspect-ratio:4/5;display:grid;place-items:center;text-align:center;padding:24px;font:600 26px/1.1 Unbounded,sans-serif;letter-spacing:-.04em;color:#fff}
+.cap{padding:16px}
+.cap p{margin:0 0 8px;font-size:14px;white-space:pre-line}
+.cap .tags{color:#2a5bd7;font-size:13px}
+.cap .row{display:flex;gap:8px;margin-top:12px}
+.cap button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:700;background:#f1edf0}
+.cap button.m{background:var(--ink);color:#fff}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Manejo de redes sociales</h1>
+  <p class="sub">Mismo negocio, antes y después de DigitalMar.</p>
+  <div class="sw"><button id="bB">Antes</button><button id="bA" class="on after">Con DigitalMar ✦</button></div>
+
+  <section class="ig after" id="ig">
+    <div class="pf"><div class="av"><span id="ini">NB</span></div>
+      <div class="nums"><div><b id="nP">48</b><small>posts</small></div><div><b id="nF">1,480</b><small>seguidores</small></div><div><b id="nS">210</b><small>seguidos</small></div></div></div>
+    <div class="bio" id="bio"></div>
+    <div class="btnrow" id="btnrow"><span>Seguir</span><span>Mensaje</span><span>📅 Agendar</span></div>
+    <div class="hl" id="hl"><div><i>💰</i>Precios</div><div><i>💅</i>Diseños</div><div><i>⭐</i>Reseñas</div><div><i>📍</i>Ubicación</div><div><i>🎁</i>Promos</div></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <div class="score" id="score"></div>
+
+  <h2>Calendario de la semana</h2>
+  <p class="lead">Cada publicación con su objetivo, texto y mejor hora. Toca una.</p>
+  <div class="week" id="week"></div>
+
+  <h2>Google Maps también</h2>
+  <p class="lead">Para que te encuentren cuando buscan “uñas cerca de mí”.</p>
+  <div class="gm">
+    <div><i>✓</i>Fotos reales del local y de los trabajos</div>
+    <div><i>✓</i>Horario, teléfono y botón de WhatsApp</div>
+    <div><i>✓</i>Servicios con precio</div>
+    <div><i>✓</i>Respuesta a todas las reseñas</div>
+  </div>
+</main>
+
+<dialog id="dlg"><div class="pv" id="pv"></div><div class="cap"><p id="cp"></p><div class="tags" id="tg"></div>
+  <div class="row"><button id="copy">Copiar texto</button><button class="m" id="cls">Cerrar</button></div></div></dialog>
+
+<script src="demo.js" data-cta="Hola DigitalMar, vi el demo de redes sociales y quiero que manejen las de mi negocio"></script>
+<script src="../wa.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const C={promo:"#e0528c",trabajo:"#5a1e4a",resena:"#8b3dff",tip:"#c0397a",equipo:"#a46bff",agenda:"#2a1324"};
+const POSTS=[
+ ["promo","2×1 en gelish\nsolo martes","💅 ¡Martes de 2×1! Trae a tu amiga y las dos salen con gelish nuevo.\nAparta tu lugar por WhatsApp, el link está en la bio.","#uñaspachuca #gelish #promo"],
+ ["trabajo","Diseño de la semana: chrome rosa","✨ Este chrome rosa nos tiene enamoradas.\n¿Lo quieres para tus próximas uñas? Guárdalo y enséñanoslo en tu cita.","#nailart #chromenails #uñasbonitas"],
+ ["resena","“Me encantó, súper detallistas”","⭐⭐⭐⭐⭐ Gracias, Karla, por tu reseña.\nLeer esto nos hace el día 💕","#clientasfelices #nailsbloom"],
+ ["tip","3 tips para que tu gelish dure más","💡 1. Usa guantes al lavar.\n2. Hidrata tus cutículas.\n3. No uses tus uñas como herramienta 😅\nGuárdalo para después.","#tipsdeuñas #cuidadodeuñas"],
+ ["equipo","Conoce a Dani, nuestra artista","👋 Ella es Dani, especialista en diseño a mano alzada.\nPregunta por ella al agendar.","#equipo #nailartist"],
+ ["agenda","Sábado lleno · quedan 2 lugares el viernes","📅 El sábado ya está lleno 🙌\nQuedan 2 lugares el viernes a las 5 y a las 6. ¡Escríbenos!","#agendaabierta #uñas"],
+ ["trabajo","Francés moderno","🤍 Un clásico que nunca falla, con un toque moderno.","#frenchnails #uñaselegantes"],
+ ["promo","Primera visita −15%","🎁 ¿Primera vez con nosotras? Tienes 15% de descuento en cualquier servicio.","#promo #uñaspachuca"],
+ ["resena","“Mi lugar favorito”","⭐⭐⭐⭐⭐ Gracias por regresar mes con mes, Paola 💕","#clientasfelices"]];
+const DAYS=[["Lun",0,"7:00 pm"],["Mar",1,"1:00 pm"],["Mié",3,"8:00 pm"],["Jue",4,"7:30 pm"],["Vie",5,"11:00 am"],["Sáb",2,"6:00 pm"]];
+const NAMES={promo:"Promo",trabajo:"Trabajo real",resena:"Reseña",tip:"Tip",equipo:"Equipo",agenda:"Agenda"};
+function mode(after){
+  $("ig").className="ig "+(after?"after":"before");$("bA").className=after?"on after":"after";$("bB").className=after?"":"on";
+  $("nP").textContent=after?"48":"9";$("nF").textContent=after?"1,480":"126";$("nS").textContent=after?"210":"540";
+  $("bio").innerHTML=after?'<b>Nails Bloom 🌸</b>Uñas · gelish · nail art en Pachuca<br>📍 Centro · Mar–Sáb 10 a 7<br>👇 Agenda tu cita aquí<br><span class="l">digitalmarmx.github.io/nailsbloom</span>':'<b>nails bloom</b>uñas';
+  $("btnrow").style.display=after?"flex":"none";$("hl").style.display=after?"flex":"none";
+  $("grid").innerHTML=after?POSTS.map((p,i)=>`<button class="post" data-i="${i}" style="background:${C[p[0]]}">${p[1].replace("\n","<br>")}</button>`).join(""):
+    ["foto borrosa","meme","foto sin luz","“abierto”","captura","foto borrosa","","",""].map((t,i)=>`<div class="post" style="background:${["#ddd","#e8e8e8","#d4d4d4","#eee","#dcdcdc","#e2e2e2","#f4f4f4","#f4f4f4","#f4f4f4"][i]}">${t}</div>`).join("");
+  $("score").innerHTML=after?'<div><b>+1,100</b><small>seguidores</small></div><div><b>4 / sem</b><small>publicaciones</small></div><div><b>×3</b><small>mensajes</small></div>':'<div><b>126</b><small>seguidores</small></div><div><b>1 / mes</b><small>publicaciones</small></div><div><b>Pocos</b><small>mensajes</small></div>';
+  $("grid").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>open(+b.dataset.i));
+}
+function open(i){const p=POSTS[i];$("pv").style.background=C[p[0]];$("pv").innerHTML=p[1].replace("\n","<br>");$("cp").textContent=p[2];$("tg").textContent=p[3];$("dlg").showModal();}
+$("bA").onclick=()=>mode(true);$("bB").onclick=()=>mode(false);
+$("cls").onclick=()=>$("dlg").close();$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close();});
+$("copy").onclick=()=>{navigator.clipboard?.writeText($("cp").textContent+"\n\n"+$("tg").textContent).catch(()=>{});toast("✅ Texto copiado, listo para publicar");};
+$("week").innerHTML=DAYS.map(([d,i,h],k)=>{const p=POSTS[i];return `<button class="wk" data-i="${i}"><div class="d">${d}<b>${8+k}</b></div><div><span class="t" style="background:${C[p[0]]}">${NAMES[p[0]]}</span><p>${p[1].replace("\n"," ")}</p></div><div class="h">🕖 ${h}</div></button>`;}).join("");
+$("week").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>open(+b.dataset.i));
+mode(true);
+</script>
+</body>
+</html>
