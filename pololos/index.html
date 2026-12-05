@@ -46,11 +46,22 @@ h2{font:400 30px/1.1 "Lilita One",system-ui,sans-serif;margin:36px 0 10px;color:
 .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-weight:800}
 .row b{white-space:nowrap}
 .row.sub1{padding:0 0 4px 12px;font-size:14px;color:var(--mute);font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.chips a{padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:900;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
-.chips a:nth-child(3n+1){border-color:var(--y)}.chips a:nth-child(3n+2){border-color:var(--r)}.chips a:nth-child(3n){border-color:var(--b)}
-.grp{margin:12px 0 2px;font-size:13px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#111;background:var(--y);display:inline-block;padding:3px 10px;border-radius:8px}
-.cat{scroll-margin-top:12px}
+.grp{margin:14px 0 2px;font-size:13px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#111;background:var(--y);display:inline-block;padding:3px 10px;border-radius:8px}
+.veil{position:fixed;inset:0;background:rgb(0 0 0 / .6);z-index:9}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;max-width:520px;margin:0 auto;height:88vh;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;animation:sube .25s ease-out}
+@keyframes sube{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 10px}
+.sh h2{margin:0}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:#fff;font-size:18px;cursor:pointer}
+.x:focus-visible,.tab:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:2px 18px 12px;flex:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:42px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:#fff;font:900 15px Nunito,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--y);border-color:var(--y);color:#111}
+.panel{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 28px}
+.panel h3{font:400 26px "Lilita One",sans-serif;color:var(--y);margin:4px 0 4px}
+.nota{color:var(--mute);font-size:13px;font-weight:700;margin:14px 0 0}
+[hidden]{display:none!important}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;font-weight:700}
 dt{color:var(--mute)}dd{margin:0;text-align:right}
 .hoy{color:var(--y)!important;font-weight:900}
@@ -70,9 +81,9 @@ dt{color:var(--mute)}dd{margin:0;text-align:right}
     <a class="btn main" id="wa" target="_blank" rel="noopener">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.2-1.2-2-1-1 .8a5 5 0 0 1-2.3-2.3l.8-1-1-2z"/></svg></span>
       <span>Pide por WhatsApp<small>771 267 1162 · para llevar o a domicilio</small></span></a>
-    <a class="btn" href="#menu">
+    <button class="btn" id="verMenu" type="button">
       <span class="ic y"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
-      <span>Ver el menú<small>Elotes, esquites, fritos, crepas y eskimos</small></span></a>
+      <span>Ver el menú<small>Elotes, esquites, fritos, crepas y eskimos</small></span></button>
     <a class="btn" href="https://www.tiktok.com/@pololos_elotes" target="_blank" rel="noopener">
       <span class="ic r"><svg viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c.5 3 2.5 5 6 5"/></svg></span>
       <span>Míranos en TikTok<small>@pololos_elotes · en vivo cuando abrimos</small></span></a>
@@ -84,8 +95,6 @@ dt{color:var(--mute)}dd{margin:0;text-align:right}
       <span>Déjanos tu reseña<small>En Google · nos ayuda muchísimo</small></span></a>
   </nav>
 
-  <h2 id="menu">Menú</h2>
-  <div id="carta"></div>
 
   <h2>Horario</h2>
   <dl id="hor"></dl>
@@ -93,6 +102,12 @@ dt{color:var(--mute)}dd{margin:0;text-align:right}
 
   <p class="foot">¡Gracias por tu antojo! 🌽<small>Pololos Elotes</small></p>
 </main>
+<div class="veil" id="veil" hidden></div>
+<section class="sheet" id="menu" role="dialog" aria-modal="true" aria-labelledby="mt" hidden>
+  <div class="sh"><h2 id="mt">Menú</h2><button class="x" id="cerrar" type="button" aria-label="Cerrar menú">✕</button></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Categorías del menú"></div>
+  <div class="panel" id="carta" role="tabpanel"></div>
+</section>
 
 <script>
 {
@@ -131,12 +146,25 @@ const H = [["Lunes",[]],["Martes",[]],["Miércoles",[[18,23]]],["Jueves",[[18,23
 /* ============================= */
 document.getElementById("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(WA_MSG);
 
-const carta = document.getElementById("carta");
-const slug = s => s.normalize("NFD").replace(/[^\w]/g,"").toLowerCase();
-carta.innerHTML = MENU.length
-  ? `<div class="chips">${MENU.map(([c]) => `<a href="#m-${slug(c)}">${c}</a>`).join("")}</div>` +
-    MENU.map(([c,items]) => `<div class="cat" id="m-${slug(c)}"><h3>${c}</h3>${items.map(([n,p,s]) => p == null ? `<div class="grp">${n}</div>` : `<div class="row"><span>${n}</span><b>$${p}</b></div>` + (s ? `<div class="row sub1"><span>${s}</span></div>` : "")).join("")}</div>`).join("")
-  : `<div class="soon"><b>Muy pronto 🌽</b><p>Mientras, pregunta por WhatsApp qué hay hoy.</p></div>`;
+const carta = document.getElementById("carta"), tabs = document.getElementById("tabs");
+const menu = document.getElementById("menu"), veil = document.getElementById("veil");
+let actual = 0;
+const pinta = k => {
+  actual = k;
+  [...tabs.children].forEach((t,i) => t.setAttribute("aria-selected", i === k));
+  const [c, items] = MENU[k];
+  carta.innerHTML = `<h3>${c}</h3>` + items.map(([n,pr,s]) => pr == null ? `<div class="grp">${n}</div>` : `<div class="row"><span>${n}</span><b>$${pr}</b></div>` + (s ? `<div class="row sub1"><span>${s}</span></div>` : "")).join("") + `<p class="nota">Precios en pesos.</p>`;
+  carta.scrollTop = 0;
+};
+tabs.innerHTML = MENU.map(([c],i) => `<button class="tab" type="button" role="tab" data-i="${i}">${c}</button>`).join("");
+tabs.addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) pinta(+t.dataset.i); });
+const abrir = () => { menu.hidden = veil.hidden = false; document.body.style.overflow = "hidden"; pinta(actual); document.getElementById("cerrar").focus(); };
+const cerrar = () => { menu.hidden = veil.hidden = true; document.body.style.overflow = ""; };
+document.getElementById("verMenu").addEventListener("click", abrir);
+document.getElementById("cerrar").addEventListener("click", cerrar);
+veil.addEventListener("click", cerrar);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) cerrar(); });
+if (location.hash === "#menu") abrir();
 
 const fmt = h => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60), ap = hh < 12 ? "a.m." : "p.m.", h12 = ((hh + 11) % 12) + 1; return h12 + (mm ? ":" + String(mm).padStart(2, "0") : "") + " " + ap; };
 const now = new Date(), d = (now.getDay() + 6) % 7, t = now.getHours() + now.getMinutes() / 60;
