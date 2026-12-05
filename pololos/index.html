@@ -46,6 +46,11 @@ h2{font:400 30px/1.1 "Lilita One",system-ui,sans-serif;margin:36px 0 10px;color:
 .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-weight:800}
 .row b{white-space:nowrap}
 .row.sub1{padding:0 0 4px 12px;font-size:14px;color:var(--mute);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips a{padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:900;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.chips a:nth-child(3n+1){border-color:var(--y)}.chips a:nth-child(3n+2){border-color:var(--r)}.chips a:nth-child(3n){border-color:var(--b)}
+.grp{margin:12px 0 2px;font-size:13px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#111;background:var(--y);display:inline-block;padding:3px 10px;border-radius:8px}
+.cat{scroll-margin-top:12px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;font-weight:700}
 dt{color:var(--mute)}dd{margin:0;text-align:right}
 .hoy{color:var(--y)!important;font-weight:900}
@@ -58,7 +63,7 @@ dt{color:var(--mute)}dd{margin:0;text-align:right}
 <div class="top" aria-hidden="true"></div>
 <main class="wrap">
   <div class="logo"><img src="logo.png" alt="Pololos Elotes"></div>
-  <p class="sub">Elotes y esquites · Paseos de Chavarría</p>
+  <p class="sub">Elotes, esquites, crepas y más · Paseos de Chavarría</p>
   <div class="st"><span class="pill" id="estado"><span class="dot"></span><span id="estadoTxt">Horario abajo</span></span></div>
 
   <nav class="btns">
@@ -67,7 +72,7 @@ dt{color:var(--mute)}dd{margin:0;text-align:right}
       <span>Pide por WhatsApp<small>771 267 1162 · para llevar o a domicilio</small></span></a>
     <a class="btn" href="#menu">
       <span class="ic y"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
-      <span>Ver el menú<small>Elotes, esquites y más</small></span></a>
+      <span>Ver el menú<small>Elotes, esquites, fritos, crepas y eskimos</small></span></a>
     <a class="btn" href="https://www.tiktok.com/@pololos_elotes" target="_blank" rel="noopener">
       <span class="ic r"><svg viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c.5 3 2.5 5 6 5"/></svg></span>
       <span>Míranos en TikTok<small>@pololos_elotes · en vivo cuando abrimos</small></span></a>
@@ -95,15 +100,42 @@ dt{color:var(--mute)}dd{margin:0;text-align:right}
 const WA = "527712671162";
 const WA_MSG = "¡Hola! Me gustaría 🌽 ";
 /* Menú: [categoría, [[producto, precio, nota opcional], ...]]. Vacío = muestra "muy pronto" */
-const MENU = [];
+const MENU = [
+  ["Elotes",[
+    ["Elotes locos",null],["Top Tops",55],["Takis",65],["Doritos",65],["Cheetos Flamin' Hot",65],["Tostitos",65],
+    ["Costillas de elote",null],["Clásicas",55,"Con aderezo de chiles y ajos tatemados, queso, limón y chile"],
+    ["Costillas forradas",67,"Con aderezo de chiles y ajos tatemados, queso, limón y chile, forradas con la fritura de tu elección"],
+    ["Más elotes",null],["Elote sencillo",30],["Elote Pololos",45,"Mayonesa, limón, queso amarillo, aderezo especial de chiles y salsa macha"]]],
+  ["Esquites",[
+    ["Charolazo de esquite",null],["Top Tops",55],["Takis",65],["Doritos",65],["Cheetos Flamin' Hot",65],["Tostitos",65],
+    ["Esquites sencillos",null],["Chicos",30],["Medianos",35],["Grandes",45],["1/2 litro",60],["1 litro",120],
+    ["Especiales",null],["Maruchan con esquites",95,"Preparada con esquites, queso amarillo, aderezo especial de chiles y la fritura de tu elección"],
+    ["Esquites 3 quesos gratinados",65,"Sazonados con mantequilla y epazote, cubiertos con 3 quesos gratinados"],
+    ["Buldak Flamin' Hot",135,"Buldak con esquites sazonados con mantequilla y epazote, y Cheetos Flamin' Hot"]]],
+  ["Fritos",[
+    ["Plátanos Nutella fresa",80,"Doble porción de platanitos fritos bañados con Nutella y acompañados de fresa"],
+    ["Plátanos Philadelphia kiwi",85,"Doble porción de platanitos fritos bañados con Philadelphia con lechera, cubiertos de kiwi"],
+    ["Platanitos fritos",45],
+    ["Papas a la francesa",55,"Con mayonesa, catsup, queso amarillo y aderezo especial"],
+    ["Papas a la francesa con esquites",75,"Acompañadas de una porción de esquites con el aderezo especial"]]],
+  ["Crepas",[
+    ["Nutella con plátano",65],["Philadelphia con durazno",70],["Philadelphia con mango",70],["Philadelphia con fresa",70],
+    ["Philadelphia con kiwi",75],["Cajeta con nuez",65],["Nutella, fresa y kiwi",85],["Nutella con fresa",70],
+    ["Crema de mazapán con plátano",70],["Nutella con nuez",65],["Nutella Philadelphia",65],["Crepa sencilla",50]]],
+  ["Eskimos",[
+    ["Mora azul",40],["Pistache",40],["Chocolate Abuelita",40],["Mango",40],["Fresa",40],["Capuchino",40],["Coco",40],
+    ["Mazapán",40],["Vainilla",40],["Rompope",45],["Baileys",45],["Kahlúa",45],["Chocoreta",45],["Cookies and cream",45]]]
+];
 /* Horario: índice 0 = lunes; [[abre, cierra]] en horas de 24 */
 const H = [["Lunes",[]],["Martes",[]],["Miércoles",[[18,23]]],["Jueves",[[18,23]]],["Viernes",[[18,23]]],["Sábado",[[18,23]]],["Domingo",[[18,23]]]];
 /* ============================= */
 document.getElementById("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(WA_MSG);
 
 const carta = document.getElementById("carta");
+const slug = s => s.normalize("NFD").replace(/[^\w]/g,"").toLowerCase();
 carta.innerHTML = MENU.length
-  ? MENU.map(([c,items]) => `<div class="cat"><h3>${c}</h3>${items.map(([n,p,s]) => `<div class="row"><span>${n}</span><b>$${p}</b></div>` + (s ? `<div class="row sub1"><span>${s}</span></div>` : "")).join("")}</div>`).join("")
+  ? `<div class="chips">${MENU.map(([c]) => `<a href="#m-${slug(c)}">${c}</a>`).join("")}</div>` +
+    MENU.map(([c,items]) => `<div class="cat" id="m-${slug(c)}"><h3>${c}</h3>${items.map(([n,p,s]) => p == null ? `<div class="grp">${n}</div>` : `<div class="row"><span>${n}</span><b>$${p}</b></div>` + (s ? `<div class="row sub1"><span>${s}</span></div>` : "")).join("")}</div>`).join("")
   : `<div class="soon"><b>Muy pronto 🌽</b><p>Mientras, pregunta por WhatsApp qué hay hoy.</p></div>`;
 
 const fmt = h => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60), ap = hh < 12 ? "a.m." : "p.m.", h12 = ((hh + 11) % 12) + 1; return h12 + (mm ? ":" + String(mm).padStart(2, "0") : "") + " " + ap; };
