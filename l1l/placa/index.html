@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Placa NFC L1L</title>
+<meta name="claude:search" content="Página que se abre al acercar el celular a la placa NFC de L1L Academia de Baile en cada sucursal. El alumno con mensualidad registra su asistencia con su código o WhatsApp, ve las clases de hoy, reserva, escribe por WhatsApp, deja reseña o abre el Instagram. Diseño negro con letra de marcador y acento rojo, como una tarjeta digital o página de enlaces tipo Linktree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--ink:#f5f5f5;--mute:#a7a7b2;--red:#e3262f;--card:#17171b;--line:#2b2b33}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:repeating-linear-gradient(90deg,rgba(227,38,47,.12) 0 16px,transparent 16px 48px),repeating-linear-gradient(0deg,rgba(227,38,47,.12) 0 16px,transparent 16px 48px),var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+main{max-width:460px;margin:0 auto;padding:24px 16px 40px}
+h1,h2{font-family:'Permanent Marker',cursive;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit}
+button,.btn{cursor:pointer;min-height:52px;border-radius:16px;border:0;padding:0 18px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-decoration:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.id{text-align:center}
+.logo{width:96px;height:96px;border-radius:50%;background:#fff;color:#0d0d0f;display:grid;place-items:center;margin:0 auto 12px;font-family:'Permanent Marker',cursive;font-size:40px;box-shadow:0 0 0 4px var(--red)}
+.id h1{font-size:34px}
+.suc{display:inline-block;margin-top:10px;background:var(--red);color:#fff;font-weight:700;border-radius:999px;padding:4px 14px}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chips a{color:var(--mute);font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none}
+.chips a[aria-current=true]{color:#fff;border-color:#fff}
+</style>
+<div class="id">
+<div class="logo" aria-hidden="true">L1L</div>
+<h1>¡Bienvenido a L1L!</h1>
+<div class="suc" id="suc">Sucursal</div>
+<p class="note" id="addr" style="margin:6px 0 0"></p>
+<div class="chips" aria-label="Ver otra placa del demo"><a href="#revolucion">Revolución</a><a href="#c-doria">C. Doria</a><a href="#chavarria">Chavarría</a></div>
+</div>
+
+<style>
+.check{background:#fff;color:#0d0d0f;border-radius:22px;padding:18px;margin-top:22px}
+.check h2{font-size:24px}
+.check label{display:block;font-weight:700;margin:12px 0 4px;font-size:14px}
+.check input{width:100%;font-size:16px;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid #d8d8de;background:#fff;color:#0d0d0f}
+.check button{background:var(--red);color:#fff;justify-content:center;margin-top:12px}
+#ok{display:none;text-align:center}
+#ok b{display:block;font-family:'Permanent Marker',cursive;font-weight:400;font-size:30px;color:var(--red);line-height:1.1;margin:6px 0}
+#err{color:var(--red);font-weight:700;min-height:1.2em;margin:8px 0 0;font-size:14px}
+</style>
+<section class="check" aria-labelledby="ch">
+<div id="form">
+<h2 id="ch">Registra tu asistencia</h2>
+<p style="margin:6px 0 0;font-size:14px;color:#444">Solo para alumnos con mensualidad. ¿Vienes a clase muestra, clase suelta o intensivo? Pasa a recepción.</p>
+<label for="code">Tu código de reserva o tu WhatsApp</label>
+<input id="code" type="text" autocomplete="off" placeholder="L1L-7KQ2 o 10 dígitos">
+<button id="go">Ya llegué</button>
+<p id="err" aria-live="polite"></p>
+</div>
+<div id="ok" aria-live="polite"></div>
+</section>
+
+<style>
+.links{display:grid;gap:10px;margin-top:22px}
+.btn{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn span{color:var(--mute);font-weight:400;font-size:14px}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn.main span{color:#ffe1e3}
+</style>
+<nav class="links" aria-label="Accesos">
+<a class="btn main" href="../">Reservar una clase <span>Horarios y cupos</span></a>
+<a class="btn" href="https://wa.me/525528986792">WhatsApp <span>55 2898 6792</span></a>
+<a class="btn" href="https://www.instagram.com/l1lacademiadebaile/">Instagram <span>@l1lacademiadebaile</span></a>
+<button class="btn" id="rev">Déjanos una reseña <span>Google</span></button>
+</nav>
+
+<style>
+.today{margin-top:26px}
+.today h2{font-size:24px}
+.cl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cl b:first-child{font-family:'Permanent Marker',cursive;font-weight:400;font-size:20px}
+.cl small{color:var(--mute)}
+.cl em{font-style:normal;font-size:13px;font-weight:700}
+</style>
+<section class="today">
+<h2 id="tt">Clases de hoy</h2>
+<div id="list"></div>
+<p class="note">Clases y cupos de ejemplo.</p>
+</section>
+
+<p class="note" style="text-align:center;margin-top:28px">Living 1 Life · 7 años formando bailarines<br>Demo de la página que abre la placa NFC · los registros son simulados.</p>
+</main>
+
+<div id="toast" aria-live="polite" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#fff;color:#0d0d0f;font-weight:700;padding:12px 18px;border-radius:14px;max-width:calc(100% - 32px);display:none"></div>
+
+<script>
+{
+const B={
+ 'revolucion':{n:'Revolución',a:'Av. Revolución 1014, local 14, Plaza Las María Luisas',sat:['10:00','11:00','12:00','13:00','15:00','16:00','17:00']},
+ 'c-doria':{n:'C. Doria',a:'Gral. Nicolás Flores 616, col. Juan C. Doria',sat:['10:00','11:00','12:00','13:00','14:00','15:00']},
+ 'chavarria':{n:'Chavarría',a:'Dirección por confirmar',sat:['10:00','11:00','12:00','13:00']}
+};
+const S=[['Hip hop','Jóvenes'],['Salsa','Adultos'],['Bachata','Adultos'],['Cumbia','Todos'],['Jazz','Jóvenes'],['Ballet','Niños'],['Urbano kids','Niños']];
+const $=i=>document.getElementById(i);
+const now=new Date(),wd=now.getDay(),mins=now.getHours()*60+now.getMinutes();
+const hs=s=>{let x=7;for(const c of s)x=(x*31+c.charCodeAt(0))%9973;return x};
+let tt=null;
+const toast=m=>{const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3000)};
+
+function cls(k,bi){
+  if(wd==0)return[];
+  const times=wd==6?B[k].sat:['17:00','18:00','19:00','20:00'];
+  return times.map((t,si)=>{const s=S[(bi*2+wd+si*3)%S.length],cap=si%2?20:16,id=k+t+now.getDate();return{t,s:s[0],l:s[1],left:Math.max(0,cap-4-hs(id)%(cap-3))}});
+}
+
+function show(){
+  const keys=Object.keys(B);
+  const k=keys.includes(location.hash.slice(1))?location.hash.slice(1):'revolucion',bi=keys.indexOf(k);
+  $('suc').textContent='Sucursal '+B[k].n;
+  $('addr').textContent=B[k].a;
+  document.querySelectorAll('.chips a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')=='#'+k));
+  const c=cls(k,bi);
+  $('tt').textContent='Clases de hoy en '+B[k].n;
+  $('list').innerHTML=c.length?c.map(x=>{const[h,m]=x.t.split(':').map(Number),past=h*60+m+60<=mins;return`<div class="cl"><b>${x.t}</b><div><b>${x.s}</b><br><small>${x.l}</small></div><em style="color:${past?'#a7a7b2':x.left?'#6fd394':'#ff8a8f'}">${past?'Terminó':x.left?'Quedan '+x.left:'Llena'}</em></div>`}).join(''):'<p>Hoy es domingo: L1L no tiene clases. ¡Te esperamos el lunes!</p>';
+  $('form').style.display='';$('ok').style.display='none';$('err').textContent='';
+  window.__k=k;
+}
+
+$('go').addEventListener('click',()=>{
+  const v=$('code').value.trim().toUpperCase(),d=v.replace(/\D/g,'');
+  if(!/^L1L-[A-Z0-9]{4}$/.test(v)&&d.length!=10){$('err').textContent='Escribe tu código (L1L-XXXX) o tu WhatsApp de 10 dígitos.';return}
+  const k=window.__k,c=cls(k,Object.keys(B).indexOf(k));
+  const next=c.find(x=>{const[h,m]=x.t.split(':').map(Number);return h*60+m+60>mins})||c[0];
+  const hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  $('form').style.display='none';$('ok').style.display='block';
+  $('ok').innerHTML=`<div class="note" style="color:#555">Asistencia registrada a las ${hh}</div><b>¡A bailar!</b><div>${next?`${next.s} · ${next.t}`:'Clase del día'} · ${B[k].n}</div><p class="note" style="color:#555">En el sistema real se descuenta de tu paquete y la recepción lo ve al instante.</p>`;
+  $('code').value='';
+});
+$('rev').addEventListener('click',()=>toast('Aquí se abriría la página de reseñas de Google de esta sucursal.'));
+addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
