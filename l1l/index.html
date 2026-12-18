@@ -219,7 +219,7 @@ const mask=t=>'•••• '+String(t).slice(-4);
 const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const $=id=>document.getElementById(id);
 const arrow=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-let st={v:5,ins:null,rtab:'hoy',insq:'',newins:false,step:1,mode:'',b:-1,d:0,who:'',cid:'',bk:[],mu:[],mp:[],cash:[],me:{n:'',g:'',t:''},last:'',role:null,view:'pub',walk:false};
+let st={v:6,ins:null,rtab:'hoy',insq:'',ftipo:'todos',newins:false,step:1,mode:'',b:-1,d:0,who:'',cid:'',bk:[],mu:[],mp:[],cash:[],me:{n:'',g:'',t:''},last:'',role:null,view:'pub',walk:false};
 let pend=null,tt=null,iv=null,foto='',nfoto='';
 const ageOf=f=>{if(!f)return 0;const[y,m,d]=f.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1==m&&n.getDate()<d))a--;return a};
 const catOf=a=>a<12?'Niño o niña':a<18?'Joven (menor de edad)':'Adulto';
@@ -326,18 +326,43 @@ const curEOM=eom(t0.getFullYear(),t0.getMonth()),prevEOM=eom(t0.getFullYear(),t0
 function seedIns(){
   const N=[['Valentina R.',8,'Paola R.'],['Mateo G.',10,'Carlos G.'],['Ximena L.',13,'Laura L.'],['Iker M.',7,'Diana M.'],['Renata S.',15,'Gabriela S.'],['Daniela P.',24,''],['Luis H.',31,''],['Camila T.',9,'Andrea T.'],['Santiago V.',12,'Jorge V.'],['Regina F.',17,'Mónica F.'],['Emilio C.',11,'Rosa C.'],['Sofía N.',20,''],['Diego A.',14,'Elena A.'],['Natalia O.',27,'']];
   let C=B.flatMap((_,bi)=>classes(bi,0));if(!C.length)C=B.flatMap((_,bi)=>classes(bi,1));
-  return N.map((x,i)=>{const lv=x[1]<13?'Niños':x[1]<18?'Jóvenes':'Adultos',F=C.filter(c=>c.l==lv||c.l=='Todos'),P2=F.length?F:C,g=P2[(i*5)%P2.length];return{id:'A'+String(101+i),n:x[0],age:x[1],tutor:x[2],tel:'771555'+String(1000+i*37).slice(-4),b:g.b,s:g.s,l:g.l,paid:i%4==1?prevEOM:curEOM,in:'',inDate:''}});
+  const past=k=>{const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-k);return key(d)};
+  const mk=(x,i,tipo,extra)=>{const lv=x[1]<13?'Niños':x[1]<18?'Jóvenes':'Adultos',F=C.filter(c=>c.l==lv||c.l=='Todos'),P2=F.length?F:C,g=P2[(i*5)%P2.length];
+    const hist=[2,5,9].slice(0,tipo=='nuevo'?1:3).map((k,j)=>({d:past(k+i%3),in:g.t,out:String(+g.t.slice(0,2)+1).padStart(2,'0')+':0'+(j+i)%6,s:g.s}));
+    return{id:'A'+String(101+i),n:x[0],age:x[1],tutor:x[2],tel:'771555'+String(1000+i*37).slice(-4),b:g.b,s:g.s,l:g.l,tipo,paid:tipo=='mes'?(i%4==1?prevEOM:curEOM):'',in:'',inDate:'',hist,seg:'pend',first:hist[hist.length-1].d,...extra}};
+  const M=N.map((x,i)=>mk(x,i,'mes',{orig:'Mensualidad'}));
+  const NV=[['Fernanda Q.',19,'',{seg:'pend',orig:'Clase muestra'}],['Pablo E.',9,'Karla E.',{seg:'cont',orig:'Clase muestra'}],['Andrea B.',22,'',{seg:'int',orig:'Clase suelta',nota:'Le gustó bachata; pregunta si hay horario de sábado'}],['Tomás R.',16,'Silvia R.',{seg:'no',orig:'Clase muestra',nota:'Por ahora no tiene tiempo'}],['Lucía M.',28,'',{seg:'pend',orig:'Clase suelta'}]].map((x,j)=>mk(x,N.length+j,'nuevo',x[3]));
+  const IN=[['Martha G.',45,''],['Rocío P.',38,''],['Alberto S.',52,'']].map((x,j)=>mk(x,N.length+NV.length+j,'int',{orig:'Intensivo matutino',s:j%2?'Salsa':'Cumbia',l:'Adultos'}));
+  return[...M,...NV,...IN];
 }
-const okPaid=a=>a.paid>=curEOM;
+const okPaid=a=>a.tipo!='mes'||a.paid>=curEOM;
+/* Tipos de alumno: nuevo ingreso (clase muestra o clase suelta), mensualidad, intensivo matutino */
+const TIPO={nuevo:{n:'Nuevo ingreso',c:'#2563eb'},mes:{n:'Mensualidad',c:'#1d7a3d'},int:{n:'Intensivo matutino',c:'#b45309'}};
+const tipoDe=plan=>plan=='mes'?'mes':plan=='intensivo'?'int':'nuevo';
+/* Oferta de ejemplo para nuevo ingreso: la academia la ajusta */
+const OFERTA='si te inscribes esta semana, tu primera mensualidad queda en $600 en lugar de $700';
+const SEG=[['pend','Por contactar'],['cont','Contactado'],['int','Interesado'],['insc','Se inscribió'],['no','No le interesó']];
+const segN=k=>(SEG.find(x=>x[0]==k)||SEG[0])[1];
+const tipoTag=a=>`<span class="tag" style="background:${TIPO[a.tipo].c}">${TIPO[a.tipo].n}</span>`;
+const findP=(tel,n)=>st.ins.find(a=>a.tel==tel&&a.n==n);
+function upsertP(x){
+  const t=tipoDe(x.plan);let a=findP(x.tel,x.name);
+  if(!a){a={id:'A'+(101+st.ins.length),n:x.name,age:0,tutor:x.tutor||'',tel:x.tel,b:x.b,s:x.s,l:(findC(x.id)||{}).l||'',tipo:t,paid:t=='mes'?prevEOM:'',in:'',inDate:'',hist:[],seg:'pend',first:x.date,orig:pr(x.plan).n};st.ins.push(a)}
+  else if(a.tipo!='mes'&&t!='nuevo')a.tipo=t;
+  return a;
+}
+function logIn(a){if(!a)return;a.hist=a.hist||[];let h=a.hist.find(z=>z.d==TODAY&&!z.out);if(!h){h={d:TODAY,in:hm(),out:'',s:a.s};a.hist.unshift(h)}a.in=h.in;a.inDate=TODAY}
+function logOut(a){if(!a)return;const h=(a.hist||[]).find(z=>z.d==TODAY&&!z.out);if(h)h.out=hm()}
+const outToday=a=>{const h=(a.hist||[]).find(z=>z.d==TODAY);return h&&h.out};
 const me=()=>T[st.role.t];
 const mine2=a=>a.b==me().b&&me().st.includes(a.s);
-function tabs(){return`<div class="chips" style="margin-bottom:16px"><button data-a="rtab" data-v="hoy" aria-pressed="${st.rtab=='hoy'}">Mis clases de hoy</button><button data-a="rtab" data-v="ins" aria-pressed="${st.rtab=='ins'}">Mis alumnos inscritos</button></div>`}
+function tabs(){return`<div class="chips" style="margin-bottom:16px"><button data-a="rtab" data-v="hoy" aria-pressed="${st.rtab=='hoy'}">Mis clases de hoy</button><button data-a="rtab" data-v="ins" aria-pressed="${st.rtab=='ins'}">Mis alumnos</button></div>`}
 function charge(x,amt,name){st.cash.push({b:x.b,amt,date:TODAY,name:name||x.name,plan:x.plan||'mes',by:st.role&&st.role.r=='mae'?st.role.t:-1})}
 function payTag(a){return okPaid(a)?`<span class="tag ok">Mensualidad al corriente</span>`:`<span class="tag due">Debe ${MES[t0.getMonth()]}</span>`}
 function bkTags(x){
   const p=pr(x.plan),t=[`<span class="tag">${p.n}</span>`];
   if(x.plan=='muestra')t.push(x.rc=='val'?'<span class="tag ok">Muestra validada · sin costo</span>':x.rc=='no'?'<span class="tag">Muestra rechazada</span>':'<span class="tag due">Muestra por validar</span>');
-  t.push(x.in?`<span class="tag ok">Presente ${x.in}${x.nfc?' · placa':''}</span>`:'<span class="tag">Sin asistencia</span>');
+  t.push(x.in?`<span class="tag ok">Presente ${x.in}${x.nfc?' · placa':''}</span>`:'<span class="tag">Sin asistencia</span>');if(x.out)t.push(`<span class="tag">Salió ${x.out}</span>`);
   if(x.plan=='mes')t.push(st.mp.includes(x.tel)?'<span class="tag ok">Mensualidad pagada</span>':'<span class="tag due">Mensualidad pendiente</span>');
   else if(x.plan!='muestra')t.push(x.paid?`<span class="tag ok">Pagó ${money(p.p)}</span>`:`<span class="tag due">Por cobrar ${money(p.p)}</span>`);
   return t.join('');
@@ -356,15 +381,15 @@ const extra=a=>`${a.age?`<span class="tag">${catOf(a.age)}</span>`:''}${a.en?`<b
 function myToday(){return classes(me().b,0).filter(c=>me().st.includes(c.s)).sort((a,b)=>a.t.localeCompare(b.t))}
 function roster(c){
   const first=myToday().find(k=>k.b==c.b&&k.s==c.s).id===c.id;
-  const ins=first?st.ins.filter(a=>a.b==c.b&&a.s==c.s):[];return{ins,bk:st.bk.filter(x=>x.id==c.id&&!(x.plan=='mes'&&st.ins.some(a=>a.tel==x.tel&&a.n==x.name&&a.b==c.b&&a.s==c.s)))};
+  const ins=first?st.ins.filter(a=>a.tipo=='mes'&&a.b==c.b&&a.s==c.s):[];return{ins,bk:st.bk.filter(x=>x.id==c.id&&!(x.plan=='mes'&&st.ins.some(a=>a.tipo=='mes'&&a.tel==x.tel&&a.n==x.name&&a.b==c.b&&a.s==c.s)))};
 }
 function maestro(){
   if(st.rtab=='ins')return misAlumnos();
   const cls=myToday(),mycash=st.cash.filter(c=>c.date==TODAY&&c.by==st.role.t).reduce((a,c)=>a+c.amt,0);
   let total=0,pres=0;
   const blocks=cls.map(c=>{const r=roster(c);total+=r.ins.length+r.bk.length;pres+=r.ins.filter(a=>a.inDate==TODAY).length+r.bk.filter(x=>x.in).length;
-    const rows=[...r.ins.map(a=>`<div class="fr">${ph(a.n,a.inDate==TODAY,a.foto)}<div><b>${esc(a.n)}</b> <span class="note">· ${a.age} años${a.tutor?' · responsable: '+esc(a.tutor):''}</span><br><span class="tag">Inscrito</span>${extra(a)}<br>${a.inDate==TODAY?`<span class="tag ok">Presente ${a.in}</span>`:'<span class="tag">Sin asistencia</span>'}${payTag(a)}<div class="rb">${a.inDate==TODAY?'':`<button class="go" data-a="insin" data-v="${a.id}">Presente</button>`}${okPaid(a)?'':`<button class="ghost" data-a="inspay" data-v="${a.id}">Cobré mensualidad ${money(700)}</button>`}</div></div></div>`),
-      ...r.bk.map(x=>`<div class="fr">${ph(x.name,x.in)}<div><b>${esc(x.name)}</b>${x.tutor?` <span class="note">· responsable: ${esc(x.tutor)}</span>`:''}<br>${bkTags(x)}<div class="rb">${bkBtns(x)}</div></div></div>`)];
+    const rows=[...r.ins.map(a=>`<div class="fr">${ph(a.n,a.inDate==TODAY,a.foto)}<div><b>${esc(a.n)}</b> <span class="note">· ${a.age} años${a.tutor?' · responsable: '+esc(a.tutor):''}</span><br><span class="tag">Inscrito</span>${extra(a)}<br>${a.inDate==TODAY?`<span class="tag ok">Presente ${a.in}</span>`:'<span class="tag">Sin asistencia</span>'}${payTag(a)}<div class="rb">${a.inDate==TODAY?(outToday(a)?`<span class="tag">Salió ${outToday(a)}</span>`:`<button class="ghost" data-a="insout" data-v="${a.id}">Marcar salida</button>`):`<button class="go" data-a="insin" data-v="${a.id}">Presente</button>`}${okPaid(a)?'':`<button class="ghost" data-a="inspay" data-v="${a.id}">Cobré mensualidad ${money(700)}</button>`}<button class="ghost" data-a="perfil" data-v="${a.id}">Perfil</button></div></div></div>`),
+      ...r.bk.map(x=>{const pf=findP(x.tel,x.name);return`<div class="fr">${ph(x.name,x.in)}<div><b>${esc(x.name)}</b>${x.tutor?` <span class="note">· responsable: ${esc(x.tutor)}</span>`:''}<br>${pf?tipoTag(pf):''}${bkTags(x)}<div class="rb">${bkBtns(x)}${x.in&&!x.out?`<button class="ghost" data-a="out" data-v="${x.code}">Marcar salida</button>`:''}${pf?`<button class="ghost" data-a="perfil" data-v="${pf.id}">Perfil</button>`:''}</div></div></div>`})];
     return`<div class="grp"><h3>${c.t} · ${c.s} <span class="note">· ${c.l} · ${rows.length} en lista</span></h3>${rows.join('')||'<p class="note">Nadie en lista todavía.</p>'}</div>`});
   let h=tabs()+`<div class="top2"><div><h2>${me().n}</h2><p class="note">Sucursal ${B[me().b].n} · ${DN[days[0].getDay()]} ${days[0].getDate()} · Solo ves tus clases de esta sucursal</p></div>${cls.length?'<button class="go" data-a="walk" style="min-height:50px">+ Alumno sin reserva</button>':''}</div>
   <div class="kp"><div><b>${cls.length}</b><span>Clases tuyas hoy</span></div><div><b>${total}</b><span>Alumnos en tus listas</span></div><div><b>${pres}</b><span>Presentes</span></div><div><b>${money(mycash)}</b><span>Efectivo que recibiste hoy</span></div></div>`;
@@ -373,15 +398,17 @@ function maestro(){
   h+=`<p class="note" style="margin-top:16px">Al terminar el día, entregas a Diego el efectivo que dice tu resumen.</p>`;
   $('sv').innerHTML=h;
 }
+const lastV=a=>{const h=(a.hist||[])[0];return h?`Última visita: ${dk(h.d)==h.d?h.d.split('-').reverse().slice(0,2).join('/'):dk(h.d)} ${h.in}${h.out?'–'+h.out:''}`:'Sin visitas registradas'};
 function insRows(){
-  const q=st.insq.trim().toLowerCase(),L=st.ins.filter(a=>mine2(a)&&(!q||a.n.toLowerCase().includes(q)||(a.tutor||'').toLowerCase().includes(q)));
-  return L.length?L.map(a=>`<div class="fr">${ph(a.n,a.inDate==TODAY,a.foto)}<div><b>${esc(a.n)}</b> <span class="note">· ${a.age} años${a.tutor?' · responsable: '+esc(a.tutor):''}</span><br><span class="note" style="margin:0">${a.s} · ${a.l}</span><br>${extra(a)}<br>${payTag(a)}${a.inDate==TODAY?`<span class="tag ok">Presente hoy ${a.in}</span>`:''}<div class="rb">${okPaid(a)?'':`<button class="ghost" data-a="inspay" data-v="${a.id}">Cobré mensualidad ${money(700)}</button>`}</div></div></div>`).join('')
-  :'<div class="empty">No hay alumnos con ese nombre en tus grupos de esta sucursal.</div>';
+  const q=st.insq.trim().toLowerCase(),L=st.ins.filter(a=>mine2(a)&&(st.ftipo=='todos'||a.tipo==st.ftipo)&&(!q||a.n.toLowerCase().includes(q)||(a.tutor||'').toLowerCase().includes(q)));
+  return L.length?L.map(a=>`<div class="fr">${ph(a.n,a.inDate==TODAY,a.foto)}<div><b>${esc(a.n)}</b> <span class="note">· ${a.age?a.age+' años':'edad por registrar'}${a.tutor?' · responsable: '+esc(a.tutor):''}</span><br>${tipoTag(a)}<span class="note" style="margin:0"> ${a.s} · ${a.l}</span><br><span class="note" style="margin:0">${lastV(a)}</span>${a.tipo=='nuevo'?`<br><span class="tag ${a.seg=='insc'?'ok':a.seg=='pend'?'due':''}">Seguimiento: ${segN(a.seg)}</span>`:''}${a.tipo=='mes'?'<br>'+payTag(a):''}${a.inDate==TODAY?`<span class="tag ok">Presente hoy ${a.in}</span>`:''}<div class="rb">${a.tipo=='mes'&&!okPaid(a)?`<button class="ghost" data-a="inspay" data-v="${a.id}">Cobré mensualidad ${money(700)}</button>`:''}<button class="${a.tipo=='nuevo'&&a.seg=='pend'?'go':'ghost'}" data-a="perfil" data-v="${a.id}">${a.tipo=='nuevo'?'Dar seguimiento':'Ver perfil'}</button></div></div></div>`).join('')
+  :'<div class="empty">No hay alumnos de este tipo con ese nombre en tus grupos de esta sucursal.</div>';
 }
 function misAlumnos(){
-  const L=st.ins.filter(mine2),debe=L.filter(a=>!okPaid(a)).length;
-  let h=tabs()+`<div class="top2"><div><h2>Mis alumnos inscritos</h2><p class="note">Alumnos con mensualidad en tus grupos de la sucursal ${B[me().b].n}</p></div><button class="go" data-a="newins" style="min-height:50px">+ Inscribir alumno</button></div>
-  <div class="kp"><div><b>${L.length}</b><span>Inscritos</span></div><div><b class="r">${debe}</b><span>Deben ${MES[t0.getMonth()]}</span></div></div>`;
+  const L=st.ins.filter(mine2),c=k=>L.filter(a=>a.tipo==k).length,debe=L.filter(a=>a.tipo=='mes'&&!okPaid(a)).length,seg=L.filter(a=>a.tipo=='nuevo'&&a.seg=='pend').length;
+  let h=tabs()+`<div class="top2"><div><h2>Mis alumnos</h2><p class="note">Todos los alumnos de tus grupos en la sucursal ${B[me().b].n}: quién es, cuándo entra y cuándo sale</p></div><button class="go" data-a="newins" style="min-height:50px">+ Inscribir con mensualidad</button></div>
+  <div class="kp"><div><b>${c('mes')}</b><span>Mensualidad</span></div><div><b>${c('nuevo')}</b><span>Nuevo ingreso</span></div><div><b>${c('int')}</b><span>Intensivo matutino</span></div><div><b class="r">${seg}</b><span>Nuevos por contactar</span></div><div><b class="r">${debe}</b><span>Deben ${MES[t0.getMonth()]}</span></div></div>
+  <div class="chips">${[['todos','Todos'],['nuevo','Nuevo ingreso'],['mes','Mensualidad'],['int','Intensivo matutino']].map(([k,n])=>`<button data-a="ftipo" data-v="${k}" aria-pressed="${st.ftipo==k}">${n}</button>`).join('')}</div>`;
   if(st.newins)h+=`<div class="wi"><h3 style="font-size:20px">Inscribir alumno</h3><div class="pfrow" style="display:flex;gap:14px;align-items:center"><div class="ph" id="in8v" style="width:72px;height:72px;font-size:14px">Foto</div><div><label for="in8" style="margin-top:0">Foto del alumno</label><input type="file" id="in8" accept="image/*" style="min-height:0;font-size:15px;border:0;padding:0;background:none;color:#fff"></div></div><label for="in1">Nombre del alumno</label><input id="in1" type="text" autocomplete="off"><label for="in2">Edad</label><input id="in2" type="tel" inputmode="numeric" maxlength="2"><label for="in3">Mamá, papá o tutor (si es menor)</label><input id="in3" type="text" autocomplete="off"><label for="in4">WhatsApp (10 dígitos)</label><input id="in4" type="tel" inputmode="numeric"><label for="in5">Estilo</label><select id="in5">${S.filter(x=>me().st.includes(x[0])).map(x=>`<option value="${x[0]}">${x[0]} · ${x[1]}</option>`).join('')}</select>
   <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="in6" style="width:22px;height:22px;min-height:0;margin-top:3px">El alumno o su tutor firmó el aviso de privacidad y el permiso para la foto de su ficha.</label><p class="err" id="inerr"></p><div class="acts"><button class="ghost" data-a="newinsx">Cancelar</button><button class="go" data-a="newinsok">Inscribir alumno</button></div></div>`;
   h+=`<label for="insq" style="display:block;font-weight:700;margin-top:18px">Buscar por nombre del alumno o del tutor</label><input id="insq" type="search" value="${esc(st.insq)}" autocomplete="off" style="width:100%;font-size:18px;min-height:56px;padding:8px 14px;border-radius:14px;border:2px solid #3a3a42;background:#222227;color:#fff"><div id="insl">${insRows()}</div><p class="note" style="margin-top:14px">Alumnos de ejemplo para el demo.</p>`;
@@ -389,11 +416,26 @@ function misAlumnos(){
 }
 function hbars(rows,fmt){const mxv=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="hb"><span>${r[0]}</span><div class="bar"><i style="width:${Math.round(r[1]/mxv*100)}%"></i></div><b>${fmt?fmt(r[1]):r[1]}</b></div>`).join('')}
 function remMsg(a){const who=a.tutor||a.n.split(' ')[0];return`Hola ${who}, te saludamos de L1L Academia de Baile. Te recordamos que la mensualidad de ${MES[t0.getMonth()]} de ${a.n} (${a.s}, sucursal ${B[a.b].n}) está pendiente: $700. Puedes pagarla en efectivo con su maestro antes o después de su clase. ¡Gracias!`}
+const segMsgs=a=>{const who=a.tutor||a.n.split(' ')[0],sub=a.tutor?`${a.n}`:'tú';return[
+ ['gracias','¿Qué te pareció?',`Hola ${who}, te saludamos de L1L Academia de Baile. ¡Gracias por venir a tu ${(a.orig||'clase').toLowerCase()} de ${a.s}! ¿Qué te pareció? Nos encantaría saber tu opinión.`],
+ ['oferta','Ofrecer mensualidad',`Hola ${who}, en L1L nos dio gusto tenerte en ${a.s}. Para que ${sub=='tú'?'sigas':'siga'} bailando, te ofrecemos la mensualidad: 2 clases por semana y registro de entrada con la placa NFC. Además, ${OFERTA}. ¿Te apartamos lugar?`],
+ ['volver','Invitar a otra clase',`Hola ${who}, ¡te extrañamos en L1L! Esta semana hay clases de ${a.s} en la sucursal ${B[a.b].n}. ¿Te apartamos un lugar?`]]};
 function perfil(a){
-  const m=remMsg(a),att=a.inDate==TODAY?`Hoy a las ${a.in}`:'Aún no viene hoy';
-  $('pv').innerHTML=`<div class="phd"><div class="pbig" ${a.foto?`style="background-image:url(${a.foto})" role="img" aria-label="Foto de ${esc(a.n)}"`:'aria-hidden="true"'}>${a.foto?'':esc(a.n.charAt(0))}</div><div><h2 style="font-size:26px">${esc(a.n)}</h2><span class="note">${a.age} años · ${catOf(a.age)}</span><br>${okPaid(a)?'<span class="tag ok">Mensualidad al corriente</span>':`<span class="tag due">Debe ${MES[t0.getMonth()]}</span>`}</div></div>
-  <dl class="pdl"><dt>Grupo</dt><dd>${a.s} · ${a.l}</dd><dt>Sucursal</dt><dd>${B[a.b].n}</dd>${a.tutor?`<dt>Responsable</dt><dd>${esc(a.tutor)}</dd>`:''}<dt>WhatsApp</dt><dd>${a.tel.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')}</dd>${a.en?`<dt>Emergencia</dt><dd>${esc(a.en)} · ${esc(a.et)}</dd>`:''}${a.nt?`<dt>Nota</dt><dd>${esc(a.nt)}</dd>`:''}<dt>Asistencia</dt><dd>${att}</dd></dl>
-  ${okPaid(a)?'':`<div class="msg"><b>Mensaje que se enviará:</b><br>${esc(m)}</div><a class="wab" href="https://wa.me/52${a.tel}?text=${encodeURIComponent(m)}" data-a="remind" data-v="${a.id}">Enviar recordatorio por WhatsApp</a><p class="note" style="text-align:center">Se abre WhatsApp con el mensaje listo; solo tocas Enviar.</p>`}
+  const hist=(a.hist||[]).slice(0,6),tipo=TIPO[a.tipo];
+  let extraHtml='';
+  if(a.tipo=='mes'){const m=remMsg(a);extraHtml=okPaid(a)?'':`<div class="msg"><b>Mensaje que se enviará:</b><br>${esc(m)}</div><a class="wab" href="https://wa.me/52${a.tel}?text=${encodeURIComponent(m)}" data-a="remind" data-v="${a.id}">Enviar recordatorio de pago</a>`}
+  else if(a.tipo=='nuevo'){
+    extraHtml=`<h3 style="font-size:20px;margin-top:18px">Seguimiento de nuevo ingreso</h3><p class="note" style="margin:2px 0 8px">Aún no tiene los beneficios de mensualidad (placa NFC ni lugar fijo). Dale atención para que se quede.</p>
+    <div class="chips" style="flex-wrap:wrap">${SEG.map(([k,n])=>`<button data-a="seg" data-v="${a.id}|${k}" aria-pressed="${a.seg==k}">${n}</button>`).join('')}</div>
+    <div style="display:grid;gap:8px;margin-top:10px">${segMsgs(a).map(([k,t,m])=>`<a class="wab" style="margin-top:0" href="https://wa.me/52${a.tel}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener" data-a="segmsg" data-v="${a.id}">${t} por WhatsApp</a>`).join('')}</div>
+    <p class="note">Oferta de ejemplo: ${OFERTA}. La academia la puede cambiar.</p>
+    <label for="segn" style="font-weight:700;display:block;margin-top:12px">Notas del seguimiento</label><input id="segn" type="text" value="${esc(a.nota||'')}" placeholder="Qué le gustó, qué horario busca…" style="width:100%;font-size:17px;min-height:52px;padding:8px 14px;border-radius:14px;border:2px solid var(--line)">
+    <div class="acts"><button class="ghost" data-a="segnota" data-v="${a.id}">Guardar nota</button><button class="go" data-a="tomes" data-v="${a.id}">Pasar a mensualidad</button></div>`;
+  }else extraHtml=`<p class="note" style="margin-top:14px">Grupo matutino de ${a.s}. Paga $300 por intensivo en efectivo con su maestro; no usa la placa NFC.</p>`;
+  $('pv').innerHTML=`<div class="phd"><div class="pbig" ${a.foto?`style="background-image:url(${a.foto})" role="img" aria-label="Foto de ${esc(a.n)}"`:'aria-hidden="true"'}>${a.foto?'':esc(a.n.charAt(0))}</div><div><h2 style="font-size:26px">${esc(a.n)}</h2><span class="note">${a.age?a.age+' años · '+catOf(a.age):'Edad por registrar'}</span><br><span class="tag" style="background:${tipo.c};color:#fff">${tipo.n}</span>${a.tipo=='mes'?(okPaid(a)?'<span class="tag ok">Mensualidad al corriente</span>':`<span class="tag due">Debe ${MES[t0.getMonth()]}</span>`):''}</div></div>
+  <dl class="pdl"><dt>Grupo</dt><dd>${a.s}${a.l?' · '+a.l:''}</dd><dt>Sucursal</dt><dd>${B[a.b].n}</dd><dt>Llegó por</dt><dd>${esc(a.orig||tipo.n)}${a.first?' · '+(dk(a.first)==a.first?a.first.split('-').reverse().join('/'):dk(a.first)):''}</dd>${a.tutor?`<dt>Responsable</dt><dd>${esc(a.tutor)}</dd>`:''}<dt>WhatsApp</dt><dd>${a.tel.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')}</dd>${a.en?`<dt>Emergencia</dt><dd>${esc(a.en)} · ${esc(a.et)}</dd>`:''}${a.nt?`<dt>Nota</dt><dd>${esc(a.nt)}</dd>`:''}</dl>
+  <h3 style="font-size:20px;margin-top:16px">Entradas y salidas</h3>${hist.length?`<div style="margin-top:6px">${hist.map(h=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px"><span>${dk(h.d)==h.d?h.d.split('-').reverse().slice(0,2).join('/'):dk(h.d)} · ${h.s}</span><b>${h.in} → ${h.out||'sin salida'}</b></div>`).join('')}</div>`:'<p class="note">Todavía no tiene visitas registradas.</p>'}
+  ${extraHtml}
   <div class="acts"><button class="ghost" data-a="perfilx">Cerrar</button></div>`;
   $('pov').hidden=false;
 }
@@ -407,10 +449,10 @@ function ceo(){
   const sty=S.map(s=>[s[0],20+hs(s[0])%70+tb.filter(x=>x.s==s[0]&&x.in).length]).sort((a,b)=>b[1]-a[1]);
   const occ=B.map((b,i)=>{const c=classes(i,0),tk=c.reduce((a,x)=>a+x.taken,0),cp=c.reduce((a,x)=>a+x.cap,0);return[b.n,cp?Math.round(tk/cp*100):0]});
   const mus=st.bk.filter(x=>x.plan=='muestra'),conv=mus.filter(m=>st.bk.some(y=>y.tel==m.tel&&y.plan!='muestra')).length;
-  const owe=[...st.bk.filter(x=>x.plan=='mes'&&!st.mp.includes(x.tel)&&!st.ins.some(a=>a.tel==x.tel&&a.n==x.name)).map(x=>({name:x.name,b:x.b})),...st.ins.filter(a=>!okPaid(a)).map(a=>({name:a.n,b:a.b,id:a.id,rem:a.rem==TODAY}))],pendM=mus.filter(x=>!x.rc);
+  const owe=[...st.bk.filter(x=>x.plan=='mes'&&!st.mp.includes(x.tel)&&!st.ins.some(a=>a.tel==x.tel&&a.n==x.name)).map(x=>({name:x.name,b:x.b})),...st.ins.filter(a=>a.tipo=='mes'&&!okPaid(a)).map(a=>({name:a.n,b:a.b,id:a.id,rem:a.rem==TODAY}))],pendM=mus.filter(x=>!x.rc);
   const alerts=[...owe.map(x=>`<div class="alr"><span>Mensualidad pendiente: <b>${esc(x.name)}</b> · ${B[x.b].n}${x.rem?'<br><span class="tag ok">Recordatorio enviado hoy</span>':''}</span>${x.id?`<button class="ghost" data-a="perfil" data-v="${x.id}">Ver perfil</button>`:''}</div>`),...pendM.map(x=>`Clase muestra por validar: <b>${esc(x.name)}</b> · ${B[x.b].n} · ${dk(x.date)} ${x.t}`),...st.bk.filter(x=>x.rc=='no').map(x=>`Muestra rechazada (ya había venido): <b>${esc(x.name)}</b> · ${B[x.b].n}`)];
   $('sv').innerHTML=`<div class="top2"><div><h2>Panel de dirección</h2><p class="note">Hola, Diego. Solo tu cuenta ve este panel · todas las sucursales</p></div></div>
-  <div class="kp"><div><b>${money(tc)}</b><span>Efectivo cobrado hoy</span></div><div><b>${arr+st.ins.filter(a=>a.inDate==TODAY).length}</b><span>Alumnos que ficharon hoy</span></div><div><b>${st.ins.length}</b><span>Alumnos inscritos</span></div><div><b>${mus.length?Math.round(conv/mus.length*100)+'%':'—'}</b><span>Muestras que se inscribieron</span></div><div><b class="r">${owe.length}</b><span>Mensualidades pendientes</span></div></div>
+  <div class="kp"><div><b>${money(tc)}</b><span>Efectivo cobrado hoy</span></div><div><b>${arr+st.ins.filter(a=>a.inDate==TODAY).length}</b><span>Alumnos que ficharon hoy</span></div><div><b>${st.ins.filter(a=>a.tipo=='mes').length}</b><span>Con mensualidad</span></div><div><b>${st.ins.filter(a=>a.tipo=='nuevo').length}</b><span>Nuevo ingreso</span></div><div><b>${st.ins.filter(a=>a.tipo=='int').length}</b><span>Intensivo matutino</span></div><div><b>${mus.length?Math.round(conv/mus.length*100)+'%':'—'}</b><span>Muestras que se inscribieron</span></div><div><b class="r">${owe.length}</b><span>Mensualidades pendientes</span></div></div>
   <div class="two">
   <div class="panel"><h3>Efectivo por día, todas las sucursales</h3>${hbars(wk,money)}</div>
   <div class="panel"><h3>Efectivo de los últimos 7 días por sucursal</h3>${hbars(ws,money)}</div>
@@ -418,6 +460,8 @@ function ceo(){
   <div class="panel"><h3>Ocupación de hoy por sucursal</h3>${hbars(occ,v=>v+'%')}</div>
   </div>
   <div class="two"><div class="panel"><h3>Corte de caja de hoy por sucursal</h3>${B.map((b,i)=>{const c=todayCash.filter(x=>x.b==i);return`<div class="al">${b.n}: <b>${money(c.reduce((a,x)=>a+x.amt,0))}</b> <span class="note">· ${c.length} cobro${c.length==1?'':'s'}</span></div>`}).join('')}</div><div class="panel"><h3>Efectivo que debe entregar cada maestro hoy</h3>${T.map((t,i)=>{const c=todayCash.filter(x=>x.by==i);return`<div class="al">${B[t.b].n} · ${t.n}: <b>${money(c.reduce((a,x)=>a+x.amt,0))}</b> <span class="note">· ${c.length} cobro${c.length==1?'':'s'}</span></div>`}).join('')}</div></div>
+  <div class="panel"><h3>Seguimiento de nuevo ingreso</h3><div class="hb" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px">${SEG.map(([k,n])=>`<div style="background:#33333a;border-radius:12px;padding:10px"><b style="display:block;font-size:26px;text-align:left">${st.ins.filter(a=>a.tipo=='nuevo'&&a.seg==k).length}</b><span class="note">${n}</span></div>`).join('')}</div>
+  ${st.ins.filter(a=>a.tipo=='nuevo'&&a.seg!='insc'&&a.seg!='no').map(a=>`<div class="al alr"><span><b>${esc(a.n)}</b> · ${a.s} · ${B[a.b].n}<br><span class="note">${esc(a.orig||'')} · ${segN(a.seg)}${a.nota?' · '+esc(a.nota):''}</span></span><button class="ghost" data-a="perfil" data-v="${a.id}">Dar seguimiento</button></div>`).join('')||'<p class="note">Sin pendientes de seguimiento.</p>'}</div>
   <div class="panel"><h3>Alertas</h3>${alerts.length?alerts.map(a=>`<div class="al">${a}</div>`).join(''):'<p class="note">Sin alertas por ahora.</p>'}</div>
   <p class="note" style="margin-top:14px">Los días anteriores son de ejemplo; lo de hoy se arma con lo que hagas en el demo.</p>`;
 }
@@ -450,12 +494,12 @@ function save(){
     if(age<18&&!g){$('err').textContent='Como es menor de edad, escribe el nombre de su mamá, papá o tutor.';return}
     if(!en||et.length!=10){$('err').textContent='Escribe el contacto de emergencia y su teléfono de 10 dígitos.';return}
     const c=findC(st.cid);
-    if(!st.ins.some(a=>a.tel==t&&a.n==n))st.ins.push({id:'A'+(101+st.ins.length),n,age,tutor:g,tel:t,b:c.b,s:c.s,l:c.l,paid:prevEOM,in:'',inDate:'',foto,fn,en,et,nt});
+    {const old=findP(t,n);if(old){Object.assign(old,{tipo:'mes',age,tutor:g,paid:prevEOM,foto,fn,en,et,nt,seg:'insc'})}else st.ins.push({id:'A'+(101+st.ins.length),n,age,tutor:g,tel:t,b:c.b,s:c.s,l:c.l,tipo:'mes',paid:prevEOM,in:'',inDate:'',hist:[],seg:'insc',first:TODAY,orig:'Mensualidad',foto,fn,en,et,nt})}
     foto='';
   }
   done(plan);
 }
-function add(c,plan,name,tutor,tel,walk){const code='L1L-'+Math.random().toString(36).slice(2,6).toUpperCase();const x={id:c.id,b:c.b,date:c.date,t:c.t,s:c.s,plan,name,tutor,tel,code,in:'',out:'',paid:false,walk:!!walk};st.bk.push(x);return x}
+function add(c,plan,name,tutor,tel,walk){const code='L1L-'+Math.random().toString(36).slice(2,6).toUpperCase();const x={id:c.id,b:c.b,date:c.date,t:c.t,s:c.s,plan,name,tutor,tel,code,in:'',out:'',paid:false,walk:!!walk};st.bk.push(x);if(plan!='mes')upsertP(x);return x}
 function done(plan){const x=add(findC(st.cid),plan,st.me.n,st.me.g,st.me.t);st.last=x.code;st.step=5;render();$('app').scrollIntoView({behavior:'smooth'})}
 
 $('lbs').innerHTML=B.map((b,i)=>`<option value="${i}">${b.n}</option>`).join('');
@@ -492,7 +536,13 @@ document.addEventListener('click',e=>{
   else if(a=='walk'){st.walk=true;render()}
   else if(a=='rtab'){st.rtab=v;render()}
   else if(a=='perfil'){const x=st.ins.find(y=>y.id==v);if(x)perfil(x)}
-  else if(a=='perfilx')$('pov').hidden=true;
+  else if(a=='perfilx'){$('pov').hidden=true;render()}
+  else if(a=='ftipo'){st.ftipo=v;render()}
+  else if(a=='seg'){const[id,k]=v.split('|'),x=st.ins.find(y=>y.id==id);if(x){x.seg=k;perfil(x);toast(`Seguimiento: ${segN(k)}.`)}}
+  else if(a=='segmsg'){const x=st.ins.find(y=>y.id==v);if(x&&x.seg=='pend'){x.seg='cont';setTimeout(()=>perfil(x),300)}}
+  else if(a=='segnota'){const x=st.ins.find(y=>y.id==v);if(x){x.nota=$('segn').value.trim();toast('Nota guardada.')}}
+  else if(a=='tomes'){const x=st.ins.find(y=>y.id==v);if(x){x.tipo='mes';x.seg='insc';x.paid=prevEOM;perfil(x);toast(`${x.n} pasó a mensualidad. Cobra $700 en efectivo y completa su ficha con foto.`)}}
+  else if(a=='insout'){const x=st.ins.find(y=>y.id==v);if(x){logOut(x);toast(`Salida de ${x.n} a las ${outToday(x)}.`);render()}}
   else if(a=='remind'){const x=st.ins.find(y=>y.id==v);if(x){x.rem=TODAY;setTimeout(()=>{$('pov').hidden=true;render()},300)}}
   else if(a=='newins'){st.newins=true;render()}
   else if(a=='newinsx'){st.newins=false;render()}
@@ -504,24 +554,24 @@ document.addEventListener('click',e=>{
     if(t.length!=10){$('inerr').textContent='El WhatsApp debe tener 10 dígitos.';return}
     if(!$('in6').checked){$('inerr').textContent='Falta el aviso de privacidad firmado.';return}
     if(!nfoto){$('inerr').textContent='Toma o sube una foto del alumno.';return}
-    st.ins.push({id:'A'+(101+st.ins.length),n,age,tutor:tu,tel:t,b:me().b,s:g[0],l:g[1],paid:prevEOM,in:'',inDate:'',foto:nfoto});nfoto='';st.newins=false;render();toast(`${n} quedó inscrito en ${g[0]}.`);
+    st.ins.push({id:'A'+(101+st.ins.length),n,age,tutor:tu,tel:t,b:me().b,s:g[0],l:g[1],tipo:'mes',paid:prevEOM,in:'',inDate:'',hist:[],seg:'insc',first:TODAY,orig:'Mensualidad',foto:nfoto});nfoto='';st.newins=false;render();toast(`${n} quedó inscrito en ${g[0]}.`);
   }
-  else if(a=='insin'){const x=st.ins.find(y=>y.id==v);if(!x)return;x.in=hm();x.inDate=TODAY;toast(`Entrada de ${x.n} a las ${x.in}.${okPaid(x)?'':' Ojo: debe la mensualidad de '+MES[t0.getMonth()]+'.'}`);render()}
+  else if(a=='insin'){const x=st.ins.find(y=>y.id==v);if(!x)return;logIn(x);toast(`Entrada de ${x.n} a las ${x.in}.${okPaid(x)?'':' Ojo: debe la mensualidad de '+MES[t0.getMonth()]+'.'}`);render()}
   else if(a=='inspay'){const x=st.ins.find(y=>y.id==v);if(!x)return;x.paid=curEOM;charge(x,700,x.n);toast(`Mensualidad de ${x.n} cobrada en efectivo.`);render()}
   else if(a=='walkx'){st.walk=false;render()}
   else if(a=='walkok'){
     const n=$('wn').value.trim(),t=$('wt').value.replace(/\D/g,'');
     if(!n){$('werr').textContent='Escribe el nombre.';return}
     if(t.length!=10){$('werr').textContent='El WhatsApp debe tener 10 dígitos.';return}
-    const x=add(findC($('wc').value),$('wp').value,n,'',t,true);x.in=hm();st.walk=false;render();toast(`${n} registrado con entrada a las ${x.in}.`);
+    const x=add(findC($('wc').value),$('wp').value,n,'',t,true);x.in=hm();logIn(findP(t,n));st.walk=false;render();toast(`${n} registrado con entrada a las ${x.in}.`);
   }
   else{
     const x=st.bk.find(y=>y.code==v);if(!x)return;
     if(a=='cancel'){st.bk=st.bk.filter(y=>y!==x);toast('Reserva cancelada. El lugar quedó libre.')}
-    else if(a=='val'){x.rc='val';x.in=hm();toast(`Foto tomada. Entrada de ${x.name} a las ${x.in}.`)}
+    else if(a=='val'){x.rc='val';x.in=hm();logIn(findP(x.tel,x.name));toast(`Foto tomada. Entrada de ${x.name} a las ${x.in}.`)}
     else if(a=='rej'){x.rc='no';toast(`Clase muestra de ${x.name} rechazada.`)}
-    else if(a=='in'){x.in=hm();toast(`Entrada de ${x.name} a las ${x.in}.`)}
-    else if(a=='out'){x.out=hm();toast(`Salida de ${x.name} a las ${x.out}.`)}
+    else if(a=='in'){x.in=hm();logIn(findP(x.tel,x.name));toast(`Entrada de ${x.name} a las ${x.in}.`)}
+    else if(a=='out'){x.out=hm();logOut(findP(x.tel,x.name));toast(`Salida de ${x.name} a las ${x.out}.`)}
     else if(a=='pay'){x.paid=true;charge(x,pr(x.plan).p);toast(`Cobro de ${money(pr(x.plan).p)} en efectivo registrado.`)}
     else if(a=='paymes'){st.mp.push(x.tel);charge(x,700);toast('Mensualidad cobrada en efectivo.')}
     render();
@@ -539,7 +589,7 @@ const net=()=>$('off').hidden=navigator.onLine;
 addEventListener('online',net);addEventListener('offline',net);net();
 
 
-const start=d=>{if(d&&d.v==5)st={...st,...d};if(!st.ins)st.ins=seedIns();render()};
+const start=d=>{if(d&&d.v==6)st={...st,...d};if(!st.ins)st.ins=seedIns();render()};
 window.claude?.hot?.snapshot(()=>st);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
