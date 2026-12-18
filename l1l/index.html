@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demo reservas L1L</title>
-<meta name="claude:search" content="Demo de la app de L1L Academia de Baile en Pachuca con tres accesos: alumnos y papás reservan paso a paso; recepción entra con PIN y hace el fichaje de entrada, salida y cobro en efectivo por grupo, valida clases muestra con foto y registra alumnos sin reserva; dirección entra con su propio PIN y ve estadísticas de todas las sucursales, corte de caja y alertas. Incluye placa NFC solo para mensualidad y aviso sin internet. Diseño claro en blanco, negro y rojo.">
+<meta name="claude:search" content="Demo de la app de L1L Academia de Baile en Pachuca con tres accesos: alumnos y papás reservan paso a paso; cada maestro entra con su PIN, ve solo sus clases del día, pasa lista, cobra en efectivo y valida clases muestra con foto; dirección entra con su propio PIN y ve estadísticas de todas las sucursales, corte de caja y alertas. Incluye placa NFC solo para mensualidad y aviso sin internet. Diseño claro en blanco, negro y rojo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -78,7 +78,7 @@ button{cursor:pointer;min-height:56px;border-radius:14px;border:0;padding:0 20px
 .err{color:var(--red);font-weight:700;min-height:1.4em;margin:10px 0 0}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .acts button{flex:1 1 200px}
-.sum{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:10px}
+.prof{border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;background:#fafafb}.prof h3{font-size:22px}.pfrow{display:flex;gap:14px;align-items:center;margin-top:10px}.pfph{width:88px;height:88px;border-radius:50%;background:var(--soft);color:var(--red);display:grid;place-items:center;font-weight:700;flex:none;background-size:cover;background-position:center}.wz input[type=date]{width:100%;font-size:18px;min-height:56px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink)}.wz input[type=file]{font-size:15px;max-width:100%}.sum{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:10px}
 .wa{display:flex;gap:12px;align-items:center;background:#e7f8ee;border:2px solid #25d366;border-radius:16px;padding:12px 14px;margin:14px 0}
 .wa .w{width:40px;height:40px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
 .wa b.c{font-size:24px;letter-spacing:.08em}
@@ -92,7 +92,7 @@ button{cursor:pointer;min-height:56px;border-radius:14px;border:0;padding:0 20px
 </style>
 <div class="in">
 <h1 style="font-size:clamp(32px,5vw,44px)">Aparta tu clase de baile</h1>
-<p class="note">Sin pagar en línea: todo se paga en efectivo en recepción.</p>
+<p class="note">Sin pagar en línea: todo se paga en efectivo con tu maestro.</p>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <p class="note" id="stepl" style="margin:0 0 12px"></p>
 <div class="wz" id="wz"></div>
@@ -109,27 +109,17 @@ button{cursor:pointer;min-height:56px;border-radius:14px;border:0;padding:0 20px
 <div class="in"><h2>Mis reservas</h2><div id="mylist"></div></div>
 </section>
 
-<section class="band" id="nfc">
-<style>
-.nf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:center}
-.nf select{font-size:18px;min-height:56px;border-radius:14px;border:2px solid var(--line);padding:0 12px;width:100%;background:#fff;color:var(--ink)}
-#nfcmsg{font-weight:700;min-height:1.5em}
-</style>
-<div class="in nf">
-<div><h2>Placa NFC de la sucursal</h2><p>Los alumnos con mensualidad acercan su celular a la placa al llegar y su entrada queda fichada con la hora. Los demás pasan a recepción.</p></div>
-<div><label for="nfcb" style="font-weight:700">Simular la placa de:</label><select id="nfcb"></select>
-<button class="go" id="nfcbtn" style="width:100%;margin-top:10px">Acercar mi celular</button><p id="nfcmsg" aria-live="polite"></p></div>
-</div>
-</section>
+
 
 <section class="band" id="ayuda" style="background:#fff">
 <style>details{border-bottom:2px solid var(--line);padding:14px 0}summary{font-weight:700;cursor:pointer;min-height:32px}details p{margin:8px 0 0}</style>
 <div class="in">
 <h2>Preguntas frecuentes</h2>
-<details open><summary>¿Cómo pago?</summary><p>Solo en efectivo, en la recepción de tu sucursal, al llegar o al salir de tu clase. La página no cobra nada.</p></details>
-<details><summary>¿Cómo funciona la clase muestra?</summary><p>Es gratis y solo una vez por persona, en el estilo que elijas. La apartas aquí con tu nombre y WhatsApp, y al llegar recepción la confirma con tu nombre y una foto para tu ficha. Cada número de WhatsApp solo puede apartar una.</p></details>
+<details open><summary>¿Cómo pago?</summary><p>Solo en efectivo, directo con tu maestro, al empezar o al terminar tu clase. La página no cobra nada.</p></details>
+<details><summary>¿Cómo funciona la clase muestra?</summary><p>Es gratis y solo una vez por persona, en el estilo que elijas. La apartas aquí con tu nombre y WhatsApp, y al llegar tu maestro la confirma con tu nombre y una foto para tu ficha. Cada número de WhatsApp solo puede apartar una.</p></details>
 <details><summary>Soy mamá o papá, ¿puedo reservar por mi hijo?</summary><p>Sí. Escribe el nombre de tu hijo como alumno y tu nombre y WhatsApp como responsable.</p></details>
-<details><summary>¿Y si no tengo internet?</summary><p>Tus reservas ya hechas se quedan guardadas en tu celular. Para apartar un lugar necesitas internet, o puedes llamar o mandar WhatsApp al 55 2898 6792. Si la placa no funciona, recepción registra tu entrada.</p></details>
+<details><summary>¿Y si no tengo internet?</summary><p>Tus reservas ya hechas se quedan guardadas en tu celular. Para apartar un lugar necesitas internet, o puedes llamar o mandar WhatsApp al 55 2898 6792. Si la placa no funciona, tu maestro te pasa lista.</p></details>
+<details id="privacidad"><summary>Aviso de privacidad (resumen)</summary><p>L1L Academia de Baile usa tu nombre, el de tu hijo o hija, su edad, una foto para su ficha y tu WhatsApp solo para: apartar clases, registrar asistencia y pagos, y avisarte de tus clases. No vendemos ni compartimos tus datos. Puedes pedir ver, corregir o borrar tus datos, o retirar tu permiso, escribiendo al 55 2898 6792. Para menores de edad, el permiso lo da su mamá, papá o tutor.</p></details>
 <details><summary>¿Cómo cancelo?</summary><p>En "Mis reservas", toca Cancelar. Tu lugar queda libre para alguien más.</p></details>
 </div>
 </section>
@@ -148,7 +138,7 @@ button{cursor:pointer;min-height:56px;border-radius:14px;border:0;padding:0 20px
 .grp{margin-top:22px}
 .grp h3{font-size:20px;border-bottom:2px solid #33333a;padding-bottom:8px}
 .fr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid #2c2c33}
-.ph{width:50px;height:50px;border-radius:50%;background:#3a3a42;display:grid;place-items:center;font-weight:700;font-size:20px}
+.ph{width:58px;height:58px;border-radius:50%;background:#3a3a42;display:grid;place-items:center;font-weight:700;font-size:20px}
 .ph.done{background:var(--ok)}
 .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:#3a3a42;margin:4px 4px 0 0}
 .tag.ok{background:var(--ok)}
@@ -166,55 +156,37 @@ button{cursor:pointer;min-height:56px;border-radius:14px;border:0;padding:0 20px
 .hb .bar i{display:block;height:100%;background:var(--red)}
 .hb b{text-align:right}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
-.al{padding:10px 0;border-bottom:1px solid #33333a}
+.al{padding:10px 0;border-bottom:1px solid #33333a}.alr{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.alr button{min-height:44px;font-size:15px;background:transparent;color:#fff;border:2px solid #4a4a52}
 </style>
 <section class="band"><div class="wide" id="sv"></div></section>
 </div>
 </main>
 
-<footer style="background:#141417;color:#d9d9e0;border-top:5px solid var(--red);padding:clamp(28px,4vw,48px) max(5vw,16px)">
-<style>
-.fw{max-width:1100px;margin:0 auto}
-.fh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid #2c2c33}
-.fh .lg{width:64px;height:64px;font-size:28px}
-.fh h2{color:#fff;font-size:24px}
-.fh p{margin:2px 0 0;color:#b9b9c4;font-size:15px}
-.fc{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
-.fc a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none}
-.fc .wa2{background:#25d366;color:#0d2a17}
-.fc .ig{background:#fff;color:#141417}
-.fc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:20px}
-.fb{background:#1f1f24;border-radius:18px;padding:16px;border-top:4px solid var(--red)}
-.fb small{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ff5a63}
-.fb b{display:block;color:#fff;font-size:20px;margin:2px 0 6px}
-.fb p{margin:0;font-size:15px;color:#c9c9d2}
-.fb a{display:inline-block;margin-top:10px;color:#fff;font-weight:700;font-size:15px}
-.fn{font-size:14px;color:#8d8d98;margin:20px 0 0}
-</style>
-<div class="fw">
-<div class="fh"><div class="lg">L1L</div><div><h2>L1L Academia de Baile</h2><p>Living 1 Life · 7 años formando bailarines en Pachuca</p></div>
-<div class="fc"><a class="wa2" href="https://wa.me/525528986792"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>55 2898 6792</a><a class="ig" href="https://www.instagram.com/l1lacademiadebaile/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@l1lacademiadebaile</a></div></div>
+<footer class="band" style="background:#141417;color:#d9d9e0;border-top:5px solid var(--red)">
+<style>.sup h3{font-size:22px;color:#fff;margin-bottom:6px}.sb{display:flex;gap:14px;align-items:center;background:#222227;border-radius:16px;padding:14px;margin-top:10px;color:#fff;text-decoration:none;line-height:1.35}.sb small{color:#b9b9c4}.si{width:52px;height:52px;border-radius:14px;background:#d61f2a;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;max-width:1100px;margin:0 auto}.ft b{color:#fff}.ft a{color:#fff}</style>
 <div class="ft" id="ft"></div>
-<p class="fn">Lunes a viernes de 5 a 9 p.m. · sábados por la mañana y tarde · domingos sin clases. Pagos solo en efectivo en recepción.</p>
-<p class="fn" style="margin-top:6px">Demo de propuesta de digitalización · reservas, códigos, accesos y cobros simulados.</p>
-</div>
+<p class="note" style="max-width:1100px;margin:18px auto 0;color:#a9a9b4">Demo de propuesta de digitalización para L1L Academia de Baile · Marissa García. Reservas, códigos, accesos y cobros simulados.</p>
 </footer>
 
 <div id="ov" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9;padding:16px;overflow:auto">
 <style>.sheet{background:#fff;color:var(--ink);max-width:460px;margin:8vh auto 0;border-radius:22px;padding:22px}.sheet h2{font-size:28px}</style>
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lh">
 <h2 id="lh">Acceso del personal</h2>
-<p class="note">Solo para recepción y dirección de L1L.</p>
+<p class="note">Solo para maestros y dirección de L1L.</p>
 <label for="lr">¿Quién entra?</label>
-<select id="lr"><option value="rec">Recepción</option><option value="ceo">Dirección</option></select>
-<div id="lbw"><label for="lb">Sucursal</label><select id="lb"></select></div>
+<select id="lr"><option value="mae">Maestro o maestra</option><option value="ceo">Dirección</option></select>
+<div id="lbw"><label for="lbs">Sucursal</label><select id="lbs"></select><label for="lb">¿Quién eres?</label><select id="lb"></select></div>
 <label for="lp">PIN</label>
 <input id="lp" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
-<p class="note">Demo: PIN de recepción 1234 · PIN de dirección 9999.</p>
+<p class="note">Demo: PIN de maestros 1234 · PIN de dirección 9999.</p>
 <p class="err" id="lerr"></p>
 <div class="acts"><button class="ghost" id="lc">Cancelar</button><button class="go" id="lgo">Entrar</button></div>
 </div>
+</div>
+
+<div id="pov" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9;padding:16px;overflow:auto">
+<style>.pbox{max-width:480px;margin:6vh auto 0;background:#fff;border-radius:22px;padding:22px;color:var(--ink)}.phd{display:flex;gap:16px;align-items:center}.pbig{width:96px;height:96px;border-radius:50%;background:var(--soft) center/cover;color:var(--red);display:grid;place-items:center;font-size:36px;font-weight:700;flex:none}.pdl{margin:16px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:16px}.pdl dt{color:var(--mute)}.pdl dd{margin:0;font-weight:500}.wab{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#fff;border-radius:14px;min-height:56px;font-weight:700;text-decoration:none;margin-top:16px}.msg{background:#e7f8ee;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}</style>
+<div class="pbox" role="dialog" aria-modal="true" aria-label="Perfil del alumno"><div id="pv"></div></div>
 </div>
 
 <div id="toast" aria-live="polite" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#141417;color:#fff;font-weight:700;padding:14px 18px;border-radius:14px;max-width:calc(100% - 32px);display:none;z-index:10;border:2px solid #fff"></div>
@@ -231,7 +203,7 @@ const S=[['Hip hop','Jóvenes'],['Salsa','Adultos'],['Bachata','Adultos'],['Cumb
 const WHO=['Niños','Jóvenes','Adultos'];
 const P=[{id:'suelta',n:'Clase suelta',p:120,d:'Pagas solo esta clase'},{id:'mes',n:'Mensualidad',p:700,d:'2 clases por semana; tu entrada se ficha con la placa NFC'},{id:'intensivo',n:'Intensivo matutino',p:300,d:'Grupos de cumbia o salsa por la mañana'}];
 const pr=id=>id=='muestra'?{n:'Clase muestra',p:0}:P.find(p=>p.id==id);
-const PIN={rec:'1234',ceo:'9999'};
+const PIN={mae:'1234',ceo:'9999'};
 const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const t0=new Date();t0.setHours(0,0,0,0);
 const days=Array.from({length:7},(_,i)=>new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i));
@@ -247,8 +219,11 @@ const mask=t=>'•••• '+String(t).slice(-4);
 const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const $=id=>document.getElementById(id);
 const arrow=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-let st={v:2,step:1,mode:'',b:-1,d:0,who:'',cid:'',bk:[],mu:[],mp:[],cash:[],me:{n:'',g:'',t:''},last:'',role:null,view:'pub',walk:false};
-let pend=null,tt=null,iv=null;
+let st={v:5,ins:null,rtab:'hoy',insq:'',newins:false,step:1,mode:'',b:-1,d:0,who:'',cid:'',bk:[],mu:[],mp:[],cash:[],me:{n:'',g:'',t:''},last:'',role:null,view:'pub',walk:false};
+let pend=null,tt=null,iv=null,foto='',nfoto='';
+const ageOf=f=>{if(!f)return 0;const[y,m,d]=f.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1==m&&n.getDate()<d))a--;return a};
+const catOf=a=>a<12?'Niño o niña':a<18?'Joven (menor de edad)':'Adulto';
+function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const z=240,c=document.createElement('canvas'),k=Math.min(im.width,im.height);c.width=c.height=z;c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);cb(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)}
 
 function classes(bi,di){
   const d=days[di],wd=d.getDay();
@@ -264,13 +239,12 @@ const findC=id=>{for(let i=0;i<7;i++){const c=classes(+id.split('-')[0],i).find(
 function toast(m){const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3200)}
 const newCode=()=>String(1000+Math.floor(Math.random()*9000));
 function tick(){clearInterval(iv);iv=setInterval(()=>{if(!pend){clearInterval(iv);return}pend.wait=Math.max(0,pend.wait-1);const b=$('rs');if(b){b.disabled=pend.wait>0;b.textContent=pend.wait>0?`Reenviar en ${pend.wait} s`:'Reenviar código'}if(!pend.wait)clearInterval(iv)},1000)}
-function charge(x,amt){st.cash.push({b:x.b,amt,date:TODAY,name:x.name,plan:x.plan})}
 
 /* ---------- encabezado ---------- */
 function header(){
   const r=st.role;
   $('hdr').innerHTML=!r?`<a href="#mis">Mis reservas</a><a href="#ayuda">Ayuda</a><button class="out" data-a="login">Acceso personal</button>`
-   :`<button class="${st.view=='pub'?'sel':'out'}" data-a="view" data-v="pub">Página de alumnos</button><button class="${st.view=='staff'?'sel':'out'}" data-a="view" data-v="staff">${r.r=='ceo'?'Panel de dirección':'Fichaje '+B[r.b].n}</button><button class="out" data-a="logout">Cerrar sesión</button>`;
+   :`<button class="${st.view=='pub'?'sel':'out'}" data-a="view" data-v="pub">Página de alumnos</button><button class="${st.view=='staff'?'sel':'out'}" data-a="view" data-v="staff">${r.r=='ceo'?'Panel de dirección':'Mis clases'}</button><button class="out" data-a="logout">Cerrar sesión</button>`;
   $('pub').hidden=!!r&&st.view=='staff';$('staff').hidden=!r||st.view!='staff';
 }
 
@@ -304,11 +278,19 @@ function wizard(){
       <p style="margin:14px 0 0">¿No te llegó? <button class="link" data-a="resend" id="rs" ${pend.wait>0?'disabled':''}>${pend.wait>0?`Reenviar en ${pend.wait} s`:'Reenviar código'}</button></p>
       <p class="note">¿Número equivocado? Toca "Cambiar mis datos" para corregirlo.</p>`;
     }else{
-      h=`${back}<h2>Tus datos</h2><div class="sum"><b>${esc(c.s)}</b> · ${dl(c.di)} · ${c.t}<br>Sucursal ${B[c.b].n}${mu?' · <b>Clase muestra gratis</b>':''}</div>${mu?'<p class="note">Una sola clase muestra por persona. Recepción la confirma cuando llegues.</p>':''}
+      h=`${back}<h2>Tus datos</h2><div class="sum"><b>${esc(c.s)}</b> · ${dl(c.di)} · ${c.t}<br>Sucursal ${B[c.b].n}${mu?' · <b>Clase muestra gratis</b>':''}</div>${mu?'<p class="note">Una sola clase muestra por persona. Tu maestro la confirma cuando llegues.</p>':''}
       <label for="nm">Nombre de quien va a bailar</label><input type="text" id="nm" autocomplete="off">
       <label for="tu">Si es menor de edad, nombre de mamá, papá o tutor <span class="note">(opcional)</span></label><input type="text" id="tu" autocomplete="name">
       <label for="tel">WhatsApp para avisos (10 dígitos)</label><input type="tel" id="tel" inputmode="numeric" autocomplete="tel">
-      ${mu?'':`<fieldset style="border:0;padding:0;margin:16px 0 0"><legend style="font-weight:700">¿Cómo vas a tomar la clase?</legend>${P.map((p,i)=>`<label class="pl" for="p-${p.id}"><input type="radio" name="plan" id="p-${p.id}" value="${p.id}" ${i==0?'checked':''}><span><b>${p.n} · ${mx(p.p)}</b><br><span class="note" style="margin:0">${p.d}</span></span></label>`).join('')}</fieldset><p class="note">Pagas en efectivo en recepción, al llegar o al salir.</p>`}
+      ${mu?'':`<fieldset style="border:0;padding:0;margin:16px 0 0"><legend style="font-weight:700">¿Cómo vas a tomar la clase?</legend>${P.map((p,i)=>`<label class="pl" for="p-${p.id}"><input type="radio" name="plan" id="p-${p.id}" value="${p.id}" ${i==0?'checked':''}><span><b>${p.n} · ${mx(p.p)}</b><br><span class="note" style="margin:0">${p.d}</span></span></label>`).join('')}</fieldset><p class="note">Pagas en efectivo con tu maestro, al empezar o al terminar la clase.</p>
+      <div id="mesx" class="prof" hidden><h3>Perfil del alumno</h3><p class="note" style="margin:0 0 6px">Con la mensualidad, el alumno queda inscrito y su maestro lo reconoce por su foto.</p>
+      <div class="pfrow"><div class="pfph" id="pfv" aria-hidden="true">Foto</div><div><label for="pf" style="margin-top:0">Foto del alumno</label><input type="file" id="pf" accept="image/*"><p class="note" style="margin:4px 0 0">Una foto de frente, como de credencial.</p></div></div>
+      <label for="fn">Fecha de nacimiento</label><input type="date" id="fn">
+      <p class="note" id="cat" style="margin:6px 0 0"></p>
+      <label for="en">Contacto de emergencia</label><input type="text" id="en" autocomplete="off" placeholder="Nombre y parentesco">
+      <label for="et">Teléfono de emergencia</label><input type="tel" id="et" inputmode="numeric">
+      <label for="nt">Algo que deba saber su maestro <span class="note">(opcional)</span></label><input type="text" id="nt" autocomplete="off" placeholder="Por ejemplo: es su primera vez bailando"></div>`}
+      <label class="pl" for="ok1" style="margin-top:16px!important"><input type="checkbox" id="ok1"><span>Acepto el <a href="#privacidad">aviso de privacidad</a>. Si el alumno es menor de edad, soy su mamá, papá o tutor.</span></label>
       <p class="err" id="err"></p><div class="acts"><button class="go" data-a="save">${mu?'Apartar mi clase muestra':'Apartar mi lugar'}</button></div>`;
     }
   }else{
@@ -316,7 +298,7 @@ function wizard(){
     if(!x){st.step=1;return wizard()}
     const mu=x.plan=='muestra',p=pr(x.plan);
     h=`<div class="ok"><div class="big" aria-hidden="true">✓</div><h2>¡Tu lugar está apartado!</h2><p>${esc(x.name)} · ${esc(x.s)}<br>${dk(x.date)} a las ${x.t} · Sucursal ${B[x.b].n}</p><div class="note">Tu código</div><div class="code">${x.code}</div>
-    <ol class="next"><li>Llega 10 minutos antes.</li>${mu?'<li>En recepción di tu nombre: ahí confirman tu clase muestra y te toman una foto para tu ficha.</li><li>Tu clase muestra no cuesta nada.</li>':x.plan=='mes'?'<li>Acerca tu celular a la placa NFC de recepción.</li><li>Si aún no pagas tu mensualidad, págala en efectivo en recepción.</li>':`<li>Di tu nombre o tu código en recepción.</li><li>Paga ${mx(p.p)} en efectivo al llegar o al salir.</li>`}</ol>
+    <ol class="next"><li>Llega 10 minutos antes.</li>${mu?'<li>Dile tu nombre a tu maestro: él confirma tu clase muestra y te toma una foto para tu ficha.</li><li>Tu clase muestra no cuesta nada.</li>':x.plan=='mes'?'<li>Acerca tu celular a la placa NFC de la sucursal.</li><li>Si aún no pagas tu mensualidad, págala en efectivo con tu maestro.</li>':`<li>Dile tu nombre o tu código a tu maestro.</li><li>Paga ${mx(p.p)} en efectivo al llegar o al salir.</li>`}</ol>
     <p class="note">Te llegaría un recordatorio por WhatsApp 2 horas antes.</p><div class="acts"><button class="go" data-a="restart">Apartar otra clase</button><button class="ghost" data-a="mis">Ver mis reservas</button></div></div>`;
   }
   $('wz').innerHTML=h;
@@ -326,58 +308,95 @@ function wizard(){
 function mine(){
   const my=st.bk.filter(x=>!x.walk).sort((a,b)=>(a.date+a.t).localeCompare(b.date+b.t));
   $('mylist').innerHTML=my.length?my.map(x=>{const p=pr(x.plan);let s,ok=false;
-    if(x.plan=='muestra'){s=x.rc=='val'?'Clase muestra validada':x.rc=='no'?'Clase muestra rechazada en recepción':'Clase muestra: preséntate en recepción';ok=x.rc=='val'}
+    if(x.plan=='muestra'){s=x.rc=='val'?'Clase muestra validada':x.rc=='no'?'Clase muestra rechazada':'Clase muestra: preséntate con tu maestro';ok=x.rc=='val'}
     else if(x.out){s=`Asististe: entrada ${x.in}, salida ${x.out}`;ok=true}
     else if(x.in){s=`Entrada fichada a las ${x.in}`;ok=true}
     else if(x.plan=='mes')s='Ficha tu entrada con la placa NFC';
-    else s=`Pagas ${mx(p.p)} en efectivo en recepción`;
+    else s=`Pagas ${mx(p.p)} en efectivo con tu maestro`;
     return`<div class="bk"><div><b>${esc(x.s)}</b> · ${dk(x.date)} · ${x.t}<br><span class="note" style="margin:0">${esc(x.name)} · Sucursal ${B[x.b].n} · ${p.n} · código ${x.code}</span><br><span class="st ${ok?'ok':''}">${s}</span></div>${x.in||x.rc||x.paid?'':`<button class="ghost" data-a="cancel" data-v="${x.code}">Cancelar</button>`}</div>`}).join('')
     :`<div class="empty">Aún no tienes reservas. Arriba puedes apartar tu primera clase.</div>`;
 }
 
-/* ---------- recepción: fichaje ---------- */
-function rowTags(x){
-  const p=pr(x.plan),t=[];
-  t.push(`<span class="tag">${p.n}</span>`);
-  if(x.plan=='muestra'){t.push(x.rc=='val'?'<span class="tag ok">Validada con foto · sin costo</span>':x.rc=='no'?'<span class="tag">Rechazada</span>':'<span class="tag due">Muestra por validar</span>')}
-  t.push(x.in?`<span class="tag ok">Entrada ${x.in}${x.nfc?' · placa':''}</span>`:'<span class="tag">Sin entrada</span>');
-  if(x.out)t.push(`<span class="tag ok">Salida ${x.out}</span>`);
+/* ---------- maestros: lista de asistencia ---------- */
+const T0=[{n:'Maestro de Hip hop y Urbano kids',st:['Hip hop','Urbano kids']},{n:'Maestra de Ballet y Jazz',st:['Ballet','Jazz']},{n:'Maestro de ritmos latinos',st:['Salsa','Bachata','Cumbia']}];
+const T=B.flatMap((b,bi)=>T0.map(t=>({...t,b:bi})));
+const eom=(y,m)=>{const d=new Date(y,m+1,0);return key(d)};
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const curEOM=eom(t0.getFullYear(),t0.getMonth()),prevEOM=eom(t0.getFullYear(),t0.getMonth()-1);
+function seedIns(){
+  const N=[['Valentina R.',8,'Paola R.'],['Mateo G.',10,'Carlos G.'],['Ximena L.',13,'Laura L.'],['Iker M.',7,'Diana M.'],['Renata S.',15,'Gabriela S.'],['Daniela P.',24,''],['Luis H.',31,''],['Camila T.',9,'Andrea T.'],['Santiago V.',12,'Jorge V.'],['Regina F.',17,'Mónica F.'],['Emilio C.',11,'Rosa C.'],['Sofía N.',20,''],['Diego A.',14,'Elena A.'],['Natalia O.',27,'']];
+  let C=B.flatMap((_,bi)=>classes(bi,0));if(!C.length)C=B.flatMap((_,bi)=>classes(bi,1));
+  return N.map((x,i)=>{const lv=x[1]<13?'Niños':x[1]<18?'Jóvenes':'Adultos',F=C.filter(c=>c.l==lv||c.l=='Todos'),P2=F.length?F:C,g=P2[(i*5)%P2.length];return{id:'A'+String(101+i),n:x[0],age:x[1],tutor:x[2],tel:'771555'+String(1000+i*37).slice(-4),b:g.b,s:g.s,l:g.l,paid:i%4==1?prevEOM:curEOM,in:'',inDate:''}});
+}
+const okPaid=a=>a.paid>=curEOM;
+const me=()=>T[st.role.t];
+const mine2=a=>a.b==me().b&&me().st.includes(a.s);
+function tabs(){return`<div class="chips" style="margin-bottom:16px"><button data-a="rtab" data-v="hoy" aria-pressed="${st.rtab=='hoy'}">Mis clases de hoy</button><button data-a="rtab" data-v="ins" aria-pressed="${st.rtab=='ins'}">Mis alumnos inscritos</button></div>`}
+function charge(x,amt,name){st.cash.push({b:x.b,amt,date:TODAY,name:name||x.name,plan:x.plan||'mes',by:st.role&&st.role.r=='mae'?st.role.t:-1})}
+function payTag(a){return okPaid(a)?`<span class="tag ok">Mensualidad al corriente</span>`:`<span class="tag due">Debe ${MES[t0.getMonth()]}</span>`}
+function bkTags(x){
+  const p=pr(x.plan),t=[`<span class="tag">${p.n}</span>`];
+  if(x.plan=='muestra')t.push(x.rc=='val'?'<span class="tag ok">Muestra validada · sin costo</span>':x.rc=='no'?'<span class="tag">Muestra rechazada</span>':'<span class="tag due">Muestra por validar</span>');
+  t.push(x.in?`<span class="tag ok">Presente ${x.in}${x.nfc?' · placa':''}</span>`:'<span class="tag">Sin asistencia</span>');
   if(x.plan=='mes')t.push(st.mp.includes(x.tel)?'<span class="tag ok">Mensualidad pagada</span>':'<span class="tag due">Mensualidad pendiente</span>');
   else if(x.plan!='muestra')t.push(x.paid?`<span class="tag ok">Pagó ${money(p.p)}</span>`:`<span class="tag due">Por cobrar ${money(p.p)}</span>`);
   return t.join('');
 }
-function rowBtns(x){
+function bkBtns(x){
   const p=pr(x.plan),b=[];
-  if(x.plan=='muestra'&&!x.rc){b.push(`<button class="go" data-a="val" data-v="${x.code}">Tomar foto y dar entrada</button><button class="ghost" data-a="rej" data-v="${x.code}">Ya vino antes</button>`);return b.join('')}
+  if(x.plan=='muestra'&&!x.rc)return`<button class="go" data-a="val" data-v="${x.code}">Tomar foto y marcar presente</button><button class="ghost" data-a="rej" data-v="${x.code}">Ya vino antes</button>`;
   if(x.rc=='no')return'';
-  if(!x.in)b.push(`<button class="go" data-a="in" data-v="${x.code}">Fichar entrada</button>`);
-  else if(!x.out)b.push(`<button class="ghost" data-a="out" data-v="${x.code}">Fichar salida</button>`);
+  if(!x.in)b.push(`<button class="go" data-a="in" data-v="${x.code}">Presente</button>`);
   if(x.plan=='mes'&&!st.mp.includes(x.tel))b.push(`<button class="ghost" data-a="paymes" data-v="${x.code}">Cobré mensualidad ${money(700)}</button>`);
   if(x.plan!='mes'&&x.plan!='muestra'&&!x.paid)b.push(`<button class="ghost" data-a="pay" data-v="${x.code}">Cobré ${money(p.p)} en efectivo</button>`);
   return b.join('');
 }
-function recep(){
-  const bi=st.role.b,today=classes(bi,0),list=st.bk.filter(x=>x.b==bi&&x.date==TODAY);
-  const cash=st.cash.filter(c=>c.b==bi&&c.date==TODAY),tot=cash.reduce((a,c)=>a+c.amt,0);
-  const arrived=list.filter(x=>x.in).length,due=list.filter(x=>(x.plan=='suelta'||x.plan=='intensivo')&&!x.paid).length+list.filter(x=>x.plan=='mes'&&!st.mp.includes(x.tel)).length;
-  let h=`<div class="top2"><div><h2>Fichaje · ${B[bi].n}</h2><p class="note">${DN[days[0].getDay()]} ${days[0].getDate()} · Recepción</p></div><button class="go" data-a="walk" style="min-height:50px">+ Alumno sin reserva</button></div>
-  <div class="kp"><div><b>${list.length}</b><span>Apartados hoy</span></div><div><b>${arrived}</b><span>Ya llegaron</span></div><div><b class="r">${due}</b><span>Pendientes de cobro</span></div><div><b>${money(tot)}</b><span>Corte de caja de hoy</span></div></div>`;
-  if(st.walk){
-    h+=`<div class="wi"><h3 style="font-size:20px">Registrar alumno sin reserva</h3>${today.length?`<label for="wn">Nombre</label><input id="wn" type="text" autocomplete="off"><label for="wt">WhatsApp (10 dígitos)</label><input id="wt" type="tel" inputmode="numeric"><label for="wc">Clase</label><select id="wc">${today.map(c=>`<option value="${c.id}">${c.t} · ${c.s} (${c.l})</option>`).join('')}</select><label for="wp">Tipo</label><select id="wp">${P.map(p=>`<option value="${p.id}">${p.n} · ${money(p.p)}</option>`).join('')}</select><p class="err" id="werr"></p><div class="acts"><button class="ghost" data-a="walkx">Cancelar</button><button class="go" data-a="walkok">Registrar y fichar entrada</button></div>`:'<p>Hoy no hay clases en esta sucursal.</p><div class="acts"><button class="ghost" data-a="walkx">Cerrar</button></div>'}</div>`;
-  }
-  if(!today.length)h+='<div class="empty">Hoy es domingo: no hay clases.</div>';
-  else{
-    const groups=today.map(c=>({c,xs:list.filter(x=>x.id==c.id)})).filter(g=>g.xs.length);
-    h+=groups.length?groups.map(g=>`<div class="grp"><h3>${g.c.t} · ${g.c.s} <span class="note">· ${g.c.l} · ${g.xs.length} en lista</span></h3>${g.xs.map(x=>`<div class="fr"><div class="ph ${x.in?'done':''}" aria-hidden="true">${esc(x.name.trim().charAt(0).toUpperCase())}</div><div><b>${esc(x.name)}</b>${x.tutor?` <span class="note">· responsable: ${esc(x.tutor)}</span>`:''}<br><span class="note" style="margin:0">WhatsApp ${mask(x.tel)} · código ${x.code}</span><br>${rowTags(x)}<div class="rb">${rowBtns(x)}</div></div></div>`).join('')}</div>`).join('')
-    :'<div class="empty">Nadie ha apartado clase para hoy en esta sucursal. En la página de alumnos, aparta una clase de hoy para verla aquí, o usa "+ Alumno sin reserva".</div>';
-  }
-  const other=st.bk.filter(x=>x.b==bi&&x.date!=TODAY).length;
-  if(other)h+=`<p class="note" style="margin-top:16px">${other} reserva${other>1?'s':''} para otros días en esta sucursal.</p>`;
+const ph=(n,done,f)=>f?`<div class="ph ${done?'done':''}" style="background:url(${f}) center/cover;box-shadow:0 0 0 3px ${done?'#1d7a3d':'#3a3a42'}" role="img" aria-label="Foto de ${esc(n)}"></div>`:`<div class="ph ${done?'done':''}" aria-hidden="true">${esc(n.trim().charAt(0).toUpperCase())}</div>`;
+const extra=a=>`${a.age?`<span class="tag">${catOf(a.age)}</span>`:''}${a.en?`<br><span class="note" style="margin:0">Emergencia: ${esc(a.en)} · ${esc(a.et)}</span>`:''}${a.nt?`<br><span class="note" style="margin:0">Nota: ${esc(a.nt)}</span>`:''}`;
+function myToday(){return classes(me().b,0).filter(c=>me().st.includes(c.s)).sort((a,b)=>a.t.localeCompare(b.t))}
+function roster(c){
+  const first=myToday().find(k=>k.b==c.b&&k.s==c.s).id===c.id;
+  const ins=first?st.ins.filter(a=>a.b==c.b&&a.s==c.s):[];return{ins,bk:st.bk.filter(x=>x.id==c.id&&!(x.plan=='mes'&&st.ins.some(a=>a.tel==x.tel&&a.n==x.name&&a.b==c.b&&a.s==c.s)))};
+}
+function maestro(){
+  if(st.rtab=='ins')return misAlumnos();
+  const cls=myToday(),mycash=st.cash.filter(c=>c.date==TODAY&&c.by==st.role.t).reduce((a,c)=>a+c.amt,0);
+  let total=0,pres=0;
+  const blocks=cls.map(c=>{const r=roster(c);total+=r.ins.length+r.bk.length;pres+=r.ins.filter(a=>a.inDate==TODAY).length+r.bk.filter(x=>x.in).length;
+    const rows=[...r.ins.map(a=>`<div class="fr">${ph(a.n,a.inDate==TODAY,a.foto)}<div><b>${esc(a.n)}</b> <span class="note">· ${a.age} años${a.tutor?' · responsable: '+esc(a.tutor):''}</span><br><span class="tag">Inscrito</span>${extra(a)}<br>${a.inDate==TODAY?`<span class="tag ok">Presente ${a.in}</span>`:'<span class="tag">Sin asistencia</span>'}${payTag(a)}<div class="rb">${a.inDate==TODAY?'':`<button class="go" data-a="insin" data-v="${a.id}">Presente</button>`}${okPaid(a)?'':`<button class="ghost" data-a="inspay" data-v="${a.id}">Cobré mensualidad ${money(700)}</button>`}</div></div></div>`),
+      ...r.bk.map(x=>`<div class="fr">${ph(x.name,x.in)}<div><b>${esc(x.name)}</b>${x.tutor?` <span class="note">· responsable: ${esc(x.tutor)}</span>`:''}<br>${bkTags(x)}<div class="rb">${bkBtns(x)}</div></div></div>`)];
+    return`<div class="grp"><h3>${c.t} · ${c.s} <span class="note">· ${c.l} · ${rows.length} en lista</span></h3>${rows.join('')||'<p class="note">Nadie en lista todavía.</p>'}</div>`});
+  let h=tabs()+`<div class="top2"><div><h2>${me().n}</h2><p class="note">Sucursal ${B[me().b].n} · ${DN[days[0].getDay()]} ${days[0].getDate()} · Solo ves tus clases de esta sucursal</p></div>${cls.length?'<button class="go" data-a="walk" style="min-height:50px">+ Alumno sin reserva</button>':''}</div>
+  <div class="kp"><div><b>${cls.length}</b><span>Clases tuyas hoy</span></div><div><b>${total}</b><span>Alumnos en tus listas</span></div><div><b>${pres}</b><span>Presentes</span></div><div><b>${money(mycash)}</b><span>Efectivo que recibiste hoy</span></div></div>`;
+  if(st.walk)h+=`<div class="wi"><h3 style="font-size:20px">Alumno sin reserva</h3><label for="wn">Nombre</label><input id="wn" type="text" autocomplete="off"><label for="wt">WhatsApp (10 dígitos)</label><input id="wt" type="tel" inputmode="numeric"><label for="wc">Clase</label><select id="wc">${cls.map(c=>`<option value="${c.id}">${c.t} · ${c.s}</option>`).join('')}</select><label for="wp">Tipo</label><select id="wp">${P.map(p=>`<option value="${p.id}">${p.n} · ${money(p.p)}</option>`).join('')}</select><p class="err" id="werr"></p><div class="acts"><button class="ghost" data-a="walkx">Cancelar</button><button class="go" data-a="walkok">Agregar y marcar presente</button></div></div>`;
+  h+=cls.length?blocks.join(''):'<div class="empty">Hoy no tienes clases.</div>';
+  h+=`<p class="note" style="margin-top:16px">Al terminar el día, entregas a Diego el efectivo que dice tu resumen.</p>`;
   $('sv').innerHTML=h;
 }
-
-/* ---------- dirección: estadísticas ---------- */
+function insRows(){
+  const q=st.insq.trim().toLowerCase(),L=st.ins.filter(a=>mine2(a)&&(!q||a.n.toLowerCase().includes(q)||(a.tutor||'').toLowerCase().includes(q)));
+  return L.length?L.map(a=>`<div class="fr">${ph(a.n,a.inDate==TODAY,a.foto)}<div><b>${esc(a.n)}</b> <span class="note">· ${a.age} años${a.tutor?' · responsable: '+esc(a.tutor):''}</span><br><span class="note" style="margin:0">${a.s} · ${a.l}</span><br>${extra(a)}<br>${payTag(a)}${a.inDate==TODAY?`<span class="tag ok">Presente hoy ${a.in}</span>`:''}<div class="rb">${okPaid(a)?'':`<button class="ghost" data-a="inspay" data-v="${a.id}">Cobré mensualidad ${money(700)}</button>`}</div></div></div>`).join('')
+  :'<div class="empty">No hay alumnos con ese nombre en tus grupos de esta sucursal.</div>';
+}
+function misAlumnos(){
+  const L=st.ins.filter(mine2),debe=L.filter(a=>!okPaid(a)).length;
+  let h=tabs()+`<div class="top2"><div><h2>Mis alumnos inscritos</h2><p class="note">Alumnos con mensualidad en tus grupos de la sucursal ${B[me().b].n}</p></div><button class="go" data-a="newins" style="min-height:50px">+ Inscribir alumno</button></div>
+  <div class="kp"><div><b>${L.length}</b><span>Inscritos</span></div><div><b class="r">${debe}</b><span>Deben ${MES[t0.getMonth()]}</span></div></div>`;
+  if(st.newins)h+=`<div class="wi"><h3 style="font-size:20px">Inscribir alumno</h3><div class="pfrow" style="display:flex;gap:14px;align-items:center"><div class="ph" id="in8v" style="width:72px;height:72px;font-size:14px">Foto</div><div><label for="in8" style="margin-top:0">Foto del alumno</label><input type="file" id="in8" accept="image/*" style="min-height:0;font-size:15px;border:0;padding:0;background:none;color:#fff"></div></div><label for="in1">Nombre del alumno</label><input id="in1" type="text" autocomplete="off"><label for="in2">Edad</label><input id="in2" type="tel" inputmode="numeric" maxlength="2"><label for="in3">Mamá, papá o tutor (si es menor)</label><input id="in3" type="text" autocomplete="off"><label for="in4">WhatsApp (10 dígitos)</label><input id="in4" type="tel" inputmode="numeric"><label for="in5">Estilo</label><select id="in5">${S.filter(x=>me().st.includes(x[0])).map(x=>`<option value="${x[0]}">${x[0]} · ${x[1]}</option>`).join('')}</select>
+  <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="in6" style="width:22px;height:22px;min-height:0;margin-top:3px">El alumno o su tutor firmó el aviso de privacidad y el permiso para la foto de su ficha.</label><p class="err" id="inerr"></p><div class="acts"><button class="ghost" data-a="newinsx">Cancelar</button><button class="go" data-a="newinsok">Inscribir alumno</button></div></div>`;
+  h+=`<label for="insq" style="display:block;font-weight:700;margin-top:18px">Buscar por nombre del alumno o del tutor</label><input id="insq" type="search" value="${esc(st.insq)}" autocomplete="off" style="width:100%;font-size:18px;min-height:56px;padding:8px 14px;border-radius:14px;border:2px solid #3a3a42;background:#222227;color:#fff"><div id="insl">${insRows()}</div><p class="note" style="margin-top:14px">Alumnos de ejemplo para el demo.</p>`;
+  $('sv').innerHTML=h;
+}
 function hbars(rows,fmt){const mxv=Math.max(1,...rows.map(r=>r[1]));return rows.map(r=>`<div class="hb"><span>${r[0]}</span><div class="bar"><i style="width:${Math.round(r[1]/mxv*100)}%"></i></div><b>${fmt?fmt(r[1]):r[1]}</b></div>`).join('')}
+function remMsg(a){const who=a.tutor||a.n.split(' ')[0];return`Hola ${who}, te saludamos de L1L Academia de Baile. Te recordamos que la mensualidad de ${MES[t0.getMonth()]} de ${a.n} (${a.s}, sucursal ${B[a.b].n}) está pendiente: $700. Puedes pagarla en efectivo con su maestro antes o después de su clase. ¡Gracias!`}
+function perfil(a){
+  const m=remMsg(a),att=a.inDate==TODAY?`Hoy a las ${a.in}`:'Aún no viene hoy';
+  $('pv').innerHTML=`<div class="phd"><div class="pbig" ${a.foto?`style="background-image:url(${a.foto})" role="img" aria-label="Foto de ${esc(a.n)}"`:'aria-hidden="true"'}>${a.foto?'':esc(a.n.charAt(0))}</div><div><h2 style="font-size:26px">${esc(a.n)}</h2><span class="note">${a.age} años · ${catOf(a.age)}</span><br>${okPaid(a)?'<span class="tag ok">Mensualidad al corriente</span>':`<span class="tag due">Debe ${MES[t0.getMonth()]}</span>`}</div></div>
+  <dl class="pdl"><dt>Grupo</dt><dd>${a.s} · ${a.l}</dd><dt>Sucursal</dt><dd>${B[a.b].n}</dd>${a.tutor?`<dt>Responsable</dt><dd>${esc(a.tutor)}</dd>`:''}<dt>WhatsApp</dt><dd>${a.tel.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')}</dd>${a.en?`<dt>Emergencia</dt><dd>${esc(a.en)} · ${esc(a.et)}</dd>`:''}${a.nt?`<dt>Nota</dt><dd>${esc(a.nt)}</dd>`:''}<dt>Asistencia</dt><dd>${att}</dd></dl>
+  ${okPaid(a)?'':`<div class="msg"><b>Mensaje que se enviará:</b><br>${esc(m)}</div><a class="wab" href="https://wa.me/52${a.tel}?text=${encodeURIComponent(m)}" data-a="remind" data-v="${a.id}">Enviar recordatorio por WhatsApp</a><p class="note" style="text-align:center">Se abre WhatsApp con el mensaje listo; solo tocas Enviar.</p>`}
+  <div class="acts"><button class="ghost" data-a="perfilx">Cerrar</button></div>`;
+  $('pov').hidden=false;
+}
 function ceo(){
   const todayCash=st.cash.filter(c=>c.date==TODAY),tc=todayCash.reduce((a,c)=>a+c.amt,0);
   const tb=st.bk.filter(x=>x.date==TODAY),arr=tb.filter(x=>x.in).length;
@@ -388,55 +407,68 @@ function ceo(){
   const sty=S.map(s=>[s[0],20+hs(s[0])%70+tb.filter(x=>x.s==s[0]&&x.in).length]).sort((a,b)=>b[1]-a[1]);
   const occ=B.map((b,i)=>{const c=classes(i,0),tk=c.reduce((a,x)=>a+x.taken,0),cp=c.reduce((a,x)=>a+x.cap,0);return[b.n,cp?Math.round(tk/cp*100):0]});
   const mus=st.bk.filter(x=>x.plan=='muestra'),conv=mus.filter(m=>st.bk.some(y=>y.tel==m.tel&&y.plan!='muestra')).length;
-  const owe=st.bk.filter(x=>x.plan=='mes'&&!st.mp.includes(x.tel)),pendM=mus.filter(x=>!x.rc);
-  const alerts=[...owe.map(x=>`Mensualidad pendiente: <b>${esc(x.name)}</b> · ${B[x.b].n}`),...pendM.map(x=>`Clase muestra por validar: <b>${esc(x.name)}</b> · ${B[x.b].n} · ${dk(x.date)} ${x.t}`),...st.bk.filter(x=>x.rc=='no').map(x=>`Muestra rechazada (ya había venido): <b>${esc(x.name)}</b> · ${B[x.b].n}`)];
+  const owe=[...st.bk.filter(x=>x.plan=='mes'&&!st.mp.includes(x.tel)&&!st.ins.some(a=>a.tel==x.tel&&a.n==x.name)).map(x=>({name:x.name,b:x.b})),...st.ins.filter(a=>!okPaid(a)).map(a=>({name:a.n,b:a.b,id:a.id,rem:a.rem==TODAY}))],pendM=mus.filter(x=>!x.rc);
+  const alerts=[...owe.map(x=>`<div class="alr"><span>Mensualidad pendiente: <b>${esc(x.name)}</b> · ${B[x.b].n}${x.rem?'<br><span class="tag ok">Recordatorio enviado hoy</span>':''}</span>${x.id?`<button class="ghost" data-a="perfil" data-v="${x.id}">Ver perfil</button>`:''}</div>`),...pendM.map(x=>`Clase muestra por validar: <b>${esc(x.name)}</b> · ${B[x.b].n} · ${dk(x.date)} ${x.t}`),...st.bk.filter(x=>x.rc=='no').map(x=>`Muestra rechazada (ya había venido): <b>${esc(x.name)}</b> · ${B[x.b].n}`)];
   $('sv').innerHTML=`<div class="top2"><div><h2>Panel de dirección</h2><p class="note">Hola, Diego. Solo tu cuenta ve este panel · todas las sucursales</p></div></div>
-  <div class="kp"><div><b>${money(tc)}</b><span>Efectivo cobrado hoy</span></div><div><b>${arr}</b><span>Alumnos que ficharon hoy</span></div><div><b>${mus.length?Math.round(conv/mus.length*100)+'%':'—'}</b><span>Muestras que se inscribieron</span></div><div><b class="r">${owe.length}</b><span>Mensualidades pendientes</span></div></div>
+  <div class="kp"><div><b>${money(tc)}</b><span>Efectivo cobrado hoy</span></div><div><b>${arr+st.ins.filter(a=>a.inDate==TODAY).length}</b><span>Alumnos que ficharon hoy</span></div><div><b>${st.ins.length}</b><span>Alumnos inscritos</span></div><div><b>${mus.length?Math.round(conv/mus.length*100)+'%':'—'}</b><span>Muestras que se inscribieron</span></div><div><b class="r">${owe.length}</b><span>Mensualidades pendientes</span></div></div>
   <div class="two">
   <div class="panel"><h3>Efectivo por día, todas las sucursales</h3>${hbars(wk,money)}</div>
   <div class="panel"><h3>Efectivo de los últimos 7 días por sucursal</h3>${hbars(ws,money)}</div>
   <div class="panel"><h3>Asistencias por estilo, últimos 7 días</h3>${hbars(sty)}</div>
   <div class="panel"><h3>Ocupación de hoy por sucursal</h3>${hbars(occ,v=>v+'%')}</div>
   </div>
-  <div class="panel"><h3>Corte de caja de hoy</h3>${B.map((b,i)=>{const c=todayCash.filter(x=>x.b==i);return`<div class="al">${b.n}: <b>${money(c.reduce((a,x)=>a+x.amt,0))}</b> <span class="note">· ${c.length} cobro${c.length==1?'':'s'}</span></div>`}).join('')}</div>
+  <div class="two"><div class="panel"><h3>Corte de caja de hoy por sucursal</h3>${B.map((b,i)=>{const c=todayCash.filter(x=>x.b==i);return`<div class="al">${b.n}: <b>${money(c.reduce((a,x)=>a+x.amt,0))}</b> <span class="note">· ${c.length} cobro${c.length==1?'':'s'}</span></div>`}).join('')}</div><div class="panel"><h3>Efectivo que debe entregar cada maestro hoy</h3>${T.map((t,i)=>{const c=todayCash.filter(x=>x.by==i);return`<div class="al">${B[t.b].n} · ${t.n}: <b>${money(c.reduce((a,x)=>a+x.amt,0))}</b> <span class="note">· ${c.length} cobro${c.length==1?'':'s'}</span></div>`}).join('')}</div></div>
   <div class="panel"><h3>Alertas</h3>${alerts.length?alerts.map(a=>`<div class="al">${a}</div>`).join(''):'<p class="note">Sin alertas por ahora.</p>'}</div>
   <p class="note" style="margin-top:14px">Los días anteriores son de ejemplo; lo de hoy se arma con lo que hagas en el demo.</p>`;
 }
 
-function render(){header();wizard();mine();if(st.role)st.role.r=='ceo'?ceo():recep()}
+const SUP=`<div class="sup"><h3>Soporte y ayuda</h3><p class="note" style="margin:0 0 12px">¿Algo no funciona, no puedes entrar o ves un dato raro? Escríbenos.</p>
+<a class="sb" href="https://wa.me/527716086543"><span class="si">DM</span><span><b>Soporte del sistema · DigitalMar</b><br>WhatsApp 771 608 6543<br><small>Fallas de la app, accesos y la placa NFC</small></span></a>
+<a class="sb" href="https://wa.me/525528986792"><span class="si">L1L</span><span><b>Academia L1L</b><br>Tel. y WhatsApp 55 2898 6792<br><small>Horarios, alumnos, pagos y dudas de la academia</small></span></a></div>`;
+function footer(){
+  const staff=st.role&&st.view=='staff';
+  $('ft').innerHTML=staff?`<div style="grid-column:1/-1">${SUP}</div>`:B.map(b=>`<div><b>${b.n}</b><br>${b.a}</div>`).join('')+`<div><b>Contacto</b><br>Tel. y WhatsApp: 55 2898 6792<br><a href="https://www.instagram.com/l1lacademiadebaile/">@l1lacademiadebaile</a></div>`;
+}
+function render(){header();footer();wizard();mine();if(st.role)st.role.r=='ceo'?ceo():maestro()}
 
 /* ---------- acciones ---------- */
 function save(){
   const n=$('nm').value.trim(),g=$('tu').value.trim(),t=$('tel').value.replace(/\D/g,'');
   if(!n){$('err').textContent='Escribe el nombre de quien va a bailar.';return}
   if(t.length!=10){$('err').textContent='El WhatsApp debe tener 10 dígitos.';return}
+  if(!$('ok1').checked){$('err').textContent='Para continuar, acepta el aviso de privacidad.';return}
   st.me={n,g,t};
   if(st.mode=='muestra'){
     if(st.mu.includes(t)){$('err').textContent='Este número ya usó su clase muestra. Regresa al inicio y elige "Apartar mi clase".';return}
     st.mu.push(t);done('muestra');return;
   }
-  done(document.querySelector('input[name=plan]:checked').value);
+  const plan=document.querySelector('input[name=plan]:checked').value;
+  if(plan=='mes'){
+    const fn=$('fn').value,age=ageOf(fn),en=$('en').value.trim(),et=$('et').value.replace(/\D/g,''),nt=$('nt').value.trim();
+    if(!foto){$('err').textContent='Sube una foto del alumno para su perfil.';return}
+    if(!fn||age<3||age>90){$('err').textContent='Escribe una fecha de nacimiento válida.';return}
+    if(age<18&&!g){$('err').textContent='Como es menor de edad, escribe el nombre de su mamá, papá o tutor.';return}
+    if(!en||et.length!=10){$('err').textContent='Escribe el contacto de emergencia y su teléfono de 10 dígitos.';return}
+    const c=findC(st.cid);
+    if(!st.ins.some(a=>a.tel==t&&a.n==n))st.ins.push({id:'A'+(101+st.ins.length),n,age,tutor:g,tel:t,b:c.b,s:c.s,l:c.l,paid:prevEOM,in:'',inDate:'',foto,fn,en,et,nt});
+    foto='';
+  }
+  done(plan);
 }
 function add(c,plan,name,tutor,tel,walk){const code='L1L-'+Math.random().toString(36).slice(2,6).toUpperCase();const x={id:c.id,b:c.b,date:c.date,t:c.t,s:c.s,plan,name,tutor,tel,code,in:'',out:'',paid:false,walk:!!walk};st.bk.push(x);return x}
 function done(plan){const x=add(findC(st.cid),plan,st.me.n,st.me.g,st.me.t);st.last=x.code;st.step=5;render();$('app').scrollIntoView({behavior:'smooth'})}
 
-$('nfcb').innerHTML=B.map((b,i)=>`<option value="${i}">${b.n}</option>`).join('');
-$('lb').innerHTML=B.map((b,i)=>`<option value="${i}">${b.n}</option>`).join('');
+$('lbs').innerHTML=B.map((b,i)=>`<option value="${i}">${b.n}</option>`).join('');
+const fillT=()=>{const bi=+$('lbs').value;$('lb').innerHTML=T.map((t,i)=>t.b==bi?`<option value="${i}">${t.n}</option>`:'').join('')};fillT();$('lbs').addEventListener('change',fillT);
 $('lr').addEventListener('change',()=>$('lbw').hidden=$('lr').value=='ceo');
 $('lc').addEventListener('click',()=>$('ov').hidden=true);
 $('lgo').addEventListener('click',()=>{
   const r=$('lr').value;
   if($('lp').value!=PIN[r]){$('lerr').textContent='PIN incorrecto.';return}
-  st.role=r=='ceo'?{r}:{r,b:+$('lb').value};st.view='staff';st.walk=false;$('lp').value='';$('ov').hidden=true;render();scrollTo(0,0);
+  st.role=r=='ceo'?{r}:{r,t:+$('lb').value};st.rtab='hoy';st.view='staff';st.walk=false;$('lp').value='';$('ov').hidden=true;render();scrollTo(0,0);
 });
 $('lp').addEventListener('keydown',e=>{if(e.key=='Enter')$('lgo').click()});
-$('nfcbtn').addEventListener('click',()=>{
-  const bi=+$('nfcb').value,mineT=st.bk.filter(x=>x.date==TODAY&&x.b==bi),mm=mineT.filter(x=>x.plan=='mes'),p=mm.find(x=>!x.in);
-  if(p){p.in=hm();p.nfc=true;$('nfcmsg').textContent=`Entrada fichada a las ${p.in}: ${p.s}, ${p.t}.${st.mp.includes(p.tel)?'':' Recuerda pagar tu mensualidad en efectivo en recepción.'}`;render()}
-  else if(mm.length)$('nfcmsg').textContent='Tu entrada de hoy ya estaba fichada.';
-  else if(mineT.length)$('nfcmsg').textContent='La placa es solo para alumnos con mensualidad. Pasa a recepción.';
-  else $('nfcmsg').textContent=`No tienes clase con mensualidad hoy en ${B[bi].n}.`;
-});
+
 
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el)return;
@@ -458,6 +490,24 @@ document.addEventListener('click',e=>{
   else if(a=='logout'){st.role=null;st.view='pub';render();toast('Sesión cerrada.')}
   else if(a=='view'){st.view=v;render();scrollTo(0,0)}
   else if(a=='walk'){st.walk=true;render()}
+  else if(a=='rtab'){st.rtab=v;render()}
+  else if(a=='perfil'){const x=st.ins.find(y=>y.id==v);if(x)perfil(x)}
+  else if(a=='perfilx')$('pov').hidden=true;
+  else if(a=='remind'){const x=st.ins.find(y=>y.id==v);if(x){x.rem=TODAY;setTimeout(()=>{$('pov').hidden=true;render()},300)}}
+  else if(a=='newins'){st.newins=true;render()}
+  else if(a=='newinsx'){st.newins=false;render()}
+  else if(a=='newinsok'){
+    const n=$('in1').value.trim(),age=+$('in2').value,tu=$('in3').value.trim(),t=$('in4').value.replace(/\D/g,''),sv=$('in5').value,g=S.find(x=>x[0]==sv);
+    if(!n){$('inerr').textContent='Escribe el nombre del alumno.';return}
+    if(!age){$('inerr').textContent='Escribe la edad.';return}
+    if(age<18&&!tu){$('inerr').textContent='Para menores de edad, escribe el nombre de su mamá, papá o tutor.';return}
+    if(t.length!=10){$('inerr').textContent='El WhatsApp debe tener 10 dígitos.';return}
+    if(!$('in6').checked){$('inerr').textContent='Falta el aviso de privacidad firmado.';return}
+    if(!nfoto){$('inerr').textContent='Toma o sube una foto del alumno.';return}
+    st.ins.push({id:'A'+(101+st.ins.length),n,age,tutor:tu,tel:t,b:me().b,s:g[0],l:g[1],paid:prevEOM,in:'',inDate:'',foto:nfoto});nfoto='';st.newins=false;render();toast(`${n} quedó inscrito en ${g[0]}.`);
+  }
+  else if(a=='insin'){const x=st.ins.find(y=>y.id==v);if(!x)return;x.in=hm();x.inDate=TODAY;toast(`Entrada de ${x.n} a las ${x.in}.${okPaid(x)?'':' Ojo: debe la mensualidad de '+MES[t0.getMonth()]+'.'}`);render()}
+  else if(a=='inspay'){const x=st.ins.find(y=>y.id==v);if(!x)return;x.paid=curEOM;charge(x,700,x.n);toast(`Mensualidad de ${x.n} cobrada en efectivo.`);render()}
   else if(a=='walkx'){st.walk=false;render()}
   else if(a=='walkok'){
     const n=$('wn').value.trim(),t=$('wt').value.replace(/\D/g,'');
@@ -478,11 +528,18 @@ document.addEventListener('click',e=>{
   }
 });
 
+document.addEventListener('change',e=>{
+  if(e.target.name=='plan'){$('mesx').hidden=e.target.value!='mes'}
+  if(e.target.id=='pf'&&e.target.files[0])shrink(e.target.files[0],u=>{foto=u;const v=$('pfv');v.style.backgroundImage=`url(${u})`;v.textContent=''});
+  if(e.target.id=='in8'&&e.target.files[0])shrink(e.target.files[0],u=>{nfoto=u;const v=$('in8v');v.style.backgroundImage=`url(${u})`;v.textContent=''});
+  if(e.target.id=='fn'){const a=ageOf(e.target.value);$('cat').textContent=a?`${a} años · ${catOf(a)}`:''}
+});
+document.addEventListener('input',e=>{if(e.target.id=='insq'){st.insq=e.target.value;$('insl').innerHTML=insRows()}});
 const net=()=>$('off').hidden=navigator.onLine;
 addEventListener('online',net);addEventListener('offline',net);net();
-$('ft').innerHTML=B.map((b,i)=>{const pend=/confirmar/i.test(b.a);return`<div class="fb"><small>Sucursal ${i+1}</small><b>${b.n}</b><p>${pend?'Pregunta la ubicación por WhatsApp':b.a}</p>${pend?`<a href="https://wa.me/525528986792?text=${encodeURIComponent('Hola L1L, ¿me pasan la ubicación de la sucursal Chavarría?')}">Pedir ubicación →</a>`:`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.a+', Pachuca, Hidalgo')}">Cómo llegar →</a>`}</div>`}).join('');
 
-const start=d=>{if(d&&d.v==2)st={...st,...d};render()};
+
+const start=d=>{if(d&&d.v==5)st={...st,...d};if(!st.ins)st.ins=seedIns();render()};
 window.claude?.hot?.snapshot(()=>st);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
