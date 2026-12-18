@@ -4,59 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Placa NFC L1L</title>
-<meta name="claude:search" content="Página que se abre al acercar el celular a la placa NFC de L1L Academia de Baile en cada sucursal. El alumno con mensualidad registra su asistencia con su código o WhatsApp, ve las clases de hoy, reserva, escribe por WhatsApp, deja reseña o abre el Instagram. Diseño negro con letra de marcador y acento rojo, como una tarjeta digital o página de enlaces tipo Linktree.">
+<meta name="claude:search" content="Página que se abre al acercar el celular a la placa NFC de L1L Academia de Baile en cada sucursal. El alumno con mensualidad registra su entrada con su WhatsApp o código, ve las clases de hoy y tiene accesos grandes para reservar, escribir por WhatsApp, abrir Instagram o dejar reseña. Diseño claro en blanco, negro y rojo, parecido a una tarjeta digital o página de enlaces.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4f4f6;--ink:#141417;--mute:#5d5d68;--red:#d61f2a;--soft:#fde8e9;--card:#fff;--line:#dedee4}
+:root{color-scheme:light;--bg:#f4f4f6;--ink:#141417;--mute:#5d5d68;--red:#d61f2a;--soft:#fde8e9;--line:#dedee4;--ok:#1d7a3d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
-main{max-width:460px;margin:0 auto;padding:0 16px 40px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
 h1,h2{line-height:1.1;margin:0}
 button,input{font:inherit}
-button,.btn{cursor:pointer;min-height:56px;border-radius:14px;border:0;padding:0 18px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-decoration:none}
+button{cursor:pointer;border:0;font-weight:700}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.note{font-size:14px;color:var(--mute)}
+.note{font-size:15px;color:var(--mute)}
+main{max-width:480px;margin:0 auto;padding:0 16px 32px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+
+<header>
+<style>
+header{background:#141417;color:#fff;padding:26px 16px 70px;text-align:center;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,#d61f2a 0 18px,#8e121a 18px 36px)}
+.lg{width:88px;height:88px;border-radius:50%;background:#fff;color:#141417;display:grid;place-items:center;margin:0 auto 12px;font-family:'Permanent Marker',cursive;font-size:36px}
+header h1{font-size:30px}
+header p{margin:6px 0 0;color:#c9c9d2;font-size:16px}
+.suc{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#fff;color:#141417;border-radius:999px;padding:6px 16px;font-weight:700;font-size:16px}
+.suc i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+</style>
+<div class="lg" aria-hidden="true">L1L</div>
+<h1>¡Bienvenido a L1L!</h1>
+<p>Living 1 Life · Academia de Baile</p>
+<div class="suc"><i aria-hidden="true"></i><span id="suc">Sucursal</span></div>
+<p class="note" id="addr" style="color:#a9a9b4;margin-top:8px"></p>
+</header>
+
 <main>
 <style>
-.id{background:#141417;color:#fff;margin:0 -16px;padding:22px 16px 20px;border-bottom:5px solid var(--red);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
-.logo{width:72px;height:72px;border-radius:50%;background:#fff;color:#141417;display:grid;place-items:center;font-family:'Permanent Marker',cursive;font-size:30px;flex:none}
-.id h1{font-size:26px}
-.id .sub{color:#c9c9d2;font-size:14px;margin:2px 0 0}
-.suc{display:inline-block;margin-top:8px;background:var(--red);color:#fff;font-weight:700;border-radius:999px;padding:4px 14px;font-size:15px}
-#addr{grid-column:1/-1;color:#c9c9d2;margin:0}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
-.chips a{color:var(--ink);background:#fff;font-size:14px;border:2px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:700}
-.chips a[aria-current=true]{background:#141417;color:#fff;border-color:#141417}
-</style>
-<div class="id">
-<div class="logo" aria-hidden="true">L1L</div>
-<div><h1>¡Bienvenido a L1L!</h1><p class="sub">L1L Academia de Baile · Living 1 Life</p><div class="suc" id="suc">Sucursal</div></div>
-<p class="note" id="addr"></p>
-</div>
-<div class="chips" aria-label="Ver otra placa del demo"><a href="#revolucion">Revolución</a><a href="#c-doria">C. Doria</a><a href="#chavarria">Chavarría</a></div>
-
-<style>
-.check{background:var(--card);border-radius:22px;padding:20px;margin-top:16px;box-shadow:0 2px 0 var(--line)}
-.check h2{font-size:26px}
-.check label{display:block;font-weight:700;margin:14px 0 6px;font-size:16px}
-.check input{width:100%;font-size:18px;min-height:56px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink)}
-.check button{background:var(--red);color:#fff;justify-content:center;margin-top:12px;font-size:18px}
+.in{background:#fff;border-radius:24px;padding:22px 20px;margin-top:-46px;position:relative;box-shadow:0 8px 24px rgba(20,20,23,.08)}
+.in h2{font-size:26px}
+.steps{display:flex;gap:8px;margin:12px 0 4px;font-size:14px;color:var(--mute)}
+.steps span{flex:1;background:var(--bg);border-radius:12px;padding:8px;text-align:center}
+.steps b{display:block;color:var(--red);font-size:18px}
+.in label{display:block;font-weight:700;margin:16px 0 6px}
+.in input{width:100%;font-size:20px;min-height:58px;padding:8px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+#go{width:100%;min-height:60px;border-radius:16px;background:var(--red);color:#fff;font-size:20px;margin-top:12px}
+#err{color:var(--red);font-weight:700;min-height:1.3em;margin:10px 0 0;font-size:15px}
 #ok{display:none;text-align:center}
-#ok b{display:block;font-size:30px;color:var(--red);line-height:1.1;margin:6px 0}
-#ok .big{width:64px;height:64px;border-radius:50%;background:#1d7a3d;color:#fff;font-size:34px;display:grid;place-items:center;margin:0 auto 8px}
-#err{color:var(--red);font-weight:700;min-height:1.2em;margin:8px 0 0;font-size:15px}
+#ok .big{width:84px;height:84px;border-radius:50%;background:var(--ok);color:#fff;font-size:44px;display:grid;place-items:center;margin:4px auto 12px}
+#ok h2{font-size:30px}
+#ok .cls{background:var(--soft);border-radius:16px;padding:12px;margin:14px 0 0;font-weight:700}
+#again{background:none;color:var(--mute);text-decoration:underline;min-height:44px;margin-top:6px}
+.who{font-size:15px;color:var(--mute);margin:6px 0 0}
 </style>
-<section class="check" aria-labelledby="ch">
+<section class="in" aria-labelledby="ch">
 <div id="form">
-<h2 id="ch">Registra tu asistencia</h2>
-<p class="note" style="margin:6px 0 0">Solo para alumnos con mensualidad. ¿Vienes a clase muestra, clase suelta o intensivo? Pasa a recepción.</p>
-<label for="code">Tu código de reserva o tu WhatsApp</label>
-<input id="code" type="text" autocomplete="off" placeholder="L1L-7KQ2 o 10 dígitos">
+<h2 id="ch">Registra tu entrada</h2>
+<p class="who">Para alumnos con mensualidad. Si vienes a clase muestra, clase suelta o intensivo, avísale a tu maestro.</p>
+<div class="steps" aria-hidden="true"><span><b>1</b>Escribe tu WhatsApp</span><span><b>2</b>Toca "Ya llegué"</span><span><b>3</b>¡A bailar!</span></div>
+<label for="code">Tu WhatsApp o tu código de reserva</label>
+<input id="code" type="text" autocomplete="off" placeholder="10 dígitos o L1L-XXXX">
 <button id="go">Ya llegué</button>
 <p id="err" aria-live="polite"></p>
 </div>
@@ -64,39 +71,46 @@ button,.btn{cursor:pointer;min-height:56px;border-radius:14px;border:0;padding:0
 </section>
 
 <style>
-.links{display:grid;gap:10px;margin-top:16px}
-.btn{background:#fff;color:var(--ink);border:2px solid var(--line);font-size:17px}
-.btn span{color:var(--mute);font-weight:400;font-size:15px}
-.btn.main{background:var(--red);border-color:var(--red);color:#fff}
-.btn.main span{color:#ffe1e3}
-.btn.wa{border-color:#25d366;background:#e7f8ee}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.acc a,.acc button{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px 14px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink);text-align:left;font-weight:700;font-size:17px}
+.acc .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--red)}
+.acc .ic svg{width:24px;height:24px}
+.acc small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.acc .main{grid-column:1/-1;background:#141417;border-color:#141417;color:#fff;min-height:auto;flex-direction:row;align-items:center;gap:14px}
+.acc .main .ic{background:var(--red);color:#fff}
+.acc .main small{color:#c9c9d2}
+.acc .main .ar{margin-left:auto;font-size:28px;color:var(--red)}
 </style>
-<nav class="links" aria-label="Accesos">
-<a class="btn main" href="../">Reservar una clase <span>Horarios y cupos</span></a>
-<a class="btn wa" href="https://wa.me/525528986792">WhatsApp <span>55 2898 6792</span></a>
-<a class="btn" href="https://www.instagram.com/l1lacademiadebaile/">Instagram <span>@l1lacademiadebaile</span></a>
-<button class="btn" id="rev">Déjanos una reseña <span>Google</span></button>
+<nav class="acc" aria-label="Accesos">
+<a class="main" href="../"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Apartar una clase<small>Horarios y lugares disponibles</small></span><span class="ar" aria-hidden="true">›</span></a>
+<a href="https://wa.me/525528986792"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span>WhatsApp<small>55 2898 6792</small></span></a>
+<a href="https://www.instagram.com/l1lacademiadebaile/"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></span><span>Instagram<small>@l1lacademiadebaile</small></span></a>
+<button id="rev"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span>Déjanos una reseña<small>En Google</small></span></button>
+<button id="gohoy"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Clases de hoy<small>Ver horarios</small></span></button>
 </nav>
 
 <style>
-.today{margin-top:16px;background:var(--card);border-radius:22px;padding:20px;box-shadow:0 2px 0 var(--line)}
-.today h2{font-size:24px}
-.cl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.cl:last-child{border-bottom:0}
-.cl b:first-child{font-size:22px}
-.cl small{color:var(--mute)}
-.cl em{font-style:normal;font-size:14px;font-weight:700}
+#hoy{margin-top:28px;scroll-margin-top:12px}
+#hoy h2{font-size:24px}
+.tl{margin-top:12px;border-left:3px solid var(--line);padding-left:18px}
+.it{position:relative;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.it::before{content:"";position:absolute;left:-26px;top:50%;width:13px;height:13px;border-radius:50%;background:var(--line);transform:translateY(-50%);border:3px solid var(--bg)}
+.it.now::before{background:var(--red)}
+.it .t{font-weight:700;font-size:20px}
+.it small{color:var(--mute)}
+.it em{font-style:normal;font-size:14px;font-weight:700;border-radius:999px;padding:3px 10px}
+.it.past{opacity:.55}
 </style>
-<section class="today">
+<section id="hoy">
 <h2 id="tt">Clases de hoy</h2>
-<div id="list"></div>
-<p class="note">Clases y cupos de ejemplo.</p>
+<div class="tl" id="list"></div>
 </section>
 
-<p class="note" style="text-align:center;margin-top:28px">Living 1 Life · 7 años formando bailarines<br>Demo de la página que abre la placa NFC · los registros son simulados.</p>
+<p class="note" style="text-align:center;margin-top:26px">Pagos solo en efectivo con tu maestro.<br>Demo de la página que abre la placa NFC · registros y clases de ejemplo.</p>
+<p class="note" style="text-align:center">Ver otra sucursal en el demo: <a href="#revolucion">Revolución</a> · <a href="#c-doria">C. Doria</a> · <a href="#chavarria">Chavarría</a></p>
 </main>
 
-<div id="toast" aria-live="polite" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#141417;color:#fff;font-weight:700;padding:12px 18px;border-radius:14px;border:2px solid #fff;max-width:calc(100% - 32px);display:none"></div>
+<div id="toast" aria-live="polite" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#141417;color:#fff;font-weight:700;padding:14px 18px;border-radius:14px;max-width:calc(100% - 32px);display:none"></div>
 
 <script>
 {
@@ -111,37 +125,40 @@ const now=new Date(),wd=now.getDay(),mins=now.getHours()*60+now.getMinutes();
 const hs=s=>{let x=7;for(const c of s)x=(x*31+c.charCodeAt(0))%9973;return x};
 let tt=null;
 const toast=m=>{const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3000)};
+const key=()=>{const k=location.hash.slice(1);return k in B?k:'revolucion'};
 
 function cls(k,bi){
   if(wd==0)return[];
   const times=wd==6?B[k].sat:['17:00','18:00','19:00','20:00'];
-  return times.map((t,si)=>{const s=S[(bi*2+wd+si*3)%S.length],cap=si%2?20:16,id=k+t+now.getDate();return{t,s:s[0],l:s[1],left:Math.max(0,cap-4-hs(id)%(cap-3))}});
+  return times.map((t,si)=>{const s=S[(bi*2+wd+si*3)%S.length],cap=si%2?20:16,id=k+t+now.getDate();const[h,m]=t.split(':').map(Number);return{t,s:s[0],l:s[1],left:Math.max(0,cap-4-hs(id)%(cap-3)),st:h*60+m,en:h*60+m+60}});
 }
 
 function show(){
-  const keys=Object.keys(B);
-  const k=keys.includes(location.hash.slice(1))?location.hash.slice(1):'revolucion',bi=keys.indexOf(k);
+  const k=key(),bi=Object.keys(B).indexOf(k),c=cls(k,bi);
   $('suc').textContent='Sucursal '+B[k].n;
   $('addr').textContent=B[k].a;
-  document.querySelectorAll('.chips a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')=='#'+k));
-  const c=cls(k,bi);
   $('tt').textContent='Clases de hoy en '+B[k].n;
-  $('list').innerHTML=c.length?c.map(x=>{const[h,m]=x.t.split(':').map(Number),past=h*60+m+60<=mins;return`<div class="cl"><b>${x.t}</b><div><b>${x.s}</b><br><small>${x.l}</small></div><em style="color:${past?'#8d8d98':x.left?'#1d7a3d':'#d61f2a'}">${past?'Terminó':x.left?'Quedan '+x.left:'Llena'}</em></div>`}).join(''):'<p>Hoy es domingo: L1L no tiene clases. ¡Te esperamos el lunes!</p>';
+  $('list').innerHTML=c.length?c.map(x=>{const past=x.en<=mins,now=x.st<=mins&&mins<x.en;
+    const tag=past?'<em style="background:#eee;color:#5d5d68">Terminó</em>':now?'<em style="background:#d61f2a;color:#fff">Ahora</em>':x.left?`<em style="background:#e3f3e8;color:#1d7a3d">${x.left} lugares</em>`:'<em style="background:#fde8e9;color:#d61f2a">Llena</em>';
+    return`<div class="it ${past?'past':''} ${now?'now':''}"><span class="t">${x.t}</span><span><b>${x.s}</b><br><small>${x.l}</small></span>${tag}</div>`}).join('')
+    :'<p>Hoy es domingo: L1L no tiene clases. ¡Te esperamos el lunes!</p>';
   $('form').style.display='';$('ok').style.display='none';$('err').textContent='';
-  window.__k=k;
 }
 
 $('go').addEventListener('click',()=>{
   const v=$('code').value.trim().toUpperCase(),d=v.replace(/\D/g,'');
-  if(!/^L1L-[A-Z0-9]{4}$/.test(v)&&d.length!=10){$('err').textContent='Escribe tu código (L1L-XXXX) o tu WhatsApp de 10 dígitos.';return}
-  const k=window.__k,c=cls(k,Object.keys(B).indexOf(k));
-  const next=c.find(x=>{const[h,m]=x.t.split(':').map(Number);return h*60+m+60>mins})||c[0];
+  if(!/^L1L-[A-Z0-9]{4}$/.test(v)&&d.length!=10){$('err').textContent='Escribe tu WhatsApp de 10 dígitos o tu código L1L-XXXX.';return}
+  const k=key(),c=cls(k,Object.keys(B).indexOf(k));
+  const next=c.find(x=>x.en>mins)||c[0];
   const hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
   $('form').style.display='none';$('ok').style.display='block';
-  $('ok').innerHTML=`<div class="big" aria-hidden="true">✓</div><div class="note">Asistencia registrada a las ${hh}</div><b>¡A bailar!</b><div>${next?`${next.s} · ${next.t}`:'Clase del día'} · ${B[k].n}</div><p class="note">En el sistema real se descuenta de tu paquete y la recepción lo ve al instante.</p>`;
+  $('ok').innerHTML=`<div class="big" aria-hidden="true">✓</div><h2>¡Listo, ya llegaste!</h2><p class="note" style="margin:6px 0 0">Entrada registrada a las ${hh}</p><div class="cls">${next?`${next.s} · ${next.t}`:'Clase del día'} · ${B[k].n}</div><p class="note">Tu maestro ya te ve en su lista.</p><button id="again">Registrar a otra persona</button>`;
   $('code').value='';
+  $('again').addEventListener('click',show);
 });
+$('code').addEventListener('keydown',e=>{if(e.key=='Enter')$('go').click()});
 $('rev').addEventListener('click',()=>toast('Aquí se abriría la página de reseñas de Google de esta sucursal.'));
+$('gohoy').addEventListener('click',()=>$('hoy').scrollIntoView({behavior:'smooth'}));
 addEventListener('hashchange',show);
 show();
 }
