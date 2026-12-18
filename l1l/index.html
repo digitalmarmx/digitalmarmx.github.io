@@ -78,7 +78,7 @@ button{cursor:pointer;min-height:56px;border-radius:14px;border:0;padding:0 20px
 .err{color:var(--red);font-weight:700;min-height:1.4em;margin:10px 0 0}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .acts button{flex:1 1 200px}
-.prof{border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;background:#fafafb}.prof h3{font-size:22px}.pfrow{display:flex;gap:14px;align-items:center;margin-top:10px}.pfph{width:88px;height:88px;border-radius:50%;background:var(--soft);color:var(--red);display:grid;place-items:center;font-weight:700;flex:none;background-size:cover;background-position:center}.wz input[type=date]{width:100%;font-size:18px;min-height:56px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink)}.wz input[type=file]{font-size:15px;max-width:100%}.sum{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:10px}
+.prof{border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:16px;background:#fafafb}.prof h3{font-size:22px}.pfrow{display:flex;gap:14px;align-items:center;margin-top:10px}.pfph{width:88px;height:88px;border-radius:50%;background:var(--soft);color:var(--red);display:grid;place-items:center;font-weight:700;flex:none;background-size:cover;background-position:center}.wz input[type=date]{width:100%;font-size:18px;min-height:56px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink)}.wz input[type=file]{font-size:15px;max-width:100%}.wz input[type=date]{display:block;max-width:100%;-webkit-appearance:none;appearance:none;text-align:left}.sum{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:10px}
 .wa{display:flex;gap:12px;align-items:center;background:#e7f8ee;border:2px solid #25d366;border-radius:16px;padding:12px 14px;margin:14px 0}
 .wa .w{width:40px;height:40px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
 .wa b.c{font-size:24px;letter-spacing:.08em}
@@ -219,8 +219,8 @@ const mask=t=>'•••• '+String(t).slice(-4);
 const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const $=id=>document.getElementById(id);
 const arrow=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-let st={v:6,ins:null,rtab:'hoy',insq:'',ftipo:'todos',newins:false,step:1,mode:'',b:-1,d:0,who:'',cid:'',bk:[],mu:[],mp:[],cash:[],me:{n:'',g:'',t:''},last:'',role:null,view:'pub',walk:false};
-let pend=null,tt=null,iv=null,foto='',nfoto='';
+let st={v:7,ins:null,rtab:'hoy',insq:'',ftipo:'todos',newins:false,step:1,mode:'',b:-1,d:0,who:'',cid:'',bk:[],mu:[],mp:[],cash:[],me:{n:'',g:'',t:''},last:'',role:null,view:'pub',walk:false};
+let pend=null,tt=null,iv=null,foto='',nfoto='',tfoto='';
 const ageOf=f=>{if(!f)return 0;const[y,m,d]=f.split('-').map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1==m&&n.getDate()<d))a--;return a};
 const catOf=a=>a<12?'Niño o niña':a<18?'Joven (menor de edad)':'Adulto';
 function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const z=240,c=document.createElement('canvas'),k=Math.min(im.width,im.height);c.width=c.height=z;c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);cb(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)}
@@ -282,14 +282,14 @@ function wizard(){
       <label for="nm">Nombre de quien va a bailar</label><input type="text" id="nm" autocomplete="off">
       <label for="tu">Si es menor de edad, nombre de mamá, papá o tutor <span class="note">(opcional)</span></label><input type="text" id="tu" autocomplete="name">
       <label for="tel">WhatsApp para avisos (10 dígitos)</label><input type="tel" id="tel" inputmode="numeric" autocomplete="tel">
-      ${mu?'':`<fieldset style="border:0;padding:0;margin:16px 0 0"><legend style="font-weight:700">¿Cómo vas a tomar la clase?</legend>${P.map((p,i)=>`<label class="pl" for="p-${p.id}"><input type="radio" name="plan" id="p-${p.id}" value="${p.id}" ${i==0?'checked':''}><span><b>${p.n} · ${mx(p.p)}</b><br><span class="note" style="margin:0">${p.d}</span></span></label>`).join('')}</fieldset><p class="note">Pagas en efectivo con tu maestro, al empezar o al terminar la clase.</p>
-      <div id="mesx" class="prof" hidden><h3>Perfil del alumno</h3><p class="note" style="margin:0 0 6px">Con la mensualidad, el alumno queda inscrito y su maestro lo reconoce por su foto.</p>
+      ${mu?'':`<fieldset style="border:0;padding:0;margin:16px 0 0"><legend style="font-weight:700">¿Cómo vas a tomar la clase?</legend>${P.map((p,i)=>`<label class="pl" for="p-${p.id}"><input type="radio" name="plan" id="p-${p.id}" value="${p.id}" ${i==0?'checked':''}><span><b>${p.n} · ${mx(p.p)}</b><br><span class="note" style="margin:0">${p.d}</span></span></label>`).join('')}</fieldset><p class="note">Pagas en efectivo con tu maestro, al empezar o al terminar la clase.</p>`}
+      <div id="mesx" class="prof"><h3>Perfil del alumno</h3><p class="note" id="proftxt" style="margin:0 0 6px">${mu?'Para que tu maestro te reconozca al llegar y sepa cómo atenderte en tu clase muestra.':'Para que tu maestro te reconozca al llegar y sepa cómo atenderte.'}</p>
       <div class="pfrow"><div class="pfph" id="pfv" aria-hidden="true">Foto</div><div><label for="pf" style="margin-top:0">Foto del alumno</label><input type="file" id="pf" accept="image/*"><p class="note" style="margin:4px 0 0">Una foto de frente, como de credencial.</p></div></div>
       <label for="fn">Fecha de nacimiento</label><input type="date" id="fn">
       <p class="note" id="cat" style="margin:6px 0 0"></p>
       <label for="en">Contacto de emergencia</label><input type="text" id="en" autocomplete="off" placeholder="Nombre y parentesco">
       <label for="et">Teléfono de emergencia</label><input type="tel" id="et" inputmode="numeric">
-      <label for="nt">Algo que deba saber su maestro <span class="note">(opcional)</span></label><input type="text" id="nt" autocomplete="off" placeholder="Por ejemplo: es su primera vez bailando"></div>`}
+      <label for="nt">Algo que deba saber su maestro <span class="note">(opcional)</span></label><input type="text" id="nt" autocomplete="off" placeholder="Por ejemplo: es su primera vez bailando, tiene asma, una lesión…"></div>
       <label class="pl" for="ok1" style="margin-top:16px!important"><input type="checkbox" id="ok1"><span>Acepto el <a href="#privacidad">aviso de privacidad</a>. Si el alumno es menor de edad, soy su mamá, papá o tutor.</span></label>
       <p class="err" id="err"></p><div class="acts"><button class="go" data-a="save">${mu?'Apartar mi clase muestra':'Apartar mi lugar'}</button></div>`;
     }
@@ -319,7 +319,8 @@ function mine(){
 
 /* ---------- maestros: lista de asistencia ---------- */
 const T0=[{n:'Maestro de Hip hop y Urbano kids',st:['Hip hop','Urbano kids']},{n:'Maestra de Ballet y Jazz',st:['Ballet','Jazz']},{n:'Maestro de ritmos latinos',st:['Salsa','Bachata','Cumbia']}];
-const T=B.flatMap((b,bi)=>T0.map(t=>({...t,b:bi})));
+let T=B.flatMap((b,bi)=>T0.map((t,j)=>({...t,b:bi,id:'M'+(bi*3+j+1),tel:'',foto:'',en:'',et:'',nt:'',alta:'',llego:{}})));
+const tNow=t=>{const c=classes(t.b,0).filter(k=>t.st.includes(k.s));const m=new Date(),mm=m.getHours()*60+m.getMinutes();const cur=c.find(k=>{const[h,mi]=k.t.split(':').map(Number);return h*60+mi<=mm&&mm<h*60+mi+60});const nx=c.find(k=>{const[h,mi]=k.t.split(':').map(Number);return h*60+mi>mm});return cur?`En clase: ${cur.t} ${cur.s}`:nx?`Próxima clase ${nx.t} · ${nx.s}`:c.length?'Ya terminó sus clases de hoy':'Sin clases hoy'};
 const eom=(y,m)=>{const d=new Date(y,m+1,0);return key(d)};
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const curEOM=eom(t0.getFullYear(),t0.getMonth()),prevEOM=eom(t0.getFullYear(),t0.getMonth()-1);
@@ -391,7 +392,8 @@ function maestro(){
     const rows=[...r.ins.map(a=>`<div class="fr">${ph(a.n,a.inDate==TODAY,a.foto)}<div><b>${esc(a.n)}</b> <span class="note">· ${a.age} años${a.tutor?' · responsable: '+esc(a.tutor):''}</span><br><span class="tag">Inscrito</span>${extra(a)}<br>${a.inDate==TODAY?`<span class="tag ok">Presente ${a.in}</span>`:'<span class="tag">Sin asistencia</span>'}${payTag(a)}<div class="rb">${a.inDate==TODAY?(outToday(a)?`<span class="tag">Salió ${outToday(a)}</span>`:`<button class="ghost" data-a="insout" data-v="${a.id}">Marcar salida</button>`):`<button class="go" data-a="insin" data-v="${a.id}">Presente</button>`}${okPaid(a)?'':`<button class="ghost" data-a="inspay" data-v="${a.id}">Cobré mensualidad ${money(700)}</button>`}<button class="ghost" data-a="perfil" data-v="${a.id}">Perfil</button></div></div></div>`),
       ...r.bk.map(x=>{const pf=findP(x.tel,x.name);return`<div class="fr">${ph(x.name,x.in)}<div><b>${esc(x.name)}</b>${x.tutor?` <span class="note">· responsable: ${esc(x.tutor)}</span>`:''}<br>${pf?tipoTag(pf):''}${bkTags(x)}<div class="rb">${bkBtns(x)}${x.in&&!x.out?`<button class="ghost" data-a="out" data-v="${x.code}">Marcar salida</button>`:''}${pf?`<button class="ghost" data-a="perfil" data-v="${pf.id}">Perfil</button>`:''}</div></div></div>`})];
     return`<div class="grp"><h3>${c.t} · ${c.s} <span class="note">· ${c.l} · ${rows.length} en lista</span></h3>${rows.join('')||'<p class="note">Nadie en lista todavía.</p>'}</div>`});
-  let h=tabs()+`<div class="top2"><div><h2>${me().n}</h2><p class="note">Sucursal ${B[me().b].n} · ${DN[days[0].getDay()]} ${days[0].getDate()} · Solo ves tus clases de esta sucursal</p></div>${cls.length?'<button class="go" data-a="walk" style="min-height:50px">+ Alumno sin reserva</button>':''}</div>
+  const lleg=me().llego&&me().llego[TODAY];
+  let h=tabs()+`<div class="rb" style="margin:0 0 14px">${lleg?`<span class="tag ok" style="font-size:15px;padding:8px 14px">Llegaste a la sucursal a las ${lleg}</span>`:`<button class="go" data-a="tllego">Marcar mi llegada a la sucursal</button>`}</div><div class="top2"><div><h2>${me().n}</h2><p class="note">Sucursal ${B[me().b].n} · ${DN[days[0].getDay()]} ${days[0].getDate()} · Solo ves tus clases de esta sucursal</p></div>${cls.length?'<button class="go" data-a="walk" style="min-height:50px">+ Alumno sin reserva</button>':''}</div>
   <div class="kp"><div><b>${cls.length}</b><span>Clases tuyas hoy</span></div><div><b>${total}</b><span>Alumnos en tus listas</span></div><div><b>${pres}</b><span>Presentes</span></div><div><b>${money(mycash)}</b><span>Efectivo que recibiste hoy</span></div></div>`;
   if(st.walk)h+=`<div class="wi"><h3 style="font-size:20px">Alumno sin reserva</h3><label for="wn">Nombre</label><input id="wn" type="text" autocomplete="off"><label for="wt">WhatsApp (10 dígitos)</label><input id="wt" type="tel" inputmode="numeric"><label for="wc">Clase</label><select id="wc">${cls.map(c=>`<option value="${c.id}">${c.t} · ${c.s}</option>`).join('')}</select><label for="wp">Tipo</label><select id="wp">${P.map(p=>`<option value="${p.id}">${p.n} · ${money(p.p)}</option>`).join('')}</select><p class="err" id="werr"></p><div class="acts"><button class="ghost" data-a="walkx">Cancelar</button><button class="go" data-a="walkok">Agregar y marcar presente</button></div></div>`;
   h+=cls.length?blocks.join(''):'<div class="empty">Hoy no tienes clases.</div>';
@@ -439,6 +441,15 @@ function perfil(a){
   <div class="acts"><button class="ghost" data-a="perfilx">Cerrar</button></div>`;
   $('pov').hidden=false;
 }
+function tperfil(i){
+  const t=T[i],l=t.llego&&t.llego[TODAY],cls=classes(t.b,0).filter(k=>t.st.includes(k.s)),al=st.ins.filter(a=>a.b==t.b&&t.st.includes(a.s));
+  $('pv').innerHTML=`<div class="phd"><div class="pbig" ${t.foto?`style="background-image:url(${t.foto})" role="img" aria-label="Foto de ${esc(t.n)}"`:'aria-hidden="true"'}>${t.foto?'':esc(t.n.charAt(0))}</div><div><h2 style="font-size:24px">${esc(t.n)}</h2><span class="tag" style="background:#141417;color:#fff">Maestro · ${B[t.b].n}</span><br>${l?`<span class="tag ok">Llegó hoy ${l}</span>`:'<span class="tag due">No ha marcado llegada</span>'}</div></div>
+  <dl class="pdl"><dt>Estilos</dt><dd>${t.st.join(', ')}</dd><dt>Sucursal</dt><dd>${B[t.b].n}<br><span class="note">${B[t.b].a}</span></dd><dt>Ahora</dt><dd>${tNow(t)}</dd><dt>Teléfono</dt><dd>${t.tel?t.tel.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3'):'Por registrar'}</dd>${t.en?`<dt>Emergencia</dt><dd>${esc(t.en)} · ${esc(t.et)}</dd>`:''}${t.nt?`<dt>Notas</dt><dd>${esc(t.nt)}</dd>`:''}${t.alta?`<dt>Alta</dt><dd>${t.alta.split('-').reverse().join('/')}</dd>`:''}<dt>Alumnos</dt><dd>${al.filter(a=>a.tipo=='mes').length} mensualidad · ${al.filter(a=>a.tipo=='nuevo').length} nuevo ingreso · ${al.filter(a=>a.tipo=='int').length} intensivo</dd></dl>
+  <h3 style="font-size:20px;margin-top:16px">Sus clases de hoy</h3>${cls.length?cls.map(c=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${c.t} · ${c.s}</span><b>${c.taken}/${c.cap}</b></div>`).join(''):'<p class="note">Hoy no tiene clases.</p>'}
+  ${t.tel?`<a class="wab" href="https://wa.me/52${t.tel}" target="_blank" rel="noopener">Escribirle por WhatsApp</a>`:''}
+  <div class="acts"><button class="ghost" data-a="perfilx">Cerrar</button></div>`;
+  $('pov').hidden=false;
+}
 function ceo(){
   const todayCash=st.cash.filter(c=>c.date==TODAY),tc=todayCash.reduce((a,c)=>a+c.amt,0);
   const tb=st.bk.filter(x=>x.date==TODAY),arr=tb.filter(x=>x.in).length;
@@ -460,6 +471,13 @@ function ceo(){
   <div class="panel"><h3>Ocupación de hoy por sucursal</h3>${hbars(occ,v=>v+'%')}</div>
   </div>
   <div class="two"><div class="panel"><h3>Corte de caja de hoy por sucursal</h3>${B.map((b,i)=>{const c=todayCash.filter(x=>x.b==i);return`<div class="al">${b.n}: <b>${money(c.reduce((a,x)=>a+x.amt,0))}</b> <span class="note">· ${c.length} cobro${c.length==1?'':'s'}</span></div>`}).join('')}</div><div class="panel"><h3>Efectivo que debe entregar cada maestro hoy</h3>${T.map((t,i)=>{const c=todayCash.filter(x=>x.by==i);return`<div class="al">${B[t.b].n} · ${t.n}: <b>${money(c.reduce((a,x)=>a+x.amt,0))}</b> <span class="note">· ${c.length} cobro${c.length==1?'':'s'}</span></div>`}).join('')}</div></div>
+  <div class="panel"><div class="top2"><h3 style="margin:0">Maestros</h3><button class="go" data-a="talta" style="min-height:46px;font-size:15px">+ Dar de alta maestro</button></div>
+  ${st.talta?`<div class="wi" style="background:#2a2a30"><div class="pfrow" style="display:flex;gap:14px;align-items:center"><div class="ph" id="tfv" style="width:72px;height:72px;font-size:14px">Foto</div><div><label for="tf" style="margin-top:0">Foto del maestro</label><input type="file" id="tf" accept="image/*" style="min-height:0;font-size:15px;border:0;padding:0;background:none;color:#fff"></div></div>
+  <label for="t1">Nombre completo</label><input id="t1" type="text" autocomplete="off"><label for="t2">Teléfono / WhatsApp (10 dígitos)</label><input id="t2" type="tel" inputmode="numeric"><label for="t3">Sucursal</label><select id="t3">${B.map((b,i)=>`<option value="${i}">${b.n}</option>`).join('')}</select>
+  <fieldset style="border:0;padding:0;margin:12px 0 0"><legend style="font-weight:700">Estilos que da</legend><div class="chips" style="flex-wrap:wrap">${S.map(s=>`<label class="tag" style="font-size:15px;padding:8px 12px;display:inline-flex;gap:6px;align-items:center"><input type="checkbox" name="tst" value="${s[0]}" style="width:18px;height:18px;min-height:0">${s[0]}</label>`).join('')}</div></fieldset>
+  <label for="t4">Contacto de emergencia</label><input id="t4" type="text" placeholder="Nombre y parentesco" autocomplete="off"><label for="t5">Teléfono de emergencia</label><input id="t5" type="tel" inputmode="numeric"><label for="t6">Notas <span class="note">(opcional)</span></label><input id="t6" type="text" placeholder="Horario, certificaciones, algo importante…" autocomplete="off">
+  <p class="err" id="terr"></p><div class="acts"><button class="ghost" data-a="taltax" style="background:transparent;color:#fff;border-color:#4a4a52">Cancelar</button><button class="go" data-a="taltaok">Dar de alta</button></div><p class="note">En el demo entra con el PIN de maestros 1234.</p></div>`:''}
+  ${T.map((t,i)=>{const l=t.llego&&t.llego[TODAY];return`<div class="al alr"><span style="display:flex;gap:12px;align-items:center">${ph(t.n,!!l,t.foto)}<span><b>${esc(t.n)}</b><br><span class="note">${B[t.b].n} · ${t.st.join(', ')}</span><br>${l?`<span class="tag ok">Llegó ${l}</span>`:'<span class="tag due">No ha marcado llegada</span>'}<span class="tag">${tNow(t)}</span></span></span><button class="ghost" data-a="tperfil" data-v="${i}">Ver perfil</button></div>`}).join('')}</div>
   <div class="panel"><h3>Seguimiento de nuevo ingreso</h3><div class="hb" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px">${SEG.map(([k,n])=>`<div style="background:#33333a;border-radius:12px;padding:10px"><b style="display:block;font-size:26px;text-align:left">${st.ins.filter(a=>a.tipo=='nuevo'&&a.seg==k).length}</b><span class="note">${n}</span></div>`).join('')}</div>
   ${st.ins.filter(a=>a.tipo=='nuevo'&&a.seg!='insc'&&a.seg!='no').map(a=>`<div class="al alr"><span><b>${esc(a.n)}</b> · ${a.s} · ${B[a.b].n}<br><span class="note">${esc(a.orig||'')} · ${segN(a.seg)}${a.nota?' · '+esc(a.nota):''}</span></span><button class="ghost" data-a="perfil" data-v="${a.id}">Dar seguimiento</button></div>`).join('')||'<p class="note">Sin pendientes de seguimiento.</p>'}</div>
   <div class="panel"><h3>Alertas</h3>${alerts.length?alerts.map(a=>`<div class="al">${a}</div>`).join(''):'<p class="note">Sin alertas por ahora.</p>'}</div>
@@ -481,29 +499,30 @@ function save(){
   if(!n){$('err').textContent='Escribe el nombre de quien va a bailar.';return}
   if(t.length!=10){$('err').textContent='El WhatsApp debe tener 10 dígitos.';return}
   if(!$('ok1').checked){$('err').textContent='Para continuar, acepta el aviso de privacidad.';return}
+  const fn=$('fn').value,age=ageOf(fn),en=$('en').value.trim(),et=$('et').value.replace(/\D/g,''),nt=$('nt').value.trim();
+  if(!foto){$('err').textContent='Sube una foto de quien va a bailar para su perfil.';return}
+  if(!fn||age<3||age>90){$('err').textContent='Escribe una fecha de nacimiento válida.';return}
+  if(age<18&&!g){$('err').textContent='Como es menor de edad, escribe el nombre de su mamá, papá o tutor.';return}
+  if(!en||et.length!=10){$('err').textContent='Escribe el contacto de emergencia y su teléfono de 10 dígitos.';return}
   st.me={n,g,t};
+  const pf={age,tutor:g,foto,fn,en,et,nt};
   if(st.mode=='muestra'){
     if(st.mu.includes(t)){$('err').textContent='Este número ya usó su clase muestra. Regresa al inicio y elige "Apartar mi clase".';return}
-    st.mu.push(t);done('muestra');return;
+    st.mu.push(t);done('muestra');Object.assign(findP(t,n)||{},pf);foto='';render();return;
   }
   const plan=document.querySelector('input[name=plan]:checked').value;
   if(plan=='mes'){
-    const fn=$('fn').value,age=ageOf(fn),en=$('en').value.trim(),et=$('et').value.replace(/\D/g,''),nt=$('nt').value.trim();
-    if(!foto){$('err').textContent='Sube una foto del alumno para su perfil.';return}
-    if(!fn||age<3||age>90){$('err').textContent='Escribe una fecha de nacimiento válida.';return}
-    if(age<18&&!g){$('err').textContent='Como es menor de edad, escribe el nombre de su mamá, papá o tutor.';return}
-    if(!en||et.length!=10){$('err').textContent='Escribe el contacto de emergencia y su teléfono de 10 dígitos.';return}
     const c=findC(st.cid);
-    {const old=findP(t,n);if(old){Object.assign(old,{tipo:'mes',age,tutor:g,paid:prevEOM,foto,fn,en,et,nt,seg:'insc'})}else st.ins.push({id:'A'+(101+st.ins.length),n,age,tutor:g,tel:t,b:c.b,s:c.s,l:c.l,tipo:'mes',paid:prevEOM,in:'',inDate:'',hist:[],seg:'insc',first:TODAY,orig:'Mensualidad',foto,fn,en,et,nt})}
-    foto='';
+    {const old=findP(t,n);if(old){Object.assign(old,pf,{tipo:'mes',paid:prevEOM,seg:'insc'})}else st.ins.push({id:'A'+(101+st.ins.length),n,tel:t,b:c.b,s:c.s,l:c.l,tipo:'mes',paid:prevEOM,in:'',inDate:'',hist:[],seg:'insc',first:TODAY,orig:'Mensualidad',...pf})}
+    foto='';done(plan);return;
   }
-  done(plan);
+  done(plan);Object.assign(findP(t,n)||{},pf);foto='';render();
 }
 function add(c,plan,name,tutor,tel,walk){const code='L1L-'+Math.random().toString(36).slice(2,6).toUpperCase();const x={id:c.id,b:c.b,date:c.date,t:c.t,s:c.s,plan,name,tutor,tel,code,in:'',out:'',paid:false,walk:!!walk};st.bk.push(x);if(plan!='mes')upsertP(x);return x}
 function done(plan){const x=add(findC(st.cid),plan,st.me.n,st.me.g,st.me.t);st.last=x.code;st.step=5;render();$('app').scrollIntoView({behavior:'smooth'})}
 
 $('lbs').innerHTML=B.map((b,i)=>`<option value="${i}">${b.n}</option>`).join('');
-const fillT=()=>{const bi=+$('lbs').value;$('lb').innerHTML=T.map((t,i)=>t.b==bi?`<option value="${i}">${t.n}</option>`:'').join('')};fillT();$('lbs').addEventListener('change',fillT);
+const fillT=()=>{if(st.T)T=st.T;const bi=+$('lbs').value;$('lb').innerHTML=T.map((t,i)=>t.b==bi?`<option value="${i}">${t.n}</option>`:'').join('')};fillT();$('lbs').addEventListener('change',fillT);
 $('lr').addEventListener('change',()=>$('lbw').hidden=$('lr').value=='ceo');
 $('lc').addEventListener('click',()=>$('ov').hidden=true);
 $('lgo').addEventListener('click',()=>{
@@ -538,6 +557,19 @@ document.addEventListener('click',e=>{
   else if(a=='perfil'){const x=st.ins.find(y=>y.id==v);if(x)perfil(x)}
   else if(a=='perfilx'){$('pov').hidden=true;render()}
   else if(a=='ftipo'){st.ftipo=v;render()}
+  else if(a=='tllego'){const t=me();t.llego=t.llego||{};t.llego[TODAY]=hm();toast(`Llegada registrada a las ${t.llego[TODAY]}.`);render()}
+  else if(a=='talta'){st.talta=true;tfoto='';render()}
+  else if(a=='taltax'){st.talta=false;render()}
+  else if(a=='tperfil')tperfil(+v);
+  else if(a=='taltaok'){
+    const n=$('t1').value.trim(),tl=$('t2').value.replace(/\D/g,''),bi=+$('t3').value,sts=[...document.querySelectorAll('input[name=tst]:checked')].map(x=>x.value),en=$('t4').value.trim(),et=$('t5').value.replace(/\D/g,''),nt=$('t6').value.trim();
+    if(!tfoto){$('terr').textContent='Sube una foto del maestro.';return}
+    if(!n){$('terr').textContent='Escribe el nombre del maestro.';return}
+    if(tl.length!=10){$('terr').textContent='El teléfono debe tener 10 dígitos.';return}
+    if(!sts.length){$('terr').textContent='Elige al menos un estilo.';return}
+    if(!en||et.length!=10){$('terr').textContent='Escribe el contacto de emergencia y su teléfono de 10 dígitos.';return}
+    T.push({n,st:sts,b:bi,id:'M'+(T.length+1),tel:tl,foto:tfoto,en,et,nt,alta:TODAY,llego:{}});st.T=T;tfoto='';st.talta=false;render();toast(`${n} quedó dado de alta en ${B[bi].n}.`);
+  }
   else if(a=='seg'){const[id,k]=v.split('|'),x=st.ins.find(y=>y.id==id);if(x){x.seg=k;perfil(x);toast(`Seguimiento: ${segN(k)}.`)}}
   else if(a=='segmsg'){const x=st.ins.find(y=>y.id==v);if(x&&x.seg=='pend'){x.seg='cont';setTimeout(()=>perfil(x),300)}}
   else if(a=='segnota'){const x=st.ins.find(y=>y.id==v);if(x){x.nota=$('segn').value.trim();toast('Nota guardada.')}}
@@ -579,8 +611,9 @@ document.addEventListener('click',e=>{
 });
 
 document.addEventListener('change',e=>{
-  if(e.target.name=='plan'){$('mesx').hidden=e.target.value!='mes'}
+  if(e.target.name=='plan'){$('proftxt').textContent=e.target.value=='mes'?'Con la mensualidad, el alumno queda inscrito y su maestro lo reconoce por su foto.':'Para que tu maestro te reconozca al llegar y sepa cómo atenderte.'}
   if(e.target.id=='pf'&&e.target.files[0])shrink(e.target.files[0],u=>{foto=u;const v=$('pfv');v.style.backgroundImage=`url(${u})`;v.textContent=''});
+  if(e.target.id=='tf'&&e.target.files[0])shrink(e.target.files[0],u=>{tfoto=u;const v=$('tfv');v.style.backgroundImage=`url(${u})`;v.style.backgroundSize='cover';v.textContent=''});
   if(e.target.id=='in8'&&e.target.files[0])shrink(e.target.files[0],u=>{nfoto=u;const v=$('in8v');v.style.backgroundImage=`url(${u})`;v.textContent=''});
   if(e.target.id=='fn'){const a=ageOf(e.target.value);$('cat').textContent=a?`${a} años · ${catOf(a)}`:''}
 });
@@ -589,7 +622,7 @@ const net=()=>$('off').hidden=navigator.onLine;
 addEventListener('online',net);addEventListener('offline',net);net();
 
 
-const start=d=>{if(d&&d.v==6)st={...st,...d};if(!st.ins)st.ins=seedIns();render()};
+const start=d=>{if(d&&d.v==7)st={...st,...d};if(!st.ins)st.ins=seedIns();if(st.T)T=st.T;else st.T=T;fillT();render()};
 window.claude?.hot?.snapshot(()=>st);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
