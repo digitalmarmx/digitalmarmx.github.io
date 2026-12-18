@@ -163,9 +163,12 @@ button{cursor:pointer;min-height:56px;border-radius:14px;border:0;padding:0 20px
 </main>
 
 <footer class="band" style="background:#141417;color:#d9d9e0;border-top:5px solid var(--red)">
-<style>.sup h3{font-size:22px;color:#fff;margin-bottom:6px}.sb{display:flex;gap:14px;align-items:center;background:#222227;border-radius:16px;padding:14px;margin-top:10px;color:#fff;text-decoration:none;line-height:1.35}.sb small{color:#b9b9c4}.si{width:52px;height:52px;border-radius:14px;background:#d61f2a;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;max-width:1100px;margin:0 auto}.ft b{color:#fff}.ft a{color:#fff}</style>
+<style>.sup h3{font-size:22px;color:#fff;margin-bottom:6px}.sb{display:flex;gap:14px;align-items:center;background:#222227;border-radius:16px;padding:14px;margin-top:10px;color:#fff;text-decoration:none;line-height:1.35}.sb small{color:#b9b9c4}.si{width:52px;height:52px;border-radius:14px;background:#d61f2a;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;max-width:1100px;margin:0 auto}.ft b{color:#fff}.ft a{color:#fff}
+.fw{max-width:1100px;margin:0 auto}.fh{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid #2e2e35}.fb{display:flex;gap:16px;align-items:center}.fb .lg{width:68px;height:68px;font-size:28px}.fb h2{font-size:26px;color:#fff;margin:0}.fb p{margin:2px 0 0;color:#c4c4ce;font-size:16px}
+.fc{display:flex;flex-wrap:wrap;gap:12px}.fc a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none}.fc .w{background:#25d366;color:#0b2a16}.fc .i{background:#fff;color:#141417}.fc svg{width:20px;height:20px;flex:none}
+.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:24px}.fsc{background:#222227;border-radius:18px;border-top:4px solid #d61f2a;padding:20px}.fsc small{color:#ff4b55;font-weight:700;letter-spacing:.08em;font-size:13px}.fsc h3{color:#fff;font-size:23px;margin:6px 0 8px}.fsc p{margin:0 0 12px;color:#c9c9d2;line-height:1.5}.fsc a{color:#fff;font-weight:700}
+.fn{color:#a9a9b4;font-size:15px;margin:22px 0 0;line-height:1.6}</style>
 <div class="ft" id="ft"></div>
-<p class="note" style="max-width:1100px;margin:18px auto 0;color:#a9a9b4">Demo de propuesta de digitalización para L1L Academia de Baile · Marissa García. Reservas, códigos, accesos y cobros simulados.</p>
 </footer>
 
 <div id="ov" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9;padding:16px;overflow:auto">
@@ -489,7 +492,12 @@ const SUP=`<div class="sup"><h3>Soporte y ayuda</h3><p class="note" style="margi
 <a class="sb" href="https://wa.me/525528986792"><span class="si">L1L</span><span><b>Academia L1L</b><br>Tel. y WhatsApp 55 2898 6792<br><small>Horarios, alumnos, pagos y dudas de la academia</small></span></a></div>`;
 function footer(){
   const staff=st.role&&st.view=='staff';
-  $('ft').innerHTML=staff?`<div style="grid-column:1/-1">${SUP}</div>`:B.map(b=>`<div><b>${b.n}</b><br>${b.a}</div>`).join('')+`<div><b>Contacto</b><br>Tel. y WhatsApp: 55 2898 6792<br><a href="https://www.instagram.com/l1lacademiadebaile/">@l1lacademiadebaile</a></div>`;
+  const ico={w:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/></svg>',i:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'};
+  const lk=b=>/confirmar/.test(b.a)?['Pregunta la ubicación por WhatsApp',`https://wa.me/525528986792?text=${encodeURIComponent('Hola, ¿me pueden compartir la ubicación de la sucursal '+b.n+'?')}`,'Pedir ubicación']:[b.a,'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.a+', Pachuca, Hidalgo'),'Cómo llegar'];
+  $('ft').innerHTML=staff?`<div style="grid-column:1/-1">${SUP}</div>`:`<div class="fw" style="grid-column:1/-1"><div class="fh"><div class="fb"><div class="lg" aria-hidden="true">L1L</div><div><h2>L1L Academia de Baile</h2><p>Living 1 Life · 7 años formando bailarines en Pachuca</p></div></div>
+  <div class="fc"><a class="w" href="https://wa.me/525528986792" target="_blank" rel="noopener">${ico.w}55 2898 6792</a><a class="i" href="https://www.instagram.com/l1lacademiadebaile/" target="_blank" rel="noopener">${ico.i}@l1lacademiadebaile</a></div></div>
+  <div class="fs">${B.map((b,i)=>{const[t,u,l]=lk(b);return`<div class="fsc"><small>SUCURSAL ${i+1}</small><h3>${b.n}</h3><p>${t}</p><a href="${u}" target="_blank" rel="noopener">${l} →</a></div>`}).join('')}</div>
+  <p class="fn">Lunes a viernes de 5 a 9 p.m. · sábados por la mañana y tarde · domingos sin clases. Pagos solo en efectivo en recepción.<br>Demo de propuesta de digitalización · reservas, códigos, accesos y cobros simulados.</p></div>`;
 }
 function render(){header();footer();wizard();mine();if(st.role)st.role.r=='ceo'?ceo():maestro()}
 
