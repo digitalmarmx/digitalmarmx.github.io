@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demo reservas L1L</title>
-<meta name="claude:search" content="Demo de la app de L1L Academia de Baile en Pachuca con tres accesos: alumnos y papás reservan paso a paso; cada maestro entra con su PIN, ve solo sus clases del día, pasa lista, cobra en efectivo y valida clases muestra con foto; dirección entra con su propio PIN y ve estadísticas de todas las sucursales, corte de caja y alertas. Incluye placa NFC solo para mensualidad y aviso sin internet. Diseño claro en blanco, negro y rojo.">
+<meta name="claude:search" content="Demo de la app de L1L Academia de Baile en Pachuca con tres accesos: alumnos y papás reservan paso a paso; cada maestro entra con su PIN, ve solo sus clases del día, pasa lista, cobra en efectivo y marca la llegada de las clases muestra; dirección entra con su propio PIN y ve estadísticas de todas las sucursales, corte de caja y alertas. Incluye placa NFC solo para mensualidad y aviso sin internet. Diseño claro en blanco, negro y rojo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -116,7 +116,7 @@ button{cursor:pointer;min-height:56px;border-radius:14px;border:0;padding:0 20px
 <div class="in">
 <h2>Preguntas frecuentes</h2>
 <details open><summary>¿Cómo pago?</summary><p>Solo en efectivo, directo con tu maestro, al empezar o al terminar tu clase. La página no cobra nada.</p></details>
-<details><summary>¿Cómo funciona la clase muestra?</summary><p>Es gratis y solo una vez por persona, en el estilo que elijas. La apartas aquí con tu nombre y WhatsApp, y al llegar tu maestro la confirma con tu nombre y una foto para tu ficha. Cada número de WhatsApp solo puede apartar una.</p></details>
+<details><summary>¿Cómo funciona la clase muestra?</summary><p>Es gratis y solo una vez por persona, en el estilo que elijas. La apartas aquí con tu nombre y WhatsApp, y al llegar tu maestro solo marca que llegaste. Cada número de WhatsApp solo puede apartar una.</p></details>
 <details><summary>Soy mamá o papá, ¿puedo reservar por mi hijo?</summary><p>Sí. Escribe el nombre de tu hijo como alumno y tu nombre y WhatsApp como responsable.</p></details>
 <details><summary>¿Y si no tengo internet?</summary><p>Tus reservas ya hechas se quedan guardadas en tu celular. Para apartar un lugar necesitas internet, o puedes llamar o mandar WhatsApp al 55 2898 6792. Si la placa no funciona, tu maestro te pasa lista.</p></details>
 <details id="privacidad"><summary>Aviso de privacidad (resumen)</summary><p>L1L Academia de Baile usa tu nombre, el de tu hijo o hija, su edad, una foto para su ficha y tu WhatsApp solo para: apartar clases, registrar asistencia y pagos, y avisarte de tus clases. No vendemos ni compartimos tus datos. Puedes pedir ver, corregir o borrar tus datos, o retirar tu permiso, escribiendo al 55 2898 6792. Para menores de edad, el permiso lo da su mamá, papá o tutor.</p></details>
@@ -301,7 +301,7 @@ function wizard(){
     if(!x){st.step=1;return wizard()}
     const mu=x.plan=='muestra',p=pr(x.plan);
     h=`<div class="ok"><div class="big" aria-hidden="true">✓</div><h2>¡Tu lugar está apartado!</h2><p>${esc(x.name)} · ${esc(x.s)}<br>${dk(x.date)} a las ${x.t} · Sucursal ${B[x.b].n}</p><div class="note">Tu código</div><div class="code">${x.code}</div>
-    <ol class="next"><li>Llega 10 minutos antes.</li>${mu?'<li>Dile tu nombre a tu maestro: él confirma tu clase muestra y te toma una foto para tu ficha.</li><li>Tu clase muestra no cuesta nada.</li>':x.plan=='mes'?'<li>Acerca tu celular a la placa NFC de la sucursal.</li><li>Si aún no pagas tu mensualidad, págala en efectivo con tu maestro.</li>':`<li>Dile tu nombre o tu código a tu maestro.</li><li>Paga ${mx(p.p)} en efectivo al llegar o al salir.</li>`}</ol>
+    <ol class="next"><li>Llega 10 minutos antes.</li>${mu?'<li>Dile tu nombre a tu maestro: él marca que llegaste.</li><li>Tu clase muestra no cuesta nada.</li>':x.plan=='mes'?'<li>Acerca tu celular a la placa NFC de la sucursal.</li><li>Si aún no pagas tu mensualidad, págala en efectivo con tu maestro.</li>':`<li>Dile tu nombre o tu código a tu maestro.</li><li>Paga ${mx(p.p)} en efectivo al llegar o al salir.</li>`}</ol>
     <p class="note">Te llegaría un recordatorio por WhatsApp 2 horas antes.</p><div class="acts"><button class="go" data-a="restart">Apartar otra clase</button><button class="ghost" data-a="mis">Ver mis reservas</button></div></div>`;
   }
   $('wz').innerHTML=h;
@@ -373,7 +373,7 @@ function bkTags(x){
 }
 function bkBtns(x){
   const p=pr(x.plan),b=[];
-  if(x.plan=='muestra'&&!x.rc)return`<button class="go" data-a="val" data-v="${x.code}">Tomar foto y marcar presente</button><button class="ghost" data-a="rej" data-v="${x.code}">Ya vino antes</button>`;
+  if(x.plan=='muestra'&&!x.rc)return`<button class="go" data-a="val" data-v="${x.code}">Marcar que llegó</button><button class="ghost" data-a="rej" data-v="${x.code}">Ya vino antes</button>`;
   if(x.rc=='no')return'';
   if(!x.in)b.push(`<button class="go" data-a="in" data-v="${x.code}">Presente</button>`);
   if(x.plan=='mes'&&!st.mp.includes(x.tel))b.push(`<button class="ghost" data-a="paymes" data-v="${x.code}">Cobré mensualidad ${money(700)}</button>`);
@@ -400,19 +400,19 @@ function maestro(){
   <div class="kp"><div><b>${cls.length}</b><span>Clases tuyas hoy</span></div><div><b>${total}</b><span>Alumnos en tus listas</span></div><div><b>${pres}</b><span>Presentes</span></div><div><b>${money(mycash)}</b><span>Efectivo que recibiste hoy</span></div></div>`;
   if(st.walk)h+=`<div class="wi"><h3 style="font-size:20px">Alumno sin reserva</h3><label for="wn">Nombre</label><input id="wn" type="text" autocomplete="off"><label for="wt">WhatsApp (10 dígitos)</label><input id="wt" type="tel" inputmode="numeric"><label for="wc">Clase</label><select id="wc">${cls.map(c=>`<option value="${c.id}">${c.t} · ${c.s}</option>`).join('')}</select><label for="wp">Tipo</label><select id="wp">${P.map(p=>`<option value="${p.id}">${p.n} · ${money(p.p)}</option>`).join('')}</select><p class="err" id="werr"></p><div class="acts"><button class="ghost" data-a="walkx">Cancelar</button><button class="go" data-a="walkok">Agregar y marcar presente</button></div></div>`;
   h+=cls.length?blocks.join(''):'<div class="empty">Hoy no tienes clases.</div>';
-  h+=`<p class="note" style="margin-top:16px">Al terminar el día, entregas a Diego el efectivo que dice tu resumen.</p>`;
+  h+=`<p class="note" style="margin-top:16px">Al terminar el día, entregas a dirección el efectivo que dice tu resumen.</p>`;
   $('sv').innerHTML=h;
 }
 const lastV=a=>{const h=(a.hist||[])[0];return h?`Última visita: ${dk(h.d)==h.d?h.d.split('-').reverse().slice(0,2).join('/'):dk(h.d)} ${h.in}${h.out?'–'+h.out:''}`:'Sin visitas registradas'};
 function insRows(){
   const q=st.insq.trim().toLowerCase(),L=st.ins.filter(a=>mine2(a)&&(st.ftipo=='todos'||a.tipo==st.ftipo)&&(!q||a.n.toLowerCase().includes(q)||(a.tutor||'').toLowerCase().includes(q)));
-  return L.length?L.map(a=>`<div class="fr">${ph(a.n,a.inDate==TODAY,a.foto)}<div><b>${esc(a.n)}</b> <span class="note">· ${a.age?a.age+' años':'edad por registrar'}${a.tutor?' · responsable: '+esc(a.tutor):''}</span><br>${tipoTag(a)}<span class="note" style="margin:0"> ${a.s} · ${a.l}</span><br><span class="note" style="margin:0">${lastV(a)}</span>${a.tipo=='nuevo'?`<br><span class="tag ${a.seg=='insc'?'ok':a.seg=='pend'?'due':''}">Seguimiento: ${segN(a.seg)}</span>`:''}${a.tipo=='mes'?'<br>'+payTag(a):''}${a.inDate==TODAY?`<span class="tag ok">Presente hoy ${a.in}</span>`:''}<div class="rb">${a.tipo=='mes'&&!okPaid(a)?`<button class="ghost" data-a="inspay" data-v="${a.id}">Cobré mensualidad ${money(700)}</button>`:''}<button class="${a.tipo=='nuevo'&&a.seg=='pend'?'go':'ghost'}" data-a="perfil" data-v="${a.id}">${a.tipo=='nuevo'?'Dar seguimiento':'Ver perfil'}</button></div></div></div>`).join('')
+  return L.length?L.map(a=>`<div class="fr">${ph(a.n,a.inDate==TODAY,a.foto)}<div><b>${esc(a.n)}</b> <span class="note">· ${a.age?a.age+' años':'edad por registrar'}${a.tutor?' · responsable: '+esc(a.tutor):''}</span><br>${tipoTag(a)}<span class="note" style="margin:0"> ${a.s} · ${a.l}</span><br><span class="note" style="margin:0">${lastV(a)}</span>${a.tipo=='nuevo'?`<br><span class="tag ${a.seg=='insc'?'ok':a.seg=='pend'?'due':''}">Seguimiento de dirección: ${segN(a.seg)}</span>`:''}${a.tipo=='mes'?'<br>'+payTag(a):''}${a.inDate==TODAY?`<span class="tag ok">Presente hoy ${a.in}</span>`:''}<div class="rb">${a.tipo=='mes'&&!okPaid(a)?`<button class="ghost" data-a="inspay" data-v="${a.id}">Cobré mensualidad ${money(700)}</button>`:''}<button class="ghost" data-a="perfil" data-v="${a.id}">Ver perfil</button></div></div></div>`).join('')
   :'<div class="empty">No hay alumnos de este tipo con ese nombre en tus grupos de esta sucursal.</div>';
 }
 function misAlumnos(){
   const L=st.ins.filter(mine2),c=k=>L.filter(a=>a.tipo==k).length,debe=L.filter(a=>a.tipo=='mes'&&!okPaid(a)).length,seg=L.filter(a=>a.tipo=='nuevo'&&a.seg=='pend').length;
   let h=tabs()+`<div class="top2"><div><h2>Mis alumnos</h2><p class="note">Todos los alumnos de tus grupos en la sucursal ${B[me().b].n}: quién es, cuándo entra y cuándo sale</p></div><button class="go" data-a="newins" style="min-height:50px">+ Inscribir con mensualidad</button></div>
-  <div class="kp"><div><b>${c('mes')}</b><span>Mensualidad</span></div><div><b>${c('nuevo')}</b><span>Nuevo ingreso</span></div><div><b>${c('int')}</b><span>Intensivo matutino</span></div><div><b class="r">${seg}</b><span>Nuevos por contactar</span></div><div><b class="r">${debe}</b><span>Deben ${MES[t0.getMonth()]}</span></div></div>
+  <div class="kp"><div><b>${c('mes')}</b><span>Mensualidad</span></div><div><b>${c('nuevo')}</b><span>Nuevo ingreso</span></div><div><b>${c('int')}</b><span>Intensivo matutino</span></div><div><b>${L.filter(a=>a.inDate==TODAY).length}</b><span>Presentes hoy</span></div><div><b class="r">${debe}</b><span>Deben ${MES[t0.getMonth()]}</span></div></div>
   <div class="chips">${[['todos','Todos'],['nuevo','Nuevo ingreso'],['mes','Mensualidad'],['int','Intensivo matutino']].map(([k,n])=>`<button data-a="ftipo" data-v="${k}" aria-pressed="${st.ftipo==k}">${n}</button>`).join('')}</div>`;
   if(st.newins)h+=`<div class="wi"><h3 style="font-size:20px">Inscribir alumno</h3><div class="pfrow" style="display:flex;gap:14px;align-items:center"><div class="ph" id="in8v" style="width:72px;height:72px;font-size:14px">Foto</div><div><label for="in8" style="margin-top:0">Foto del alumno</label><input type="file" id="in8" accept="image/*" style="min-height:0;font-size:15px;border:0;padding:0;background:none;color:#fff"></div></div><label for="in1">Nombre del alumno</label><input id="in1" type="text" autocomplete="off"><label for="in2">Edad</label><input id="in2" type="tel" inputmode="numeric" maxlength="2"><label for="in3">Mamá, papá o tutor (si es menor)</label><input id="in3" type="text" autocomplete="off"><label for="in4">WhatsApp (10 dígitos)</label><input id="in4" type="tel" inputmode="numeric"><label for="in5">Estilo</label><select id="in5">${S.filter(x=>me().st.includes(x[0])).map(x=>`<option value="${x[0]}">${x[0]} · ${x[1]}</option>`).join('')}</select>
   <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="in6" style="width:22px;height:22px;min-height:0;margin-top:3px">El alumno o su tutor firmó el aviso de privacidad y el permiso para la foto de su ficha.</label><p class="err" id="inerr"></p><div class="acts"><button class="ghost" data-a="newinsx">Cancelar</button><button class="go" data-a="newinsok">Inscribir alumno</button></div></div>`;
@@ -429,8 +429,10 @@ function perfil(a){
   const hist=(a.hist||[]).slice(0,6),tipo=TIPO[a.tipo];
   let extraHtml='';
   if(a.tipo=='mes'){const m=remMsg(a);extraHtml=okPaid(a)?'':`<div class="msg"><b>Mensaje que se enviará:</b><br>${esc(m)}</div><a class="wab" href="https://wa.me/52${a.tel}?text=${encodeURIComponent(m)}" data-a="remind" data-v="${a.id}">Enviar recordatorio de pago</a>`}
-  else if(a.tipo=='nuevo'){
-    extraHtml=`<h3 style="font-size:20px;margin-top:18px">Seguimiento de nuevo ingreso</h3><p class="note" style="margin:2px 0 8px">Aún no tiene los beneficios de mensualidad (placa NFC ni lugar fijo). Dale atención para que se quede.</p>
+  else if(a.tipo=='nuevo'&&!(st.role&&st.role.r=='ceo')){
+    extraHtml=`<h3 style="font-size:20px;margin-top:18px">Seguimiento de nuevo ingreso</h3><p style="margin:4px 0 8px"><span class="tag ${a.seg=='insc'?'ok':a.seg=='pend'?'due':''}">${segN(a.seg)}</span></p><p class="note" style="margin:0">Dirección es quien le da seguimiento y le ofrece la mensualidad. Si el alumno te comenta algo, avísale a dirección.</p>${a.nota?`<p class="note" style="margin-top:8px"><b>Nota de dirección:</b> ${esc(a.nota)}</p>`:''}`;
+  }else if(a.tipo=='nuevo'){
+    extraHtml=`<h3 style="font-size:20px;margin-top:18px">Seguimiento de nuevo ingreso</h3><p class="note" style="margin:2px 0 8px">Aún no tiene los beneficios de mensualidad (placa NFC ni lugar fijo). Solo dirección ve esta sección. Dale atención para que se quede.</p>
     <div class="chips" style="flex-wrap:wrap">${SEG.map(([k,n])=>`<button data-a="seg" data-v="${a.id}|${k}" aria-pressed="${a.seg==k}">${n}</button>`).join('')}</div>
     <div style="display:grid;gap:8px;margin-top:10px">${segMsgs(a).map(([k,t,m])=>`<a class="wab" style="margin-top:0" href="https://wa.me/52${a.tel}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener" data-a="segmsg" data-v="${a.id}">${t} por WhatsApp</a>`).join('')}</div>
     <p class="note">Oferta de ejemplo: ${OFERTA}. La academia la puede cambiar.</p>
@@ -465,7 +467,7 @@ function ceo(){
   const mus=st.bk.filter(x=>x.plan=='muestra'),conv=mus.filter(m=>st.bk.some(y=>y.tel==m.tel&&y.plan!='muestra')).length;
   const owe=[...st.bk.filter(x=>x.plan=='mes'&&!st.mp.includes(x.tel)&&!st.ins.some(a=>a.tel==x.tel&&a.n==x.name)).map(x=>({name:x.name,b:x.b})),...st.ins.filter(a=>a.tipo=='mes'&&!okPaid(a)).map(a=>({name:a.n,b:a.b,id:a.id,rem:a.rem==TODAY}))],pendM=mus.filter(x=>!x.rc);
   const alerts=[...owe.map(x=>`<div class="alr"><span>Mensualidad pendiente: <b>${esc(x.name)}</b> · ${B[x.b].n}${x.rem?'<br><span class="tag ok">Recordatorio enviado hoy</span>':''}</span>${x.id?`<button class="ghost" data-a="perfil" data-v="${x.id}">Ver perfil</button>`:''}</div>`),...pendM.map(x=>`Clase muestra por validar: <b>${esc(x.name)}</b> · ${B[x.b].n} · ${dk(x.date)} ${x.t}`),...st.bk.filter(x=>x.rc=='no').map(x=>`Muestra rechazada (ya había venido): <b>${esc(x.name)}</b> · ${B[x.b].n}`)];
-  $('sv').innerHTML=`<div class="top2"><div><h2>Panel de dirección</h2><p class="note">Hola, Diego. Solo tu cuenta ve este panel · todas las sucursales</p></div></div>
+  $('sv').innerHTML=`<div class="top2"><div><h2>Panel de dirección</h2><p class="note">Solo dirección ve este panel · todas las sucursales</p></div></div>
   <div class="kp"><div><b>${money(tc)}</b><span>Efectivo cobrado hoy</span></div><div><b>${arr+st.ins.filter(a=>a.inDate==TODAY).length}</b><span>Alumnos que ficharon hoy</span></div><div><b>${st.ins.filter(a=>a.tipo=='mes').length}</b><span>Con mensualidad</span></div><div><b>${st.ins.filter(a=>a.tipo=='nuevo').length}</b><span>Nuevo ingreso</span></div><div><b>${st.ins.filter(a=>a.tipo=='int').length}</b><span>Intensivo matutino</span></div><div><b>${mus.length?Math.round(conv/mus.length*100)+'%':'—'}</b><span>Muestras que se inscribieron</span></div><div><b class="r">${owe.length}</b><span>Mensualidades pendientes</span></div></div>
   <div class="two">
   <div class="panel"><h3>Efectivo por día, todas las sucursales</h3>${hbars(wk,money)}</div>
@@ -578,6 +580,7 @@ document.addEventListener('click',e=>{
     if(!en||et.length!=10){$('terr').textContent='Escribe el contacto de emergencia y su teléfono de 10 dígitos.';return}
     T.push({n,st:sts,b:bi,id:'M'+(T.length+1),tel:tl,foto:tfoto,en,et,nt,alta:TODAY,llego:{}});st.T=T;tfoto='';st.talta=false;render();toast(`${n} quedó dado de alta en ${B[bi].n}.`);
   }
+  else if(['seg','segmsg','segnota','tomes'].includes(a)&&!(st.role&&st.role.r=='ceo')){toast('Solo dirección da seguimiento a nuevo ingreso.')}
   else if(a=='seg'){const[id,k]=v.split('|'),x=st.ins.find(y=>y.id==id);if(x){x.seg=k;perfil(x);toast(`Seguimiento: ${segN(k)}.`)}}
   else if(a=='segmsg'){const x=st.ins.find(y=>y.id==v);if(x&&x.seg=='pend'){x.seg='cont';setTimeout(()=>perfil(x),300)}}
   else if(a=='segnota'){const x=st.ins.find(y=>y.id==v);if(x){x.nota=$('segn').value.trim();toast('Nota guardada.')}}
@@ -608,7 +611,7 @@ document.addEventListener('click',e=>{
   else{
     const x=st.bk.find(y=>y.code==v);if(!x)return;
     if(a=='cancel'){st.bk=st.bk.filter(y=>y!==x);toast('Reserva cancelada. El lugar quedó libre.')}
-    else if(a=='val'){x.rc='val';x.in=hm();logIn(findP(x.tel,x.name));toast(`Foto tomada. Entrada de ${x.name} a las ${x.in}.`)}
+    else if(a=='val'){x.rc='val';x.in=hm();logIn(findP(x.tel,x.name));toast(`Entrada de ${x.name} a las ${x.in}.`)}
     else if(a=='rej'){x.rc='no';toast(`Clase muestra de ${x.name} rechazada.`)}
     else if(a=='in'){x.in=hm();logIn(findP(x.tel,x.name));toast(`Entrada de ${x.name} a las ${x.in}.`)}
     else if(a=='out'){x.out=hm();logOut(findP(x.tel,x.name));toast(`Salida de ${x.name} a las ${x.out}.`)}
