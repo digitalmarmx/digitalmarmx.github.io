@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barber Studio Carola Vergara · Lady Barber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b090a;--card:#151217;--line:#2a2430;--gold:#d4af6a;--gold2:#f6e2b3;--rose:#e8b4bc;--text:#f5efe8;--muted:#a89f9a}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Poppins',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:90px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:480px;margin:0 auto;padding:0 18px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1!important;transform:none!important}}
+  .demo{position:fixed;top:10px;right:10px;font-size:10px;padding:4px 8px;border-radius:6px;background:#b48bd6;color:#1a0f24;font-weight:600;z-index:20}
+
+  /* HERO */
+  .hero{position:relative;min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 20px 40px;overflow:hidden;isolation:isolate}
+  .hero::before{content:"";position:absolute;inset:-50%;z-index:-2;
+    background:repeating-linear-gradient(135deg,rgba(212,175,106,.07) 0 22px,transparent 22px 44px,rgba(232,180,188,.06) 44px 66px,transparent 66px 88px);
+    animation:pole 30s linear infinite}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 55% at 50% 38%,rgba(58,42,51,.55),var(--bg) 78%)}
+  @keyframes pole{to{transform:translateY(124px)}}
+  .glow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,106,.28),transparent 65%);top:12%;filter:blur(10px);z-index:-1;animation:breathe 6s ease-in-out infinite}
+  @keyframes breathe{50%{transform:scale(1.18);opacity:.7}}
+  .crown{width:74px;height:74px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;margin-bottom:16px;
+    opacity:0;animation:pop 1.6s cubic-bezier(.25,.1,.25,1) .2s forwards;box-shadow:0 0 0 0 rgba(212,175,106,.5)}
+  .crown svg{width:36px;fill:var(--gold)}
+  @keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none;box-shadow:0 0 40px 2px rgba(212,175,106,.25)}}
+  .eyebrow{font-family:'Playfair Display',serif;font-style:italic;color:var(--rose);font-size:17px;opacity:0;animation:up 1.4s ease .6s forwards}
+  h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(40px,12vw,54px);line-height:1.02;margin:6px 0 10px;opacity:0;animation:up 1.6s ease .85s forwards}
+  h1 span{background:linear-gradient(100deg,var(--gold) 20%,#fff6dc 40%,var(--gold) 60%,var(--rose) 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s ease-in-out 1.6s infinite}
+  @keyframes shine{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+  @keyframes up{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+  .tag{color:var(--muted);font-weight:300;opacity:0;animation:up 1.4s ease 1.15s forwards}
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .badge{font-size:12px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(29,24,31,.8);color:var(--gold2);opacity:0;animation:up 1.2s ease forwards;backdrop-filter:blur(4px)}
+  .badge:nth-child(1){animation-delay:1.4s}.badge:nth-child(2){animation-delay:1.6s}.badge:nth-child(3){animation-delay:1.8s}
+  .badge b{color:var(--gold)}
+  .tv{border-color:var(--rose);color:var(--rose)}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;width:24px;height:38px;border:1.5px solid rgba(212,175,106,.5);border-radius:14px;transform:translateX(-50%);opacity:0;animation:up .6s ease 1.9s forwards}
+  .scroll-hint::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s ease-in-out infinite}
+  @keyframes wheel{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+  /* REVEAL */
+  .rv{opacity:0;transform:translateY(12px);filter:blur(6px);transition:opacity 1.4s cubic-bezier(.25,.1,.25,1),transform 1.6s cubic-bezier(.25,.1,.25,1),filter 1.4s cubic-bezier(.25,.1,.25,1)}
+  .rv.in{opacity:1;transform:none;filter:none}
+  .rv.d1{transition-delay:.18s}.rv.d2{transition-delay:.36s}.rv.d3{transition-delay:.54s}
+
+  section{margin-top:56px}
+  h2{font-family:'Playfair Display',serif;font-size:28px;line-height:1.1}
+  h2 i{color:var(--gold);font-style:italic}
+  .sub{color:var(--muted);font-size:13px;margin:6px 0 18px}
+  .tap{transition:opacity .3s ease}
+  .tap:active{opacity:.75}
+
+  /* QUICK */
+  .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 4px 12px;text-align:center;font-size:11px;color:var(--muted)}
+  .q svg{width:22px;height:22px;display:block;margin:0 auto 6px;fill:var(--gold);transition:transform .3s}
+  .q:hover svg,.q:active svg{transform:translateY(-3px) scale(1.12)}
+</style>
+</head>
+<body>
+<div class="demo">MUESTRA</div>
+
+<header class="hero">
+  <div class="glow"></div>
+  <div class="crown"><svg viewBox="0 0 24 24"><path d="M3 18h18l-1.5-10-4.5 4-3-7-3 7-4.5-4L3 18zm0 2h18v2H3z"/></svg></div>
+  <p class="eyebrow">Lady Barber</p>
+  <h1><span>Carola<br>Vergara</span></h1>
+  <p class="tag">Barber Studio · Te atendemos como rey</p>
+  <div class="badges">
+    <span class="badge"><b>★ 4.7</b> · 41 reseñas en Google</span>
+    <span class="badge tv">Visto en el programa Hoy</span>
+    <span class="badge">Servicio a domicilio</span>
+  </div>
+  <div class="scroll-hint"></div>
+</header>
+
+<div class="wrap">
+  <nav class="quick">
+    <a class="q tap rv" href="#agendar"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11z"/></svg>Agendar</a>
+    <a class="q tap rv d1" href="https://www.tiktok.com/@carolavergarasanchez" target="_blank"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.3v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.5a6 6 0 1 0 5.1 5.9V9.1a7.4 7.4 0 0 0 4.3 1.4V7.2a4.3 4.3 0 0 1-3.2-1.4z"/></svg>TikTok</a>
+    <a class="q tap rv d2" href="https://www.instagram.com/carola__vergara_sanchez/" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM16.8 2H7.2A5.2 5.2 0 0 0 2 7.2v9.6C2 19.7 4.3 22 7.2 22h9.6c2.9 0 5.2-2.3 5.2-5.2V7.2C22 4.3 19.7 2 16.8 2zm3.4 14.8a3.4 3.4 0 0 1-3.4 3.4H7.2a3.4 3.4 0 0 1-3.4-3.4V7.2c0-1.9 1.5-3.4 3.4-3.4h9.6c1.9 0 3.4 1.5 3.4 3.4v9.6z"/></svg>Instagram</a>
+    <a class="q tap rv d3" href="https://maps.app.goo.gl/mzYWeYt1M5iYPqa69" target="_blank"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Cómo llegar</a>
+  </nav>
+
+  <style>
+    .slider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 18px;margin:0 -18px;scrollbar-width:none}
+    .slider::-webkit-scrollbar{display:none}
+    .svc{flex:0 0 74%;scroll-snap-align:center;border-radius:22px;padding:22px 20px;position:relative;overflow:hidden;border:1px solid var(--line);
+      background:linear-gradient(160deg,#211a22,#141116 70%);min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+    .svc::before{content:"";position:absolute;top:-60%;left:-60%;width:80%;height:220%;background:linear-gradient(90deg,transparent,rgba(246,226,179,.12),transparent);transform:rotate(20deg);animation:sweep 8s ease-in-out infinite}
+    .svc:nth-child(2)::before{animation-delay:1s}.svc:nth-child(3)::before{animation-delay:2s}.svc:nth-child(4)::before{animation-delay:3s}.svc:nth-child(5)::before{animation-delay:4s}
+    @keyframes sweep{0%,70%{left:-80%}100%{left:140%}}
+    .svc.star{border-color:var(--gold);background:linear-gradient(160deg,#3a2c1a,#151217 75%)}
+    .svc .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(212,175,106,.12);color:var(--gold);font-family:'Playfair Display',serif;font-size:20px}
+    .svc .n{font-size:19px;font-weight:600;margin-top:18px}
+    .svc .d{font-size:12px;color:var(--muted)}
+    .svc .p{font-family:'Playfair Display',serif;font-size:34px;color:var(--gold2);margin-top:8px}
+    .svc .fav{position:absolute;top:18px;right:18px;font-size:10px;padding:4px 9px;border-radius:999px;background:var(--gold);color:#1a1208;font-weight:600}
+    .dots{display:flex;gap:6px;justify-content:center}
+    .dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .3s,background .3s}
+    .dots i.on{width:20px;background:var(--gold)}
+  </style>
+  <section>
+    <h2 class="rv">Nuestros <i>servicios</i></h2>
+    <p class="sub rv d1">Desliza para ver todos · precios en pesos</p>
+    <div class="slider rv d2" id="slider"></div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <style>
+    .book{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px}
+    .steps{list-style:none;counter-reset:s;display:grid;gap:16px}
+    .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:start}
+    .steps li::before{content:counter(s);grid-row:span 2;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:'Playfair Display',serif}
+    .steps b{font-weight:500}
+    .steps span{font-size:13px;color:var(--muted)}
+    .send.gold{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#1a1208;box-shadow:0 10px 30px rgba(212,175,106,.2);margin-top:22px}
+    .send.gold svg{fill:#1a1208}
+    .mini{display:block;text-align:center;margin-top:14px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+    form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+    label{display:block;font-size:12px;color:var(--muted);margin:14px 0 6px}
+    label:first-child{margin-top:0}
+    select,input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0f0c10;color:var(--text);font-family:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s}
+    select:focus,input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,106,.18)}
+    .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+    .toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+    .toggle input{position:absolute;opacity:0;pointer-events:none}
+    .toggle label{margin:0;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--line);color:var(--text);font-size:14px;cursor:pointer;transition:all .25s}
+    .toggle input:checked + label{border-color:var(--gold);background:#2a2116;color:var(--gold2)}
+    .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+    .total b{color:var(--gold);font-size:26px;font-family:'Playfair Display',serif;display:inline-block}
+    .total b{transition:opacity .4s ease}.total b.bump{animation:fade .6s ease}
+    @keyframes fade{from{opacity:.2}to{opacity:1}}
+    .send{width:100%;margin-top:16px;padding:16px;border-radius:14px;font-weight:600;font-size:16px;background:#25d366;color:#04210f;display:flex;gap:8px;justify-content:center;align-items:center;box-shadow:0 10px 30px rgba(37,211,102,.25)}
+    .send svg{width:20px;fill:#04210f}
+  </style>
+  <section id="agendar">
+    <h2 class="rv">Agenda tu <i>cita</i></h2>
+    <p class="sub rv d1">Reserva en un minuto, sin esperar respuesta</p>
+    <div id="f" class="rv d2 book">
+      <ol class="steps">
+        <li><b>Elige tu horario</b><span>Solo verás los horarios libres de Carola.</span></li>
+        <li><b>Escribe tu nombre, correo y servicio</b><span>Corte, corte y barba, tijera, niño o facial; en el estudio o a domicilio.</span></li>
+        <li><b>¡Listo, tu cita queda confirmada!</b><span>Te llega la confirmación a tu correo al momento.</span></li>
+      </ol>
+      <a id="book" href="#" target="_blank" class="send gold tap"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>Ver horarios disponibles</a>
+      <a id="wa" href="#" target="_blank" class="mini tap">¿Dudas? Escríbenos por WhatsApp</a>
+    </div>
+  </section>
+
+  <style>
+    .rate{display:flex;align-items:center;gap:18px}
+    .big{font-family:'Playfair Display',serif;font-size:64px;color:var(--gold);line-height:1}
+    .stars span{color:var(--line);font-size:22px;transition:color .3s}
+    .stars span.on{color:var(--gold);text-shadow:0 0 12px rgba(212,175,106,.6)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .chip{font-size:12px;padding:8px 13px;border-radius:999px;background:#1d181f;border:1px solid var(--line)}
+    .btn2{display:block;text-align:center;margin-top:16px;padding:14px;border-radius:14px;border:1px solid var(--gold);color:var(--gold2);font-weight:500}
+    .btn2:active{background:#2a2116}
+  </style>
+  <section>
+    <h2 class="rv">Lo que dicen <i>nuestros reyes</i></h2>
+    <div class="rate rv d1" style="margin-top:18px">
+      <div class="big" id="score">0.0</div>
+      <div><div class="stars" id="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div><div class="sub" style="margin:0">41 reseñas en Google Maps</div></div>
+    </div>
+    <div class="chips">
+      <span class="chip rv">Atención al detalle</span>
+      <span class="chip rv d1">Trato de 10</span>
+      <span class="chip rv d2">Lugar limpio y cómodo</span>
+      <span class="chip rv d3">Domicilio muy profesional</span>
+    </div>
+    <a class="btn2 tap rv" href="https://maps.app.goo.gl/mzYWeYt1M5iYPqa69" target="_blank">★ Déjanos tu reseña en Google</a>
+  </section>
+
+  <style>
+    .loc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+    .loc p{font-size:15px}
+    .hint{margin-top:12px;padding:12px 14px;border-left:3px solid var(--rose);background:#1d181f;border-radius:8px;font-size:13px;color:var(--rose)}
+    .hours{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:14px;color:var(--muted)}
+    .hours b{color:var(--text);font-weight:500}
+    .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;margin-top:12px;color:var(--muted)}
+    .live i{width:8px;height:8px;border-radius:50%;background:#555}
+    .live.open i{background:#25d366;animation:ping 1.6s ease-out infinite}
+    @keyframes ping{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 10px rgba(37,211,102,0)}}
+  </style>
+  <section>
+    <h2 class="rv">Cómo <i>llegar</i></h2>
+    <div class="loc rv d1" style="margin-top:18px">
+      <p>Blvd. Paseos de Chavarría 101-A, Mineral de la Reforma, Hgo.</p>
+      <div class="hint">Estamos en el <b>segundo piso</b>, frente a Farmacias Similares.</div>
+      <div class="hours"><span>Lunes a domingo</span><b>10:00 – 21:30</b></div>
+      <div class="live" id="live"><i></i><span></span></div>
+      <a class="btn2 tap" href="https://maps.app.goo.gl/mzYWeYt1M5iYPqa69" target="_blank">Abrir en Google Maps</a>
+    </div>
+  </section>
+
+  <footer style="text-align:center;margin-top:48px;font-size:11px;color:#6d6560">Página creada por <a href="https://digitalmarmx.github.io/digitalmar/" target="_blank" rel="noopener" style="color:#b48bd6">DigitalMar</a> · Diseño de muestra</footer>
+</div>
+
+<style>
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(transparent,rgba(11,9,10,.92) 35%);transform:translateY(110%);opacity:0;transition:transform 1s cubic-bezier(.25,.1,.25,1),opacity 1s ease}
+  .dock.show{transform:none;opacity:1}
+  .dock a{display:flex;align-items:center;justify-content:center;gap:8px;max-width:440px;margin:0 auto;padding:16px;border-radius:16px;font-weight:600;
+    background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));background-size:200% 100%;color:#1a1208;animation:flow 8s linear infinite;box-shadow:0 10px 30px rgba(212,175,106,.18)}
+  .dock svg{width:18px;fill:#1a1208}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,106,.45)}50%{box-shadow:0 0 0 10px rgba(212,175,106,0)}}
+  @keyframes flow{to{background-position:-200% 0}}
+</style>
+<div class="dock" id="dock"><a href="#agendar" class="tap"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14v11z"/></svg>Agenda tu cita</a></div>
+
+<script>
+{
+  const PHONE = "527716086543";
+  const S = [
+    {n:"Corte", d:"25 min", p:180, i:"C"},
+    {n:"Corte y barba", d:"40 min · el favorito de la casa", p:300, i:"CB", star:true},
+    {n:"Corte a tijera", d:"35 min · acabado natural", p:200, i:"T"},
+    {n:"Corte de niño", d:"25 min · para los príncipes", p:150, i:"N"},
+    {n:"Facial", d:"Limpieza y cuidado de piel", p:300, i:"F"}
+  ];
+  const $ = id => document.getElementById(id);
+
+  // servicios
+  $('slider').innerHTML = S.map((s,k)=>`<div class="svc tap${s.star?' star':''}" data-k="${k}">${s.star?'<span class="fav">Favorito</span>':''}<div><div class="ico">${s.i}</div><div class="n">${s.n}</div><div class="d">${s.d}</div></div><div class="p">$${s.p}</div></div>`).join('');
+  $('dots').innerHTML = S.map((_,k)=>`<i${k===0?' class="on"':''}></i>`).join('');
+  const sl = $('slider');
+  sl.addEventListener('scroll',()=>{
+    const cards=[...sl.children]; const c=sl.scrollLeft+sl.clientWidth/2;
+    let best=0,bd=1e9; cards.forEach((el,k)=>{const m=el.offsetLeft+el.offsetWidth/2;const dd=Math.abs(m-c);if(dd<bd){bd=dd;best=k}});
+    [...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k===best));
+  },{passive:true});
+  sl.addEventListener('click',e=>{
+    const c=e.target.closest('.svc'); if(!c)return;
+    $('agendar').scrollIntoView({behavior:'smooth'});
+  });
+
+  // reservas: agenda en línea con anticipo por Mercado Pago
+  const BOOKING_URL = "https://script.google.com/macros/s/AKfycbxv3JQ_mNWjvSZMPozCkKFv5VMDKecsvql1OUNfCdx6XYaWw-uzBhgTXFYrzPzU0C0M/exec";
+  $('book').href = BOOKING_URL;
+  $('wa').href = `https://wa.me/${PHONE}?text=${encodeURIComponent("Hola Carola 👑 tengo una duda sobre mi cita")}`;
+  const t=new Date();
+
+  // abierto ahora
+  const hr=t.getHours()+t.getMinutes()/60, open=hr>=10&&hr<21.5;
+  $('live').classList.toggle('open',open);
+  $('live').querySelector('span').textContent=open?'Abierto ahora':'Cerrado ahora · abrimos a las 10:00';
+
+  // aparecer al bajar
+  const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+  // calificación animada
+  let done=false;
+  const rate=new IntersectionObserver(es=>{ if(!es[0].isIntersecting||done)return; done=true;
+    const st=[...$('stars').children]; const t0=performance.now();
+    const step=now=>{const p=Math.min((now-t0)/1200,1);const v=4.7*(1-Math.pow(1-p,3));$('score').textContent=v.toFixed(1);
+      st.forEach((s,k)=>s.classList.toggle('on',v>=k+0.5));if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  },{threshold:.5});
+  rate.observe($('score'));
+
+  // botón fijo de agendar
+  const dock=$('dock'), ag=$('agendar');
+  let agVisible=false;
+  new IntersectionObserver(es=>{agVisible=es[0].isIntersecting;tick()},{threshold:.2}).observe(ag);
+  function tick(){ dock.classList.toggle('show', window.scrollY>window.innerHeight*.6 && !agVisible); }
+  addEventListener('scroll',tick,{passive:true});
+}
+</script>
+</body>
+</html>
