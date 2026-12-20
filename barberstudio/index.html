@@ -97,15 +97,10 @@ p{text-wrap:pretty}
   .scroll-cue{display:none}
 }
 
-/* ===== cinta animada ===== */
-.ribbon{border-block:1px solid var(--line);background:var(--ink2);overflow:hidden;padding:16px 0}
-.ribbon-track{display:flex;gap:40px;width:max-content;animation:marquee 26s linear infinite}
-.ribbon span{font:500 clamp(20px,2.6vw,28px) var(--serif);color:var(--bone);display:inline-flex;align-items:center;gap:40px;white-space:nowrap}
-.ribbon span::after{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--gold)}
-@keyframes marquee{to{transform:translateX(-50%)}}
 
 /* ===== secciones ===== */
 section{padding-block:clamp(70px,10vw,120px)}
+section[id]{scroll-margin-top:64px}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px;margin-bottom:38px}
 .eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:14px;letter-spacing:.14em;margin-bottom:12px}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
@@ -226,6 +221,45 @@ footer nav{display:flex;gap:18px}
 footer a{color:var(--bone2);text-underline-offset:4px}
 .tag{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 9px;margin-left:6px}
 
+
+/* ===== celular ===== */
+@media (max-width:899px){
+  body{font-size:16px}
+  section{padding-block:64px}
+  .top .wrap{min-height:64px}
+  .mono{width:38px;height:38px;font-size:14px}
+  .hero{display:block;min-height:auto;padding:84px 0 0!important}
+  .hero::after{display:none}
+  .hero-img{position:relative;inset:auto;width:min(80vw,330px);aspect-ratio:4/5;margin:0 auto;border-radius:200px 200px 22px 22px;box-shadow:0 0 0 1px rgba(201,164,106,.55),0 0 0 9px rgba(201,164,106,.07),0 30px 60px rgba(0,0,0,.6);animation:archm 1.3s var(--ease) .1s both}
+  @keyframes archm{from{clip-path:inset(100% 0 0 0 round 200px 200px 22px 22px)}to{clip-path:inset(0 0 0 0 round 200px 200px 22px 22px)}}
+  .hero .wrap{padding-block:26px 8px;text-align:center}
+  .kicker{justify-content:center}
+  .hero h1{font-size:clamp(40px,11.5vw,52px);margin:8px auto 12px}
+  .hero .lead{font-size:17px;margin-inline:auto}
+  .cta{justify-content:center}
+  .hero .cta .btn{flex:1 1 100%}
+  .proof{justify-content:center}
+  .quick{margin-top:24px}
+  .qcard{padding:20px}
+  .qsteps{flex-direction:column;gap:10px}
+  .head{margin-bottom:24px}
+  /* servicios y galería deslizables */
+  .svc-grid,.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:6px 20px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .svc-grid::-webkit-scrollbar,.gal::-webkit-scrollbar{display:none}
+  .svc{flex:0 0 76%;scroll-snap-align:center}
+  .gal button{flex:0 0 80%;aspect-ratio:4/5;scroll-snap-align:center}
+  .gal .cap{transform:none}
+  .svc-grid .rv,.gal .rv{opacity:1;transform:none}
+  .swipe{display:flex!important}
+  .tv{min-height:360px}
+  .tv::after{background:linear-gradient(0deg,rgba(13,11,10,.95),rgba(13,11,10,.5) 60%,rgba(13,11,10,.2))}
+  .facade{min-height:300px}
+  .stats{gap:8px}.stat{padding:14px}.stat b{font-size:28px}
+}
+.swipe{display:none;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-size:14px}
+.dots{display:flex;gap:6px}
+.dots i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .35s var(--ease),background .35s}
+.dots i.on{width:20px;background:var(--gold)}
 /* ===== botones fijos ===== */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:10px;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(13,11,10,.95) 40%);transform:translateY(110%);transition:transform .5s var(--ease)}
 .dock.show{transform:none}
@@ -299,11 +333,10 @@ footer a{color:var(--bone2);text-underline-offset:4px}
         <p>Toca cualquiera para agendar. Apartas con $100 que se descuentan de tu servicio.</p>
       </div>
       <div class="svc-grid" id="svcs"></div>
+      <div class="swipe"><span class="dots" data-for="svcs"></span><span>Desliza</span></div>
       <p class="note rv">¿Lo quieres en tu casa? Elige "a domicilio" al agendar.</p>
     </div>
   </section>
-
-  <div class="ribbon" aria-hidden="true"><div class="ribbon-track" id="ribbon"></div></div>
 
   <section class="alt" id="estudio" aria-labelledby="estudio-h">
     <div class="wrap">
@@ -311,13 +344,14 @@ footer a{color:var(--bone2);text-underline-offset:4px}
         <div><p class="eyebrow">EL ESTUDIO</p><h2 id="estudio-h">Ven a consentirte</h2></div>
         <p>Sillón, luz y espejos para cada detalle, en el segundo piso de Paseos de Chavarría. Toca una foto para verla completa.</p>
       </div>
-      <div class="gal">
+      <div class="gal" id="gal">
         <button class="a rv" data-full="img/estudio.jpg"><img src="img/estudio.jpg" alt="Sillón de barbero rosa con dorado y espejos con luz" width="533" height="690" loading="lazy"><span class="cap"><b>Tu lugar</b>Un espacio hecho para ti</span></button>
         <button class="b rv s1" data-full="img/carola.jpg"><img src="img/carola.jpg" alt="Carola Vergara haciendo un arreglo de barba" width="440" height="570" loading="lazy" style="object-position:50% 25%"><span class="cap"><b>Barba a detalle</b>Perfilado con navaja</span></button>
         <button class="c rv s2" data-full="img/diseno.jpg"><img src="img/diseno.jpg" alt="Diseño de líneas y color en la nuca" width="1000" height="536" loading="lazy"><span class="cap"><b>Diseños y color</b>Líneas y tintes</span></button>
         <button class="d rv s3" data-full="img/corte.jpg"><img src="img/corte.jpg" alt="Cliente con capa negra recibiendo un corte" width="530" height="715" loading="lazy" style="object-position:50% 30%"><span class="cap"><b>Corte a detalle</b>Fades y tijera</span></button>
         <button class="e rv s4" data-full="img/fachada.jpg"><img src="img/fachada.jpg" alt="Fachada del local con la lona de Carola Vergara Barber Shop" width="453" height="720" loading="lazy" style="object-position:50% 35%"><span class="cap"><b>Así nos encuentras</b>Segundo piso, frente a Similares</span></button>
       </div>
+      <div class="swipe"><span class="dots" data-for="gal"></span><span>Desliza para ver más</span></div>
     </div>
   </section>
 
@@ -434,8 +468,6 @@ footer a{color:var(--bone2);text-underline-offset:4px}
 
   // servicios como tarjetas que llevan a agendar
   $('svcs').innerHTML = S.map((s, i) => `<a class="svc rv s${i % 4}${s.fav ? ' fav' : ''}" data-book href="#">${s.fav ? '<span class="badge">Favorito</span>' : ''}<h3>${s.n}</h3><span class="d">${s.d}</span><span class="p">$${s.p}</span><span class="go">Agendar ${arr}</span></a>`).join('');
-  const words = ['Corte', 'Barba', 'Diseños', 'Color', 'Facial', 'A domicilio', 'Te atendemos como rey'];
-  $('ribbon').innerHTML = [...words, ...words, ...words, ...words].map(w => `<span>${w}</span>`).join('');
 
   // enlaces
   document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; });
@@ -490,6 +522,17 @@ footer a{color:var(--bone2);text-underline-offset:4px}
   function tick(){ top.classList.toggle('solid', scrollY > 40); dock.classList.toggle('show', scrollY > innerHeight * .55 && !agVisible); }
   addEventListener('scroll', tick, { passive: true }); tick();
 
+
+  // puntos de los carruseles en celular
+  document.querySelectorAll('.dots').forEach(d => {
+    const box = $(d.dataset.for), items = [...box.children];
+    d.innerHTML = items.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
+    box.addEventListener('scroll', () => {
+      const c = box.scrollLeft + box.clientWidth / 2; let best = 0, bd = 1e9;
+      items.forEach((el, i) => { const m = el.offsetLeft + el.offsetWidth / 2, dd = Math.abs(m - c); if (dd < bd) { bd = dd; best = i; } });
+      [...d.children].forEach((x, i) => x.classList.toggle('on', i === best));
+    }, { passive: true });
+  });
   // ver fotos en grande
   const lb = $('lb'), lbimg = $('lbimg'); let last = null;
   document.querySelectorAll('.gal button').forEach(b => b.addEventListener('click', () => {
