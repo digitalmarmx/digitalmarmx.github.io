@@ -454,7 +454,7 @@ footer a{color:var(--bone2);text-underline-offset:4px}
 <script>
 {
   const PHONE = "527716086543";
-  const BOOKING_URL = "https://script.google.com/macros/s/AKfycbxv3JQ_mNWjvSZMPozCkKFv5VMDKecsvql1OUNfCdx6XYaWw-uzBhgTXFYrzPzU0C0M/exec";
+  const BOOKING_URL = "agenda/";
   const S = [
     {n:"Corte y barba", d:"40 min · el favorito de la casa", p:300, fav:true},
     {n:"Corte", d:"25 min", p:180},
@@ -469,7 +469,7 @@ footer a{color:var(--bone2);text-underline-offset:4px}
   $('svcs').innerHTML = S.map((s, i) => `<a class="svc rv s${i % 4}${s.fav ? ' fav' : ''}" data-book href="#">${s.fav ? '<span class="badge">Favorito</span>' : ''}<h3>${s.n}</h3><span class="d">${s.d}</span><span class="p">$${s.p}</span><span class="go">Agendar ${arr}</span></a>`).join('');
 
   // enlaces
-  document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; });
+  document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOKING_URL; });
   const wa = `https://wa.me/${PHONE}?text=${encodeURIComponent("Hola Carola 👑 tengo una duda sobre mi cita")}`;
   $('wa').href = wa; $('wa2').href = wa;
 
