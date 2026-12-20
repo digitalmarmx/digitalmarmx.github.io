@@ -1,0 +1,60 @@
+/* Barber Studio Carola Vergara · tokens (tema oscuro cálido, rojo de barbería) */
+:root {
+  color-scheme: dark;
+
+  /* color */
+  --color-paper: #14100e;
+  --color-paper-2: #1d1815;
+  --color-paper-3: #2a2320;
+  --color-ink: #f4ece2;
+  --color-ink-2: #d6ccc1;
+  --color-muted: #a69a8e;
+  --color-rule: #3a312c;
+  --color-accent: #b3141f;
+  --color-accent-deep: #8f0f19;
+  --color-accent-ink: #fff6ee;
+  --color-accent-text: #ff5c61;
+  --color-focus: #f6c453;
+
+  /* tipografía */
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-lead: clamp(1.125rem, 1.6vw, 1.3rem);
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.5rem, 2.6vw, 2rem);
+  --text-3xl: clamp(2rem, 4vw, 3rem);
+  --text-section: clamp(2.5rem, 6vw, 5rem);
+  --text-display-s: clamp(2.75rem, 6.5vw, 5.5rem);
+  --lh-tight: 0.88;
+  --tracking-display: 0.01em;
+
+  /* espacio */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 5.5rem;
+  --gap-columns: clamp(1rem, 3vw, 2.5rem);
+  --section-gap: clamp(4.5rem, 11vw, 9rem);
+  --section-gap-s: clamp(3.5rem, 8vw, 6rem);
+
+  /* líneas */
+  --rule-hair: 1px;
+  --rule-bar: 3px;
+
+  /* movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 90ms;
+  --dur-short: 180ms;
+  --dur-long: 420ms;
+
+  /* capas */
+  --z-sticky: 50;
+}
