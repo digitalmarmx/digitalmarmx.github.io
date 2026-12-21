@@ -60,6 +60,8 @@ a.go{text-decoration:none;box-sizing:border-box}
 .go.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
 .err{margin-top:12px;font-size:13px;color:#ff9b9b;text-align:center}
 .hide{display:none!important}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.priv{font-size:12px;margin-top:12px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(12,12,14,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .bar .in{max-width:520px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .bar .k{font-size:13px;color:var(--muted)}
@@ -119,8 +121,10 @@ a.go{text-decoration:none;box-sizing:border-box}
     <label for="nombre">Nombre</label><input id="nombre" type="text" autocomplete="name" maxlength="60" placeholder="Tu nombre">
     <label for="tel">WhatsApp (10 dígitos)</label><input id="tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="311 123 4567">
     <label for="notas">Describe tu diseño (opcional)</label><textarea id="notas" maxlength="400" placeholder="Ej. francés negro con corazones y brillos"></textarea>
+    <div class="trampa" aria-hidden="true"><label for="web">Deja este campo vacío</label><input id="web" name="web" type="text" tabindex="-1" autocomplete="off"></div>
     <button class="go" id="btn" disabled>Apartar mi cita</button>
     <p class="err hide" id="err"></p>
+    <p class="note priv">Usamos tu nombre y WhatsApp solo para agendar, confirmar o reprogramar tu cita. No los compartimos con nadie.</p>
   </section>
   <p class="foot"><span class="goth">616 Nails</span>Tepic, Nay. · Tuxpan, Nay.</p>
 </main>
@@ -212,8 +216,8 @@ async function api(params, body) {
     if (params.accion === 'ocupadas') return { ok: true, ocupadas: ejemplo(params.fecha) };
     if (params.accion === 'estado') return { ok: true, estado: 'pendiente' };
     const [h, m] = body.hora.split(':').map(Number), ini = h * 60 + m;
-    if (ejemplo(body.fecha).some(o => ini < o.fin + D.descanso && ini + body.min > o.ini - D.descanso)) return { ok: false, error: 'ocupado' };
-    (memoria[body.fecha] = memoria[body.fecha] || []).push({ ini, fin: ini + body.min });
+    if (ejemplo(body.fecha).some(o => ini < o.fin + D.descanso && ini + calcula().min > o.ini - D.descanso)) return { ok: false, error: 'ocupado' };
+    (memoria[body.fecha] = memoria[body.fecha] || []).push({ ini, fin: ini + calcula().min });
     return { ok: true, id: 'PRUEBA-' + Math.random().toString(36).slice(2, 6).toUpperCase(), anticipo: CFG.CON_ANTICIPO, limite: CFG.CON_ANTICIPO ? Date.now() + D.tolerancia * 60000 : null };
   }
   const url = CFG.API + '?' + new URLSearchParams(params);
@@ -326,7 +330,7 @@ $('btn').onclick = async () => {
   const c = calcula();
   $('btn').disabled = true; $('btn').textContent = 'Apartando…'; apartando = true;
   let r;
-  try { r = await api({}, { nombre, tel, notas, servicio: c.nombre, min: c.min, precio: c.p, fecha: S.fecha, hora: S.hora }); } catch (e) { r = { ok: false, error: 'red' }; }
+  try { r = await api({}, { nombre, tel, notas, servicio: c.nombre, min: c.min, precio: c.p, web: $('web').value, sel: { servicio: S.servicio, largo: S.largo, diseno: S.diseno, extras: S.extras }, fecha: S.fecha, hora: S.hora }); } catch (e) { r = { ok: false, error: 'red' }; }
   apartando = false; $('btn').textContent = 'Apartar mi cita'; listo();
   if (!r.ok) {
     if (r.error === 'ocupado') { err('Alguien acaba de ganar ese horario. Elige otro.'); S.hora = null; listo(); return cargaHoras(); }
