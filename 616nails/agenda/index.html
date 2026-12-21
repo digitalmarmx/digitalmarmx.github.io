@@ -284,22 +284,34 @@ function pintaDias() {
   });
 }
 
-let pide = 0;
-async function cargaHoras() {
+let pide = 0, ultima = '', apartando = false;
+async function cargaHoras(silencioso) {
   if (!S.servicio) { $('horas').innerHTML = '<p class="empty">Elige primero qué te vas a hacer.</p>'; return; }
   const yo = ++pide, c = calcula(), fecha = S.fecha;
-  $('horas').innerHTML = '<div class="load"></div>';
+  if (!silencioso) { ultima = ''; $('horas').innerHTML = '<div class="load"></div>'; }
   let r;
   try { r = await api({ accion: 'ocupadas', fecha }); } catch (e) { r = null; }
-  if (yo !== pide) return;
-  if (!r || !r.ok) { $('horas').innerHTML = '<p class="empty">No pudimos revisar la agenda. Revisa tu conexión e intenta de nuevo.</p><button class="go ghost" id="reint">Reintentar</button>'; $('reint').onclick = cargaHoras; return; }
-  const h = libres(fecha, c.min, r.ocupadas);
-  if (!h.length) { $('horas').innerHTML = '<p class="empty">Ese día ya no hay espacio para ' + horas(c.min) + '. Prueba otro día.</p>'; return; }
-  $('horas').innerHTML = '<div class="slots">' + h.map(x => '<button class="slot" data-h="' + x + '">' + x + '</button>').join('') + '</div>';
+  if (yo !== pide || apartando) return;
+  if (!r || !r.ok) {
+    if (silencioso) return;   // si falla una actualización automática, se deja lo que ya se ve
+    $('horas').innerHTML = '<p class="empty">No pudimos revisar la agenda. Revisa tu conexión e intenta de nuevo.</p><button class="go ghost" id="reint">Reintentar</button>'; $('reint').onclick = () => cargaHoras(); return;
+  }
+  const h = libres(fecha, c.min, r.ocupadas), firma = fecha + '|' + c.min + '|' + h.join(',');
+  if (silencioso && firma === ultima) return;   // nada cambió: no se mueve la pantalla
+  ultima = firma;
+  let aviso = '';
+  if (S.hora && !h.includes(S.hora)) { aviso = '<p class="empty">La hora que elegiste (' + S.hora + ') se acaba de ocupar. Elige otra.</p>'; S.hora = null; listo(); }
+  if (!h.length) { $('horas').innerHTML = aviso + '<p class="empty">Ese día ya no hay espacio para ' + horas(c.min) + '. Prueba otro día.</p>'; return; }
+  $('horas').innerHTML = aviso + '<div class="slots">' + h.map(x => '<button class="slot' + (x === S.hora ? ' on' : '') + '" data-h="' + x + '">' + x + '</button>').join('') + '</div>';
   $('horas').querySelectorAll('.slot').forEach(b => b.onclick = () => {
     $('horas').querySelectorAll('.slot').forEach(x => x.classList.toggle('on', x === b)); S.hora = b.dataset.h; listo(); });
 }
 function listo() { $('btn').disabled = !(S.servicio && S.fecha && S.hora); }
+
+// Actualiza los horarios cada minuto mientras la clienta tiene la página abierta y a la vista
+const enVivo = () => { if (S.fecha && S.servicio && !document.hidden && !$('app').classList.contains('hide')) cargaHoras(true); };
+setInterval(enVivo, 60000);
+document.addEventListener('visibilitychange', enVivo);
 
 /* ---------- Apartar ---------- */
 let reloj = 0, sondeo = 0, actual = null;
@@ -312,10 +324,10 @@ $('btn').onclick = async () => {
   if (!nombre) return err('Escribe tu nombre.');
   if (tel.length !== 10) return err('Tu WhatsApp debe tener 10 dígitos.');
   const c = calcula();
-  $('btn').disabled = true; $('btn').textContent = 'Apartando…';
+  $('btn').disabled = true; $('btn').textContent = 'Apartando…'; apartando = true;
   let r;
   try { r = await api({}, { nombre, tel, notas, servicio: c.nombre, min: c.min, precio: c.p, fecha: S.fecha, hora: S.hora }); } catch (e) { r = { ok: false, error: 'red' }; }
-  $('btn').textContent = 'Apartar mi cita'; listo();
+  apartando = false; $('btn').textContent = 'Apartar mi cita'; listo();
   if (!r.ok) {
     if (r.error === 'ocupado') { err('Alguien acaba de ganar ese horario. Elige otro.'); S.hora = null; listo(); return cargaHoras(); }
     return err(r.error === 'red' ? 'No se pudo conectar. Intenta de nuevo.' : r.error);
